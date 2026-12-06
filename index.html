@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog || Smith Braz || 5M1TH</title>
+
+  <style>
+    body {
+      font-family: 'Consolas', 'Courier New', monospace;
+      margin: 0;
+      background: #0d0d0d;
+      color: #e0e0e0;
+    }
+
+    header {
+      background: linear-gradient(90deg, #0d0d0d, #1a1a1a);
+      color: #ff0000;
+      padding: 30px;
+      text-align: center;
+      border-bottom: 2px solid #ff0000;
+      text-shadow: 0 0 10px #ff0000;
+    }
+
+    nav a {
+      color: #ffff00;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff0000;
+      text-shadow: 0 0 8px #ff0000;
+    }
+
+    section {
+      padding: 40px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h2 {
+      color: #ff0000;
+      border-left: 4px solid #ff0000;
+      padding-left: 10px;
+      text-shadow: 0 0 8px #ff0000;
+    }
+
+    ul li {
+      margin-bottom: 10px;
+    }
+
+    .talks {
+      background: #1a1a1a;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 1px solid #ffff00;
+      box-shadow: 0 0 10px rgba(255,255,0,0.4);
+    }
+
+    footer {
+      background: #0d0d0d;
+      color: #666;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+      border-top: 2px solid #ff0000;
+    }
+
+    a { color: #ffff00; }
+    a:hover { color: #ff0000; }
+
+    /* FOTO PERFIL */
+    .profile-container {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .profile-img {
+      width: 400px;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #ff0000;
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+      transition: 0.3s;
+      max-widdth: 80%;
+      height: auto;
+    }
+
+    .profile-img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(255, 0, 0, 1);
+    }
+
+    /* SLIDESHOW */
+    .slideshow-container {
+      position: relative;
+      max-width: 700px;
+      margin: 40px auto;
+      border: 2px solid #ff0000;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(255,0,0,0.8);
+      background: #000;
+    }
+
+    .slide {
+      display: none;
+    }
+
+    .slide img {
+      width: 100%;
+      display: block;
+      animation: fadeEffect 1s;
+    }
+
+    @keyframes fadeEffect {
+      from { opacity: 0.4 }
+      to { opacity: 1 }
+    }
+
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      padding: 12px;
+      color: #ffff00;
+      font-weight: bold;
+      font-size: 20px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 50%;
+      transform: translateY(-50%);
+      transition: 0.3s;
+    }
+
+    .prev { left: 15px; }
+    .next { right: 15px; }
+
+    .prev:hover, .next:hover {
+      background: #ff0000;
+      color: #000;
+      box-shadow: 0 0 10px #ff0000;
+    }
+
+    .dots {
+      text-align: center;
+      padding: 10px;
+      background: #111;
+    }
+
+    .dot {
+      cursor: pointer;
+      height: 12px;
+      width: 12px;
+      margin: 0 4px;
+      background-color: #444;
+      border-radius: 50%;
+      display: inline-block;
+      transition: 0.3s;
+    }
+
+    .active, .dot:hover {
+      background-color: #ff0000;
+      box-shadow: 0 0 8px #ff0000;
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Blog || Smith Braz || 5M1TH</h1>
+  <p>Military in the Brazilian Navy | Advancedv Cyber Warrior | CyberSecurity | Head of Red Team | Research | Exploit Developer | Threat Hunter | CTF Player | Teacher</p>
+
+  <nav>
+    <a href="#about">About</a>
+    <a href="#posts">Posts</a>
+    <a href="#redteam">Red Team</a>
+    <a href="#cloudsecurity">Cloud Security</a>
+    <a href="#detectionengineering">Detection Engineering</a>
+    <a href="#threathunting">Threat Hunting</a>
+    <a href="#aisecurity">AI Security</a>
+    <a href="#exploitdevelopment">Exploit Development</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="about">
+  <h2>About me</h2>
+  <p>Professional with more than 25 years of experience in the Brazilian Navy, working in Information Technology since 2004. Specialized in offensive security, network management, and incident response.</p>
+</section>
+
+<section>
+  <div class="profile-container">
+    <img src="img/smith.jpg" class="profile-img">
+  </div>
+</section>
+
+<section id="posts">
+  <h2>Certifications</h2>
+  <p>Red Team | Cloud Security | Detection Engineering | Threat Hunting | AI Security | Exploit Development</p>
+</section>
+
+<section>
+  <div class="slideshow-container" id="cyberSlideshow">
+
+    <div class="slide"><img src="img12.png"></div>
+    <div class="slide"><img src="img02.png"></div>
+    <div class="slide"><img src="img13.png"></div>
+    <div class="slide"><img src="img03.png"></div>
+    <div class="slide"><img src="img04.png"></div>
+    <div class="slide"><img src="img05.png"></div>
+    <div class="slide"><img src="img06.png"></div>
+    <div class="slide"><img src="img07.png"></div>
+    <div class="slide"><img src="img08.png"></div>
+    <div class="slide"><img src="img09.png"></div>
+    <div class="slide"><img src="img10.png"></div>
+    <div class="slide"><img src="img11.png"></div>
+
+    <a class="prev" onclick="changeSlide(-1)">❮</a>
+    <a class="next" onclick="changeSlide(1)">❯</a>
+  </div>
+
+  <div class="dots">
+    <span class="dot" onclick="currentSlide(1)"></span>
+    <span class="dot" onclick="currentSlide(2)"></span>
+    <span class="dot" onclick="currentSlide(3)"></span>
+    <span class="dot" onclick="currentSlide(4)"></span>
+    <span class="dot" onclick="currentSlide(5)"></span>
+    <span class="dot" onclick="currentSlide(6)"></span>
+    <span class="dot" onclick="currentSlide(7)"></span>
+    <span class="dot" onclick="currentSlide(8)"></span>
+    <span class="dot" onclick="currentSlide(9)"></span>
+    <span class="dot" onclick="currentSlide(10)"></span>
+    <span class="dot" onclick="currentSlide(11)"></span>
+    <span class="dot" onclick="currentSlide(12)"></span>
+  </div>
+</section>
+
+<!-- RESTANTE DO SEU CONTEÚDO ORIGINAL MANTIDO -->
+
+<section id="redteam">
+  <h2>Red Team</h2>
+  <ul>
+    <li>CTS in Systems Analysis and Development (UniBF)</li>
+    <li>Postgraduate in Network Security (UniBF)</li>
+    <li>Postgraduate Student in Cyber Offensive and Red Team Operations (IMPACTA)</li>
+    <li>Post-Technical in Computer Networks (Brazilian Army)</li>
+    <li>Special Technical Qualification in Telematics (Brazilian Navy)</li>
+  </ul>
+</section>
+
+<section id="cloudsecurity">
+  <h2>Cloud Security</h2>
+  <p>Holder of a teaching aptitude, working as an instructor in courses both internally and externally.</p>
+    <p>Internally:</p>
+    <ul>
+      <li>Computer Networks</li>
+      <li>Linux Administration</li>
+      <li>Workshops on topics such as networking, Wi-Fi, administration, and cybersecurity</li>
+    </ul>
+    <p>Externally:</p>
+    <ul>
+      <li>Safe Internet Course for Children and Adolescents – AMN</li>
+      <li>Red Team Course – RedScan Academy</li>
+      <li>"Threat Hunting" Module – Postgraduate Program in Cyber Threat Intelligence – ADINT School</li>
+      <li>Threat Hunting Analyst Course – ADINT School</li>
+    </ul>
+</section>
+
+<section id="detectionengineering">
+  <h2>Detection Engineering</h2>
+    <div class="talks">
+      <h3> --> <a href="https://www.instagram.com/4root_community/p/DfTGBq5RWUZ/" target="_blank">#_4ROOT 2026</a></h3>
+      <p>Atividades sob Controle:</p>
+      <p>Como manter a observabilidade em um panorama macro das ações durante uma operação de Red Team.</p>
+    </div>
+    <div class="talks">
+      <h3> --> <a href="https://www.instagram.com/hackingnawebday/p/DO6u7IzET2Z/" target="_blank">Hacking na Web Day RJ 2025</a></h3>
+      <p>Red Teamers: O que são? O que comem? Onde vivem?</p>
+      <p>Técnicas e Ferramentas Avançadas de Red Teaming: Explorando com uso de Exploits e Simulando Ameaças Reais.</p>
+    </div>
+    <div class="talks">
+      <h3> --> <a href="https://www.instagram.com/riocybersec/p/DRiLMa9iWnU/" target="_blank">Rio CyberSec 2025</a></h3>
+      <p>Red Team: Soft Skills and study environment.</p>
+      <p>Red Team não é só técnica — é mentalidade, estratégia e disciplina.</p>
+    </div>
+  <div class="talks">
+      <h3> --> <a href="https://www.instagram.com/iesgosempijama/p/DXrLmZKjocL/" target="_blank">IESGO Sem Pijama 2025</a></h3>
+      <p>Red Team: Soft Skills and study environment.</p>
+      <p>Red Team não é só técnica — é mentalidade, estratégia e disciplina.</p>
+    </div>
+</section>
+
+<section id="threathunting">
+  <h2>Threat Hunting</h2>
+  <p>Here are some questions I answered about studying cybersecurity.<a href="https://smithbraz.github.io/questions/">Link</a></p> 
+</section>
+
+<section id="aisecurity">
+  <h2>AI Security</h2>
+  <p>CVE-2026-97882 - CloudClassroom Authentication Bypass with SQL Injection</p> 
+  <p>Project: <a href="https://github.com/mathurvishal/CloudClassroom-PHP-Project" target="_blank">CloudClassroom-PHP-Project</a></p> 
+  <p>Proof of Concept (PoC): <a href="https://github.com/smithbraz/PoC-CloudClassroom-AuthBypass" target="_blank">PoC-CloudClassroom-AuthBypass</a></p> 
+  <p>VulDB Submit: <a href="https://vuldb.com/vuln/409901" target="_blank">VulDB CVE-2026-97882</a></p>
+  <p>CVE Record Org: <a href="https://www.cve.org/CVERecord?id=CVE-2026-97882" target="_blank">CVE Record CVE-2026-97882</a></p>
+  <p>NVD NIST: <a href="https://nvd.nist.gov/vuln/detail/cve-2026-97882" target="_blank">NVD-CVE-2026-97882</a></p>
+  <p>CVE Details:: <a href="https://www.cvedetails.com/cve/CVE-2026-97882/" target="_blank">Vulnerability Details CVE-2026-97882</a></p>
+</section>  
+
+<section id="exploitdevelopment">
+  <h2>Exploit Development</h2>
+  <p>CVE-2024-40110 - Poultry Farm Management System v1.0</p> 
+  <p>Proof of Concept (PoC): <a href="https://github.com/thiagosmith/CVE-2024-40110" target="_blank">PoC CVE-2024-40110</a></p> 
+  <p>Exploit: <a href="https://raw.githubusercontent.com/thiagosmith/CVE-2024-40110/refs/heads/main/exploit.py" target="_blank">exploit.py</a></p>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Email: thiago.smith.braz@gmail.com</p> 
+  <p>LinkedIn: <a href="https://www.linkedin.com/in/smith-braz" target="_blank">Smith Braz</a></p> 
+  <p>GitHub: <a href="https://github.com/smithbraz" target="_blank">smithbraz</a></p>
+  <p>OffSec: <a href="https://credentials.offsec.com/profile/thiagosmithrochabraz536873/wallet" target="_blank">Credentials</a></p>
+  <p>Credly: <a href="https://www.credly.com/users/smith-braz/badges" target="_blank">Badges</a></p>
+  <p>TryHackMe: <a href="https://tryhackme.com/p/5m1th" target="_blank">Profile</a></p>
+</section>
+
+<footer>
+  <p>&copy; 2026 Smith Braz || 5M1TH - Todos os direitos reservados</p>
+</footer>
+
+<script>
+let slideIndex = 1;
+let autoSlide;
+
+showSlides(slideIndex);
+startAutoSlide();
+
+function changeSlide(n) {
+  showSlides(slideIndex += n);
+}
+
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  let slides = document.getElementsByClassName("slide");
+  let dots = document.getElementsByClassName("dot");
+
+  if (n > slides.length) slideIndex = 1;
+  if (n < 1) slideIndex = slides.length;
+
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+
+  slides[slideIndex-1].style.display = "block";
+  dots[slideIndex-1].className += " active";
+}
+
+function startAutoSlide() {
+  autoSlide = setInterval(() => changeSlide(1), 4000);
+}
+
+document.getElementById("cyberSlideshow").addEventListener("mouseenter", () => clearInterval(autoSlide));
+document.getElementById("cyberSlideshow").addEventListener("mouseleave", () => startAutoSlide());
+</script>
+
+</body>
+</html>
