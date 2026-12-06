@@ -176,6 +176,16 @@
 <header>
   <h1>Blog || Smith Braz || 5M1TH</h1>
   <p>Military in the Brazilian Navy | Advancedv Cyber Warrior | CyberSecurity | Head of Red Team | Research | Exploit Developer | Threat Hunter | CTF Player | Teacher</p>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#cve">CVE Research Journey</a>
+    <a href="#vulnerability">Vulnerability Overview</a>
+    <a href="#codigo">Código Vulnerável</a>
+    <a href="#responsibledisclosure">Responsible Disclosure</a>
+    <a href="#references">References</a>
+    <a href="#conclusion">Conclusion</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
 <section id="about">
@@ -189,7 +199,7 @@
   </div>
 </section>
 
-<section id="posts">
+<section id="cve">
   <h2>CVE Research Journey</h2>
   <p>Minha jornada na área de pesquisa de vulnerabilidades começou com o estudo de exploits públicos e vulnerabilidades já divulgadas. O objetivo inicial era compreender como essas falhas eram exploradas na prática, analisando o comportamento dos exploits, entendendo seus mecanismos internos e identificando como abusavam das vulnerabilidades para obter acesso indevido, executar comandos ou comprometer sistemas.</p>
   <p>Para conduzir essas atividades de forma ética e segura, sempre utilizei laboratórios locais controlados, construídos em meu próprio ambiente. Esses laboratórios eram compostos por sistemas operacionais, aplicações e arquiteturas compatíveis com as vulnerabilidades estudadas, permitindo reproduzir os cenários reais sem impactar ambientes de terceiros.</p>
@@ -197,26 +207,34 @@
   <p>Durante o desenvolvimento de uma dessas máquinas, implementei uma aplicação web contendo uma vulnerabilidade conhecida na versão utilizada. Foi então que um amigo e pesquisador de segurança, Carlos Tuma, identificou uma vulnerabilidade diferente na mesma aplicação. A descoberta despertou nossa curiosidade e deu início a uma análise mais aprofundada do código-fonte. Como resultado, novas vulnerabilidades foram identificadas ao longo do processo.</p>
   <p>Uma das falhas encontradas e reportadas por mim foi um Authentication Bypass via SQL Injection, que possibilitava acessar áreas internas da aplicação sem a necessidade de credenciais válidas.</p>
   <p></p>
+</section>
   
+<section id="vulnerability">
   <h2>Vulnerability Overview</h2>
   <h3>Software: CloudClassroom PHP Project</h3>
   <h3>Version: 1.0 (Descontinuada)</h3>
   <p>O endpoint loginlinkfaculty.php era vulnerável a SQL Injection (CWE-89) porque os parâmetros controlados pelo usuário, fid (Faculty ID) e pass (Password), eram concatenados diretamente em uma consulta SQL, sem qualquer forma de validação adequada, utilização de consultas parametrizadas ou prepared statements.</p>
   <p></p>
+</section>
   
+<section id="codigo">
   <h2>Código Vulnerável</h2>
   <p></p>
   <p>Devido à manipulação da condição lógica, a consulta passava a retornar registros válidos independentemente da senha fornecida.</p>
   <p></p>
   <p>Em outras palavras, a condição injetada transformava a expressão de autenticação em uma condição sempre verdadeira, permitindo o acesso indevido à aplicação.</p>
   <p></p>
-
+</section>
+  
+<section id="responsibledisclosure">
   <h2>Responsible Disclosure</h2>
   <p>Após a análise e validação técnica, a vulnerabilidade foi reportada de forma ética seguindo os princípios de Responsible Disclosure.</p>
   <p>A falha foi posteriormente aceita e registrada sob o identificador:</p>
   <p>CVE-2026-97882 - CloudClassroom Authentication Bypass via SQL Injection</p>
   <p></p>
-
+</section>
+  
+<section id="references">
   <h2>References</h2>
   <ul>
     <li>Project Repository: <a href="https://github.com/mathurvishal/CloudClassroom-PHP-Project" target="_blank"></a></li>
@@ -227,7 +245,9 @@
     <li>CVE Details: <a href="https://www.cvedetails.com/cve/CVE-2026-97882/" target="_blank"></a></li>
   </ul>
   <p></p>
-
+</section>
+  
+<section id="conclusion">
   <h2>Conclusion</h2>
   <p>A obtenção do CVE-2026-97882 representa mais do que a identificação de uma vulnerabilidade específica. Ela simboliza uma trajetória construída através de estudo contínuo, análise de código, criação de laboratórios, desenvolvimento de ambientes vulneráveis e colaboração com outros pesquisadores da comunidade de segurança.</p>
   <p>Cada vulnerabilidade encontrada é uma oportunidade de aprendizado, contribuindo para o fortalecimento da segurança de aplicações e para o crescimento profissional dentro da área de pesquisa de vulnerabilidades.</p>
