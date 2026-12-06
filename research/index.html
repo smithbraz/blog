@@ -196,26 +196,28 @@
   <p>Com o aprofundamento dos estudos, o próximo passo foi desenvolver e disponibilizar máquinas vulneráveis para a comunidade de segurança ofensiva. Esses laboratórios foram publicados em plataformas de CTF, como o TryHackMe, além de distribuídos como máquinas virtuais no formato .ova, permitindo que outros pesquisadores praticassem exploração de vulnerabilidades em ambientes controlados.</p>
   <p>Durante o desenvolvimento de uma dessas máquinas, implementei uma aplicação web contendo uma vulnerabilidade conhecida na versão utilizada. Foi então que um amigo e pesquisador de segurança, Carlos Tuma, identificou uma vulnerabilidade diferente na mesma aplicação. A descoberta despertou nossa curiosidade e deu início a uma análise mais aprofundada do código-fonte. Como resultado, novas vulnerabilidades foram identificadas ao longo do processo.</p>
   <p>Uma das falhas encontradas e reportadas por mim foi um Authentication Bypass via SQL Injection, que possibilitava acessar áreas internas da aplicação sem a necessidade de credenciais válidas.</p>
+  <p></p>
+  
   <h2>Vulnerability Overview</h2>
   <p>Software: CloudClassroom PHP Project</p>
   <p>Version: 1.0 (Descontinuada)</p>
   <p>O endpoint loginlinkfaculty.php era vulnerável a SQL Injection (CWE-89) porque os parâmetros controlados pelo usuário, fid (Faculty ID) e pass (Password), eram concatenados diretamente em uma consulta SQL, sem qualquer forma de validação adequada, utilização de consultas parametrizadas ou prepared statements.</p>
   <p></p>
   
-  <h3>Código Vulnerável</h3>
+  <h2>Código Vulnerável</h2>
   <p></p>
   <p>Devido à manipulação da condição lógica, a consulta passava a retornar registros válidos independentemente da senha fornecida.</p>
   <p></p>
   <p>Em outras palavras, a condição injetada transformava a expressão de autenticação em uma condição sempre verdadeira, permitindo o acesso indevido à aplicação.</p>
   <p></p>
 
-  <h3>Responsible Disclosure</h3>
+  <h2>Responsible Disclosure</h2>
   <p>Após a análise e validação técnica, a vulnerabilidade foi reportada de forma ética seguindo os princípios de Responsible Disclosure.</p>
   <p>A falha foi posteriormente aceita e registrada sob o identificador:</p>
   <p>CVE-2026-97882 - CloudClassroom Authentication Bypass via SQL Injection</p>
   <p></p>
 
-  <h3>References</h3>
+  <h2>References</h2>
   <p>Project Repository: https://github.com/mathurvishal/CloudClassroom-PHP-Project</p>
   <p>Proof of Concept (PoC): https://github.com/smithbraz/PoC-CloudClassroom-AuthBypass</p>
   <p>VulDB Record: https://vuldb.com/vuln/409901</p>
@@ -224,11 +226,11 @@
   <p>CVE Details: https://www.cvedetails.com/cve/CVE-2026-97882/</p>
   <p></p>
 
-  <h3>Conclusion</h3>
+  <h2>Conclusion</h2>
   <p>A obtenção do CVE-2026-97882 representa mais do que a identificação de uma vulnerabilidade específica. Ela simboliza uma trajetória construída através de estudo contínuo, análise de código, criação de laboratórios, desenvolvimento de ambientes vulneráveis e colaboração com outros pesquisadores da comunidade de segurança.</p>
   <p>Cada vulnerabilidade encontrada é uma oportunidade de aprendizado, contribuindo para o fortalecimento da segurança de aplicações e para o crescimento profissional dentro da área de pesquisa de vulnerabilidades.</p>
   <p></p>
-  <h3>"Hack to learn. Research to improve. Disclose to protect."</h3>
+  <h2>"Hack to learn. Research to improve. Disclose to protect."</h2>
 </section>
 
   <p></p>
