@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog || Smith Braz || 5M1TH</title>
+
+  <style>
+    body {
+      font-family: 'Consolas', 'Courier New', monospace;
+      margin: 0;
+      background: #0d0d0d;
+      color: #e0e0e0;
+    }
+
+    header {
+      background: linear-gradient(90deg, #0d0d0d, #1a1a1a);
+      color: #ff0000;
+      padding: 30px;
+      text-align: center;
+      border-bottom: 2px solid #ff0000;
+      text-shadow: 0 0 10px #ff0000;
+    }
+
+    nav a {
+      color: #ffff00;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff0000;
+      text-shadow: 0 0 8px #ff0000;
+    }
+
+    section {
+      padding: 40px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h2 {
+      color: #ff0000;
+      border-left: 4px solid #ff0000;
+      padding-left: 10px;
+      text-shadow: 0 0 8px #ff0000;
+    }
+
+    ul li {
+      margin-bottom: 10px;
+    }
+
+    .talks {
+      background: #1a1a1a;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 1px solid #ffff00;
+      box-shadow: 0 0 10px rgba(255,255,0,0.4);
+    }
+
+    footer {
+      background: #0d0d0d;
+      color: #666;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+      border-top: 2px solid #ff0000;
+    }
+
+    a { color: #ffff00; }
+    a:hover { color: #ff0000; }
+
+    /* FOTO PERFIL */
+    .profile-container {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .profile-img {
+      width: 400px;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #ff0000;
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+      transition: 0.3s;
+      max-widdth: 80%;
+      height: auto;
+    }
+
+    .profile-img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(255, 0, 0, 1);
+    }
+
+    /* SLIDESHOW */
+    .slideshow-container {
+      position: relative;
+      max-width: 700px;
+      margin: 40px auto;
+      border: 2px solid #ff0000;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(255,0,0,0.8);
+      background: #000;
+    }
+
+    .slide {
+      display: none;
+    }
+
+    .slide img {
+      width: 100%;
+      display: block;
+      animation: fadeEffect 1s;
+    }
+
+    @keyframes fadeEffect {
+      from { opacity: 0.4 }
+      to { opacity: 1 }
+    }
+
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      padding: 12px;
+      color: #ffff00;
+      font-weight: bold;
+      font-size: 20px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 50%;
+      transform: translateY(-50%);
+      transition: 0.3s;
+    }
+
+    .prev { left: 15px; }
+    .next { right: 15px; }
+
+    .prev:hover, .next:hover {
+      background: #ff0000;
+      color: #000;
+      box-shadow: 0 0 10px #ff0000;
+    }
+
+    .dots {
+      text-align: center;
+      padding: 10px;
+      background: #111;
+    }
+
+    .dot {
+      cursor: pointer;
+      height: 12px;
+      width: 12px;
+      margin: 0 4px;
+      background-color: #444;
+      border-radius: 50%;
+      display: inline-block;
+      transition: 0.3s;
+    }
+
+    .active, .dot:hover {
+      background-color: #ff0000;
+      box-shadow: 0 0 8px #ff0000;
+    }
+    .code-box {
+    background: #161b22;
+    border-radius: 12px;
+    padding: 25px;
+    border: 1px solid #30363d;
+    overflow-x: auto;
+    margin: 20px 0;
+    box-shadow: 0 0 15px rgba(255,0,0,0.2);
+}
+
+.code-box pre {
+    margin: 0;
+    line-height: 1.8;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 16px;
+    color: #e6edf3;
+}
+
+.variable {
+    color: #ffb454;
+    font-weight: bold;
+}
+
+.string {
+    color: #c3e88d;
+}
+
+.keyword {
+    color: #82aaff;
+}
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Blog || Smith Braz || 5M1TH || Red Team Júnior</h1>
+  <p>Military in the Brazilian Navy | Advancedv Cyber Warrior | CyberSecurity | Head of Red Team | Research | Exploit Developer | Threat Hunter | CTF Player | Teacher</p>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#junior">Red Team Júnior</a>
+    <a href="#redes">Redes</a>
+    <a href="#so">Sistemas Operacionais</a>
+    <a href="#impacto">Impacto</a>
+    <a href="#poc">PoC</a>
+    <a href="#responsibledisclosure">Responsible Disclosure</a>
+    <a href="#references">References</a>
+    <a href="#conclusion">Conclusion</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="about">
+  <h2>About me</h2>
+  <p style="text-align: justify;">Professional with more than 25 years of experience in the Brazilian Navy, working in Information Technology since 2004. Specialized in offensive security, network management, and incident response.</p>
+</section>
+
+<section>
+  <div class="profile-container">
+    <img src="../img/smith.jpg" class="profile-img">
+  </div>
+</section>
+
+<section id="junior">
+  <h2>Red Team Júnior</h2>
+  <p style="text-align: justify;">Um Red Team Júnior normalmente não é contratado para "quebrar tudo sozinho". O papel principal é executar atividades técnicas sob supervisão, aprender metodologias de ataque e produzir evidências confiáveis para a equipe.</p>
+  <p style="text-align: justify;">Muitas empresas nem possuem uma posição formal de Red Team Júnior. O profissional costuma entrar como Analista de Segurança Ofensiva, Pentester ou Consultor de Segurança Júnior e evoluir para Red Team.</p>
+  <p style="text-align: justify;">Quando falamos de um Red Team Júnior, é importante entender que a expectativa da empresa não é encontrar alguém que já pense e aja como um atacante avançado. O objetivo é contratar uma pessoa que possua fundamentos sólidos, curiosidade técnica e capacidade de executar tarefas com qualidade e segurança. Em muitos casos, o gestor prefere um júnior organizado e disciplinado do que alguém que conhece várias técnicas ofensivas, mas não consegue documentar o que faz.</p>
+  <p style="text-align: justify;">Na prática, o dia a dia costuma ser menos glamouroso do que a imagem que muitos têm da área. Boa parte do trabalho envolve entender ambientes, coletar informações, validar hipóteses e produzir evidências. Antes de explorar qualquer vulnerabilidade, existe um esforço significativo para mapear sistemas, identificar ativos e compreender como os diferentes componentes de uma infraestrutura se relacionam. É comum um profissional iniciante passar horas analisando resultados de varreduras, investigando comportamentos aparentemente estranhos de uma aplicação ou tentando entender por que determinada técnica não funcionou em um ambiente específico.</p>
+  <p style="text-align: justify;">O diferencial do júnior não está necessariamente na sofisticação técnica das descobertas, mas na confiabilidade do trabalho. Quando um líder técnico delega uma tarefa, espera receber de volta informações corretas, bem documentadas e reproduzíveis. Se o profissional afirma ter encontrado uma vulnerabilidade, ele deve ser capaz de demonstrar claramente onde ela está, como foi identificada e qual impacto ela pode causar. Essa habilidade de transformar achados técnicos em evidências concretas costuma ser mais valiosa no início da carreira do que conhecer técnicas avançadas de invasão.</p>
+  <p style="text-align: justify;">Outro ponto importante é que o júnior normalmente trabalha muito próximo de profissionais mais experientes. Participa de operações ofensivas, acompanha discussões estratégicas e executa partes específicas de atividades maiores. Isso significa que grande parte do aprendizado acontece durante as investigações reais. Um bom júnior faz perguntas, procura entender o raciocínio por trás das decisões técnicas e tenta conectar conceitos de redes, sistemas operacionais, desenvolvimento e segurança.</p>
+  <p style="text-align: justify;">Do ponto de vista dos resultados esperados, uma empresa geralmente quer perceber evolução constante. Nos primeiros meses, espera-se que a pessoa consiga utilizar ferramentas de mercado de forma competente e compreender os fundamentos dos ataques que está executando. Depois de algum tempo, já é esperado que ela consiga conduzir atividades de menor complexidade sozinha, identificando vulnerabilidades comuns e produzindo relatórios com pouca necessidade de revisão. À medida que ganha experiência, começa a contribuir não apenas com execução, mas também com análise e tomada de decisão.</p>
+  <p style="text-align: justify;">Existe também uma expectativa implícita de maturidade profissional. Em segurança ofensiva, o acesso a informações sensíveis é frequente. Por isso, características como responsabilidade, ética, discrição e cuidado com dados são tão importantes quanto o conhecimento técnico. Um profissional que demonstra confiança excessiva ou imprudência geralmente preocupa mais do que alguém que admite não conhecer determinado assunto, mas está disposto a aprender.</p>
+  <p style="text-align: justify;">O foco é ter uma boa base técnica e aprender metodologias ofensivas.</p>
+  <p></p>
+</section>
+  
+<section id="redes"> 
+  <h2>Redes</h2>
+  <p style="text-align: justify;">Redes são a base da comunicação entre sistemas, e entender como dados, protocolos e serviços trafegam permite ao Red Team identificar superfícies de ataque, interpretar comportamentos e explorar vulnerabilidades de forma eficaz.</p>
+  <ul>
+    <li>Modelo OSI e TCP/IP;</li>
+    <li>DNS, DHCP, HTTP/HTTPS;</li>
+    <li>Sub-redes e roteamento básico; e</li>
+    <li>Wireshark para análise de tráfego.</li>
+  </ul>
+</section>
+
+<section id="so"> 
+  <h2>Sistemas Operacionais</h2>
+  <p style="text-align: justify;">Os sistemas operacionais controlam processos, permissões, memória, usuários e serviços, e compreender seu funcionamento permite ao Red Team identificar configurações inseguras, explorar vulnerabilidades e entender como manter ou escalar acesso dentro de um ambiente.</p>
+  <ul>
+    <li>Linux intermediário (Desktop e Server);</li>
+    <li>Windows básico/intermediário (Desktop e Server); e</li>
+    <li>Linha de comando (Bash, Prompt CMD e PowerShell).</li>
+  </ul>
+</section>
+
+<section id="pentest"> 
+  <h2>Sistemas Operacionais</h2>
+  <p style="text-align: justify;">Os sistemas operacionais controlam processos, permissões, memória, usuários e serviços, e compreender seu funcionamento permite ao Red Team identificar configurações inseguras, explorar vulnerabilidades e entender como manter ou escalar acesso dentro de um ambiente.</p>
+  <ul>
+    <li>Linux intermediário (Desktop e Server);</li>
+    <li>Windows básico/intermediário (Desktop e Server); e</li>
+    <li>Linha de comando (Bash, Prompt CMD e PowerShell).</li>
+  </ul>
+</section>
+
+  
+<section id="conclusion">
+  <h2>Conclusion</h2>
+  <p style="text-align: justify;">A obtenção do CVE-2026-97882 representa mais do que a identificação de uma vulnerabilidade específica. Ela simboliza uma trajetória construída através de estudo contínuo, análise de código, criação de laboratórios, desenvolvimento de ambientes vulneráveis e colaboração com outros pesquisadores da comunidade de segurança.</p>
+  <p style="text-align: justify;">Cada vulnerabilidade encontrada é uma oportunidade de aprendizado, contribuindo para o fortalecimento da segurança de aplicações e para o crescimento profissional dentro da área de pesquisa de vulnerabilidades.</p>
+  <p> </p>
+</section>
+
+<section>
+  <h2>"Hack to learn. Research to improve. Disclose to protect."</h2>
+</section>
+
+  <p></p>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Email: thiago.smith.braz@gmail.com</p> 
+  <p>LinkedIn: <a href="https://www.linkedin.com/in/smith-braz" target="_blank">Smith Braz</a></p> 
+  <p>GitHub: <a href="https://github.com/smithbraz" target="_blank">smithbraz</a></p>
+  <p>OffSec: <a href="https://credentials.offsec.com/profile/thiagosmithrochabraz536873/wallet" target="_blank">Credentials</a></p>
+  <p>Credly: <a href="https://www.credly.com/users/smith-braz/badges" target="_blank">Badges</a></p>
+  <p>TryHackMe: <a href="https://tryhackme.com/p/5m1th" target="_blank">Profile</a></p>
+</section>
+
+<footer>
+  <p>&copy; 2027 Smith Braz || 5M1TH - Todos os direitos reservados</p>
+</footer>
+
+<script>
+let slideIndex = 1;
+let autoSlide;
+
+showSlides(slideIndex);
+startAutoSlide();
+
+function changeSlide(n) {
+  showSlides(slideIndex += n);
+}
+
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  let slides = document.getElementsByClassName("slide");
+  let dots = document.getElementsByClassName("dot");
+
+  if (n > slides.length) slideIndex = 1;
+  if (n < 1) slideIndex = slides.length;
+
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+
+  slides[slideIndex-1].style.display = "block";
+  dots[slideIndex-1].className += " active";
+}
+
+function startAutoSlide() {
+  autoSlide = setInterval(() => changeSlide(1), 4000);
+}
+
+document.getElementById("cyberSlideshow").addEventListener("mouseenter", () => clearInterval(autoSlide));
+document.getElementById("cyberSlideshow").addEventListener("mouseleave", () => startAutoSlide());
+</script>
+
+</body>
+</html>
