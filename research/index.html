@@ -211,6 +211,7 @@
     <a href="#cve">CVE Research Journey</a>
     <a href="#vulnerability">Vulnerability Overview</a>
     <a href="#codigo">Código Vulnerável</a>
+    <a href="#impacto">Impacto</a>
     <a href="#poc">PoC</a>
     <a href="#responsibledisclosure">Responsible Disclosure</a>
     <a href="#references">References</a>
@@ -264,8 +265,20 @@
   <p style="text-align: justify;"> Como os valores de <strong>FID</strong> e <strong>Pass</strong> são inseridos diretamente na consulta SQL, um atacante pode injetar comandos SQL arbitrários e alterar a lógica de autenticação da   aplicação.</p>
 </section>
 
-<section id="poc"> 
+<section id="impacto"> 
   <h2>Impacto</h2>
+  <p>A exploração da vulnerabilidade permitia que um atacante não autenticado:</p>
+  <ul>
+    <li>Burlasse completamente o mecanismo de autenticação;</li>
+    <li>Assumisse a identidade de contas de professores;</li>
+    <li>Obtivesse uma sessão PHP autenticada válida;</li>
+    <li>Acessasse funcionalidades internas restritas; e</li>
+    <li>Encadeasse a falha com outras vulnerabilidades autenticadas para ampliar o impacto do comprometimento.</li>
+  </ul>
+</section>
+  
+<section id="poc"> 
+  <h2>Proof of Concept (PoC)</h2>
   <h3>Faculty ID</h3>
   <div class="code-box">
   <pre><code>
