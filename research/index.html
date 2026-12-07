@@ -167,6 +167,36 @@
       background-color: #ff0000;
       box-shadow: 0 0 8px #ff0000;
     }
+    .code-box {
+    background: #161b22;
+    border-radius: 12px;
+    padding: 25px;
+    border: 1px solid #30363d;
+    overflow-x: auto;
+    margin: 20px 0;
+    box-shadow: 0 0 15px rgba(255,0,0,0.2);
+}
+
+.code-box pre {
+    margin: 0;
+    line-height: 1.8;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 16px;
+    color: #e6edf3;
+}
+
+.variable {
+    color: #ffb454;
+    font-weight: bold;
+}
+
+.string {
+    color: #c3e88d;
+}
+
+.keyword {
+    color: #82aaff;
+}
 
   </style>
 </head>
@@ -219,7 +249,18 @@
   
 <section id="codigo">
   <h2>Código Vulnerável</h2>
-  <p></p>
+  <p style="text-align: justify;"> O código abaixo demonstra a vulnerabilidade responsável pelo bypass de autenticação. Os parâmetros fornecidos pelo usuário são concatenados diretamente na consulta SQL sem a utilização de prepared statements ou consultas parametrizadas.</p>
+  <div class="code-box">
+  <pre><code>
+  <span class="variable">$x</span> = $_POST[<span class="string">"fid"</span>];
+  <span class="variable">$y</span> = $_POST[<span class="string">"pass"</span>];
+
+  <span class="variable">$sql</span> = <span class="string">"SELECT * FROM facutlytable
+      WHERE FID='"</span> . <span class="variable">$x</span> . <span class="string">"'
+      AND Pass='"</span> . <span class="variable">$y</span> . <span class="string">"'"</span>;
+  </code></pre>
+  </div>
+  <p style="text-align: justify;"> Como os valores de <strong>FID</strong> e <strong>Pass</strong> são inseridos diretamente na consulta SQL, um atacante pode injetar comandos SQL arbitrários e alterar a lógica de autenticação da   aplicação.</p>
   <p style="text-align: justify;">Devido à manipulação da condição lógica, a consulta passava a retornar registros válidos independentemente da senha fornecida.</p>
   <p></p>
   <p style="text-align: justify;">Em outras palavras, a condição injetada transformava a expressão de autenticação em uma condição sempre verdadeira, permitindo o acesso indevido à aplicação.</p>
