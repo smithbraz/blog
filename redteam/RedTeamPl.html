@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog || Smith Braz || 5M1TH</title>
+
+  <style>
+    body {
+      font-family: 'Consolas', 'Courier New', monospace;
+      margin: 0;
+      background: #0d0d0d;
+      color: #e0e0e0;
+    }
+
+    header {
+      background: linear-gradient(90deg, #0d0d0d, #1a1a1a);
+      color: #ff0000;
+      padding: 30px;
+      text-align: center;
+      border-bottom: 2px solid #ff0000;
+      text-shadow: 0 0 10px #ff0000;
+    }
+
+    nav a {
+      color: #ffff00;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff0000;
+      text-shadow: 0 0 8px #ff0000;
+    }
+
+    section {
+      padding: 40px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h2 {
+      color: #ff0000;
+      border-left: 4px solid #ff0000;
+      padding-left: 10px;
+      text-shadow: 0 0 8px #ff0000;
+    }
+
+    ul li {
+      margin-bottom: 10px;
+    }
+
+    .talks {
+      background: #1a1a1a;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 1px solid #ffff00;
+      box-shadow: 0 0 10px rgba(255,255,0,0.4);
+    }
+
+    footer {
+      background: #0d0d0d;
+      color: #666;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+      border-top: 2px solid #ff0000;
+    }
+
+    a { color: #ffff00; }
+    a:hover { color: #ff0000; }
+
+    /* FOTO PERFIL */
+    .profile-container {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .profile-img {
+      width: 400px;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #ff0000;
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+      transition: 0.3s;
+      max-widdth: 80%;
+      height: auto;
+    }
+
+    .profile-img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(255, 0, 0, 1);
+    }
+
+    /* SLIDESHOW */
+    .slideshow-container {
+      position: relative;
+      max-width: 700px;
+      margin: 40px auto;
+      border: 2px solid #ff0000;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(255,0,0,0.8);
+      background: #000;
+    }
+
+    .slide {
+      display: none;
+    }
+
+    .slide img {
+      width: 100%;
+      display: block;
+      animation: fadeEffect 1s;
+    }
+
+    @keyframes fadeEffect {
+      from { opacity: 0.4 }
+      to { opacity: 1 }
+    }
+
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      padding: 12px;
+      color: #ffff00;
+      font-weight: bold;
+      font-size: 20px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 50%;
+      transform: translateY(-50%);
+      transition: 0.3s;
+    }
+
+    .prev { left: 15px; }
+    .next { right: 15px; }
+
+    .prev:hover, .next:hover {
+      background: #ff0000;
+      color: #000;
+      box-shadow: 0 0 10px #ff0000;
+    }
+
+    .dots {
+      text-align: center;
+      padding: 10px;
+      background: #111;
+    }
+
+    .dot {
+      cursor: pointer;
+      height: 12px;
+      width: 12px;
+      margin: 0 4px;
+      background-color: #444;
+      border-radius: 50%;
+      display: inline-block;
+      transition: 0.3s;
+    }
+
+    .active, .dot:hover {
+      background-color: #ff0000;
+      box-shadow: 0 0 8px #ff0000;
+    }
+    .code-box {
+    background: #161b22;
+    border-radius: 12px;
+    padding: 25px;
+    border: 1px solid #30363d;
+    overflow-x: auto;
+    margin: 20px 0;
+    box-shadow: 0 0 15px rgba(255,0,0,0.2);
+}
+
+.code-box pre {
+    margin: 0;
+    line-height: 1.8;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 16px;
+    color: #e6edf3;
+}
+
+.variable {
+    color: #ffb454;
+    font-weight: bold;
+}
+
+.string {
+    color: #c3e88d;
+}
+
+.keyword {
+    color: #82aaff;
+}
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Blog || Smith Braz || 5M1TH || Red Team Pleno</h1>
+  <p>Military in the Brazilian Navy | Advancedv Cyber Warrior | CyberSecurity | Head of Red Team | Research | Exploit Developer | Threat Hunter | CTF Player | Teacher</p>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#pleno">Red Team Pl</a>
+    <a href="#ad">Active Directory</a>
+    <a href="#post">Post</a>
+    <a href="#programacao">Programação</a>
+    <a href="#evasao">Evasão</a>
+    <a href="#cloud">Cloud</a>
+    <a href="#tools">Ferramentas</a>
+    <a href="#frameworks">Frameworks</a>
+    <a href="#certs">Certificações</a>
+    <a href="#conclusion">Conclusion</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="about">
+  <h2>About me</h2>
+  <p style="text-align: justify;">Professional with more than 25 years of experience in the Brazilian Navy, working in Information Technology since 2004. Specialized in offensive security, network management, and incident response.</p>
+</section>
+
+<section>
+  <div class="profile-container">
+    <img src="../img/smith.jpg" class="profile-img">
+  </div>
+</section>
+
+<section id="pleno">
+  <h2>Red Team Pleno</h2>
+  <p style="text-align: justify;">Além de explorar vulnerabilidades, o profissional já consegue conduzir operações ofensivas mais complexas.</p>
+  <p style="text-align: justify;">O salto de júnior para pleno não acontece quando a pessoa aprende mais ferramentas. Ele acontece quando ela deixa de ser alguém que executa tarefas e passa a ser alguém que resolve problemas.</p>
+  <p style="text-align: justify;">Um Red Team Pleno já não depende constantemente de um profissional mais experiente para definir o que deve ser feito. Quando recebe um objetivo, consegue planejar a abordagem, escolher as técnicas adequadas, adaptar-se aos obstáculos encontrados e justificar suas decisões. Existe uma diferença importante entre saber executar um ataque e saber construir uma cadeia de ataque. O júnior normalmente trabalha em partes do processo; o pleno começa a enxergar o ambiente como um todo.</p>
+  <p style="text-align: justify;">No dia a dia, isso significa que o profissional deixa de focar apenas em vulnerabilidades isoladas e passa a pensar em caminhos de comprometimento. Em vez de procurar apenas uma falha específica, ele tenta entender como um atacante real utilizaria diferentes fragilidades para alcançar um objetivo maior. Por exemplo, o ponto mais relevante pode não ser uma vulnerabilidade crítica, mas uma combinação de permissões excessivas, configurações inadequadas e credenciais expostas que permitam comprometer um domínio inteiro.</p>
+  <p style="text-align: justify;">Nesse estágio, o conhecimento de Active Directory costuma se tornar central. Muitas operações de Red Team giram em torno da identificação de relações de confiança, movimentação lateral, abuso de permissões e escalonamento de privilégios. O pleno não apenas executa ferramentas como BloodHound ou Impacket; ele entende o que os resultados significam, quais são os caminhos de ataque mais prováveis e qual seria o impacto para a organização.</p>
+  <p style="text-align: justify;">Outra mudança importante é a capacidade de investigar situações inesperadas. Um júnior tende a seguir metodologias relativamente conhecidas. Um pleno precisa lidar com cenários em que nada funciona como o esperado. Pode encontrar sistemas legados, controles de segurança diferentes, aplicações proprietárias ou ambientes híbridos envolvendo nuvem e infraestrutura local. Nesses momentos, o profissional precisa raciocinar, pesquisar, testar hipóteses e adaptar técnicas já conhecidas.</p>
+  <p style="text-align: justify;">A documentação também muda de nível. Enquanto o júnior normalmente descreve descoberta e exploração, o pleno começa a produzir análises mais profundas. Seu relatório não explica apenas como uma vulnerabilidade foi explorada, mas por que ela é relevante para o negócio, qual cadeia de eventos permitiu o ataque e quais ações teriam maior prioridade para mitigar o risco.</p>
+  <p style="text-align: justify;">Em operações de Red Team, espera-se que o pleno consiga operar com um grau significativo de autonomia. Ele pode ser responsável por etapas inteiras de uma campanha ofensiva, executando reconhecimento, obtenção de acesso inicial, movimentação lateral e coleta de evidências sem supervisão constante. Ainda existe acompanhamento estratégico de profissionais seniores, mas já há confiança para que ele tome decisões técnicas por conta própria.</p>
+  <p style="text-align: justify;">Também surge uma responsabilidade indireta de liderança. Embora não seja necessariamente gestor, o pleno frequentemente orienta profissionais juniores. Revisa relatórios, ajuda em investigações complexas e compartilha conhecimento adquirido em projetos anteriores. Isso exige não apenas domínio técnico, mas capacidade de comunicação e colaboração.</p>
+  <p style="text-align: justify;">Quando uma empresa avalia um Red Team Pleno, geralmente procura alguém que consiga responder a perguntas como: "Se eu colocá-lo diante de um ambiente desconhecido, ele consegue entender o cenário, identificar oportunidades de ataque, demonstrar riscos reais e entregar resultados confiáveis sem precisar ser conduzido o tempo todo?" Se a resposta for sim, provavelmente já estamos falando de um profissional pleno.</p>
+  <p></p>
+</section>
+  
+<section id="ad"> 
+  <h2>Active Directory (AD)</h2>
+  <p style="text-align: justify;">É o principal alvo em ambientes corporativos, concentrando identidades, permissões e recursos críticos para movimentação lateral e escalonamento de privilégios.</p>
+  <ul>
+    <li>Arquitetura AD: Compreender domínios, florestas, OUs e controladores de domínio permite identificar caminhos de ataque e relações de confiança exploráveis;</li>
+    <li>Kerberos: É o protocolo de autenticação mais usado no AD, sendo essencial para explorar ataques como Kerberoasting, AS-REP Roasting e Pass-the-Ticket;</li>
+    <li>LDAP: Permite consultar e enumerar informações do AD, ajudando na descoberta de usuários, grupos, permissões e ativos do ambiente;</li>
+    <li>GPO (Group Policy Objects): Configurações mal gerenciadas podem ser abusadas para obter persistência, movimentação lateral ou execução remota de código; e</li>
+    <li>Trusts: Relações de confiança entre domínios e florestas podem ampliar a superfície de ataque e possibilitar comprometimentos além do domínio inicial.</li>
+  </ul>
+</section>
+
+<section id="post"> 
+  <h2>Pós-Exploração</h2>
+  <p style="text-align: justify;">Fase em que o Red Team avalia o impacto do comprometimento, mapeia o ambiente e identifica oportunidades para avançar no ataque.</p>
+  <ul>
+    <li>Privilege Escalation: Permite obter privilégios mais elevados no sistema ou domínio, ampliando o acesso e o controle sobre os ativos comprometidos;</li>
+    <li>Credential Dumping: Consiste na obtenção de credenciais armazenadas em memória, disco ou sistemas de autenticação para validar riscos de comprometimento de contas;</li>
+    <li>Lateral Movement: Técnica utilizada para se movimentar entre máquinas e sistemas da rede, simulando a progressão de um invasor após o acesso inicial; e</li>
+    <li>Persistence: Envolve mecanismos para manter o acesso ao ambiente comprometido, mesmo após reinicializações ou tentativas de remediação.</li>
+  </ul>
+</section>
+
+<section id="programacao"> 
+  <h2>Programação</h2>
+  <p style="text-align: justify;">Fundamental para desenvolver ferramentas, automatizar tarefas e compreender o funcionamento interno de aplicações e sistemas avaliados durante os testes.</p>
+  <ul>
+    <li>Python intermediário/avançado: Permite criar scripts de automação, ferramentas de enumeração, exploração e processamento de grandes volumes de dados de forma rápida e eficiente.;</li>
+    <li>PowerShell avançado: Essencial para operações em ambientes Windows, automação de tarefas, enumeração do Active Directory e simulação realista de técnicas utilizadas por atacantes.; e</li>
+    <li>C# básico: Auxilia na compreensão, adaptação e desenvolvimento de ferramentas voltadas para Windows e .NET, amplamente utilizadas em operações de Red Team.</li>
+  </ul>
+</section>
+
+<section id="evasao"> 
+  <h2>Evasão de Defesas</h2>
+  <p style="text-align: justify;">Permite avaliar a capacidade dos controles de segurança em detectar atividades adversárias e medir a eficácia dos mecanismos defensivos.</p>
+  <ul>
+    <li>Bypass de antivírus: Importante para testar a resiliência das soluções antivírus diante de artefatos e comportamentos utilizados em ataques reais.;</li>
+    <li>Bypass de EDR: Auxilia na validação da capacidade de detecção e resposta dos EDRs, identificando lacunas em monitoramento e proteção.;</li>
+    <li>OpSec (Operational Security): Essencial para minimizar rastros durante a operação, aumentando o realismo da simulação e reduzindo a probabilidade de detecção prematura.; e</li>
+    <li>Living Off The Land (LOLBins): Consiste no uso de ferramentas nativas do sistema para executar ações, simulando técnicas comuns de adversários e reduzindo dependências de artefatos externos.</li>
+  </ul>
+</section>
+
+<section id="cloud"> 
+  <h2>Cloud Security</h2>
+  <p style="text-align: justify;">Fundamental para avaliar riscos, superfícies de ataque e configurações incorretas em ambientes de nuvem amplamente adotados pelas organizações.</p>
+  <ul>
+    <li>Microsoft Azure: Permite identificar falhas em serviços, recursos e integrações de nuvem que podem resultar em comprometimento de dados ou escalonamento de privilégios;</li>
+    <li>Microsoft Entra ID (Azure AD): Essencial para analisar identidades, autenticação, aplicações corporativas e permissões que podem ser exploradas em ataques baseados em nuvem; </li>
+    <li>AWS: Capacita o profissional a avaliar exposições em serviços, armazenamento, redes e configurações de segurança da principal plataforma de nuvem do mercado.; e</li>
+    <li>IAM (Identity and Access Management): Crucial para identificar excessos de permissão, relações de confiança indevidas e oportunidades de escalonamento de privilégios em ambientes cloud.</li>
+  </ul>
+</section>
+
+<section id="tools"> 
+  <h2>Ferramentas</h2>
+  <p style="text-align: justify;">O domínio das principais ferramentas de Red Team é essencial para executar avaliações de segurança de forma eficiente, automatizar atividades, simular técnicas utilizadas por adversários reais e identificar vulnerabilidades em ambientes corporativos com maior precisão.</p>
+  <ul>
+    <li>Cobalt Strike: Amplamente utilizado em simulações avançadas de adversários, permitindo operações de comando e controle, pós-exploração e movimentação lateral; </li>
+    <li>Sliver: Framework moderno de Command and Control (C2) que auxilia na execução de operações red team e na emulação de ameaças em ambientes corporativos;</li>
+    <li>BloodHound: Essencial para mapear relações de confiança e caminhos de ataque no Active Directory, identificando oportunidades de escalonamento de privilégios; </li>
+    <li>Mimikatz: Ferramenta importante para compreender riscos relacionados a autenticação, credenciais e mecanismos de segurança em ambientes Windows;</li>
+    <li>CrackMapExec / NetExec: Facilita a validação de acessos, enumeração de ambientes e avaliação de configurações de segurança em redes corporativas; e</li>
+    <li>Impacket: Conjunto de bibliotecas e ferramentas amplamente utilizado para interagir com protocolos de rede, automatizar testes e simular técnicas de ataque em ambientes Windows.</li>
+  </ul>
+</section>
+
+<section id="certs"> 
+  <h2>Certificações úteis</h2>
+  <p style="text-align: justify;">Certificações especializadas ajudam a validar conhecimentos práticos, demonstrar experiência técnica e aprofundar competências essenciais para operações de Red Team e testes avançados de segurança ofensiva.</p>
+  <ul>
+    <li>OSCP;</li>
+    <li>CRTO; </li>
+    <li>CRTP; e</li>
+    <li>CPTS. </li>
+  </ul>
+  <p style="text-align: justify;">OSCP (Offensive Security Certified Professional): Referência no mercado de segurança ofensiva, valida habilidades práticas de exploração, pós-exploração e comprometimento de ambientes corporativos.</p>
+  <p style="text-align: justify;">CRTO (Certified Red Team Operator): Focada em operações de Red Team em ambientes Windows e Active Directory, com ênfase em evasão, Command and Control e movimentação lateral.</p>
+  <p style="text-align: justify;">CRTP (Certified Red Team Professional): Certificação voltada para ataques em Active Directory, cobrindo enumeração, escalonamento de privilégios e abuso de configurações inseguras.</p>
+  <p style="text-align: justify;">CPTS (Certified Penetration Testing Specialist): Certificação prática que abrange metodologias modernas de pentest, exploração de vulnerabilidades, Active Directory e pós-exploração em ambientes corporativos.</p>
+</section>
+  
+<section id="conclusion">
+  <h2>Conclusion</h2>
+  <p style="text-align: justify;">Enquanto o Red Team Júnior é avaliado pela qualidade da execução, o Red Team Pleno é avaliado pela capacidade de investigação, autonomia e construção de cenários de ataque que reproduzam ameaças reais de forma consistente. Isso é o que o aproxima do nível sênior.</p>
+  <p> </p>
+</section>
+
+<section>
+  <h2>"Hack to learn. Research to improve. Disclose to protect."</h2>
+</section>
+
+  <p></p>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Email: thiago.smith.braz@gmail.com</p> 
+  <p>LinkedIn: <a href="https://www.linkedin.com/in/smith-braz" target="_blank">Smith Braz</a></p> 
+  <p>GitHub: <a href="https://github.com/smithbraz" target="_blank">smithbraz</a></p>
+  <p>OffSec: <a href="https://credentials.offsec.com/profile/thiagosmithrochabraz536873/wallet" target="_blank">Credentials</a></p>
+  <p>Credly: <a href="https://www.credly.com/users/smith-braz/badges" target="_blank">Badges</a></p>
+  <p>TryHackMe: <a href="https://tryhackme.com/p/5m1th" target="_blank">Profile</a></p>
+</section>
+
+<footer>
+  <p>&copy; 2027 Smith Braz || 5M1TH - Todos os direitos reservados</p>
+</footer>
+
+<script>
+let slideIndex = 1;
+let autoSlide;
+
+showSlides(slideIndex);
+startAutoSlide();
+
+function changeSlide(n) {
+  showSlides(slideIndex += n);
+}
+
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  let slides = document.getElementsByClassName("slide");
+  let dots = document.getElementsByClassName("dot");
+
+  if (n > slides.length) slideIndex = 1;
+  if (n < 1) slideIndex = slides.length;
+
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+
+  slides[slideIndex-1].style.display = "block";
+  dots[slideIndex-1].className += " active";
+}
+
+function startAutoSlide() {
+  autoSlide = setInterval(() => changeSlide(1), 4000);
+}
+
+document.getElementById("cyberSlideshow").addEventListener("mouseenter", () => clearInterval(autoSlide));
+document.getElementById("cyberSlideshow").addEventListener("mouseleave", () => startAutoSlide());
+</script>
+
+</body>
+</html>
