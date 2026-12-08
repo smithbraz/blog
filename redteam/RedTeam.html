@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog || Smith Braz || 5M1TH</title>
+
+  <style>
+    body {
+      font-family: 'Consolas', 'Courier New', monospace;
+      margin: 0;
+      background: #0d0d0d;
+      color: #e0e0e0;
+    }
+
+    header {
+      background: linear-gradient(90deg, #0d0d0d, #1a1a1a);
+      color: #ff0000;
+      padding: 30px;
+      text-align: center;
+      border-bottom: 2px solid #ff0000;
+      text-shadow: 0 0 10px #ff0000;
+    }
+
+    nav a {
+      color: #ffff00;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff0000;
+      text-shadow: 0 0 8px #ff0000;
+    }
+
+    section {
+      padding: 40px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h2 {
+      color: #ff0000;
+      border-left: 4px solid #ff0000;
+      padding-left: 10px;
+      text-shadow: 0 0 8px #ff0000;
+    }
+
+    ul li {
+      margin-bottom: 10px;
+    }
+
+    .talks {
+      background: #1a1a1a;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 1px solid #ffff00;
+      box-shadow: 0 0 10px rgba(255,255,0,0.4);
+    }
+
+    footer {
+      background: #0d0d0d;
+      color: #666;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+      border-top: 2px solid #ff0000;
+    }
+
+    a { color: #ffff00; }
+    a:hover { color: #ff0000; }
+
+    /* FOTO PERFIL */
+    .profile-container {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .profile-img {
+      width: 400px;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #ff0000;
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+      transition: 0.3s;
+      max-widdth: 80%;
+      height: auto;
+    }
+
+    .profile-img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(255, 0, 0, 1);
+    }
+
+    /* SLIDESHOW */
+    .slideshow-container {
+      position: relative;
+      max-width: 700px;
+      margin: 40px auto;
+      border: 2px solid #ff0000;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(255,0,0,0.8);
+      background: #000;
+    }
+
+    .slide {
+      display: none;
+    }
+
+    .slide img {
+      width: 100%;
+      display: block;
+      animation: fadeEffect 1s;
+    }
+
+    @keyframes fadeEffect {
+      from { opacity: 0.4 }
+      to { opacity: 1 }
+    }
+
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      padding: 12px;
+      color: #ffff00;
+      font-weight: bold;
+      font-size: 20px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 50%;
+      transform: translateY(-50%);
+      transition: 0.3s;
+    }
+
+    .prev { left: 15px; }
+    .next { right: 15px; }
+
+    .prev:hover, .next:hover {
+      background: #ff0000;
+      color: #000;
+      box-shadow: 0 0 10px #ff0000;
+    }
+
+    .dots {
+      text-align: center;
+      padding: 10px;
+      background: #111;
+    }
+
+    .dot {
+      cursor: pointer;
+      height: 12px;
+      width: 12px;
+      margin: 0 4px;
+      background-color: #444;
+      border-radius: 50%;
+      display: inline-block;
+      transition: 0.3s;
+    }
+
+    .active, .dot:hover {
+      background-color: #ff0000;
+      box-shadow: 0 0 8px #ff0000;
+    }
+    .code-box {
+    background: #161b22;
+    border-radius: 12px;
+    padding: 25px;
+    border: 1px solid #30363d;
+    overflow-x: auto;
+    margin: 20px 0;
+    box-shadow: 0 0 15px rgba(255,0,0,0.2);
+}
+
+.code-box pre {
+    margin: 0;
+    line-height: 1.8;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 16px;
+    color: #e6edf3;
+}
+
+.variable {
+    color: #ffb454;
+    font-weight: bold;
+}
+
+.string {
+    color: #c3e88d;
+}
+
+.keyword {
+    color: #82aaff;
+}
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Blog || Smith Braz || 5M1TH || Red Team Júnior</h1>
+  <p>Military in the Brazilian Navy | Advancedv Cyber Warrior | CyberSecurity | Head of Red Team | Research | Exploit Developer | Threat Hunter | CTF Player | Teacher</p>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#definicao">Definição</a>
+    <a href="#objetivo">Objetivo</a>
+    <a href="#responsabilidade">Responsabilidades</a>
+    <a href="#Atividades">Atividades</a>
+    <a href="#ciclo">Ciclo de Execução</a>
+    <a href="#conclusion">Conclusion</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="about">
+  <h2>About me</h2>
+  <p style="text-align: justify;">Professional with more than 25 years of experience in the Brazilian Navy, working in Information Technology since 2004. Specialized in offensive security, network management, and incident response.</p>
+</section>
+
+<section>
+  <div class="profile-container">
+    <img src="../img/smith.jpg" class="profile-img">
+  </div>
+</section>
+
+<section id="definicao">
+  <h2>O que é Red Team</h2>
+  <p style="text-align: justify;">Red Team é uma equipe ou atividade especializada em simular ataques, adversários ou cenários de ameaça para testar a capacidade de defesa de uma organização, sistema, processo ou equipe.</p>
+  <p style="text-align: justify;">Quando falamos de objetivo do Red Team, muitas pessoas pensam que o propósito é apenas "hackear a empresa". Na realidade, o objetivo é muito mais estratégico: avaliar a capacidade real de uma organização resistir, detectar e responder a um ataque adversário realista.</p>
+  <p></p>
+</section>
+  
+<section id="objetivos"> 
+  <h2>Objetivo do Red Team</h2>
+  <p style="text-align: justify;">Redes são a base da comunicação entre sistemas, e entender como dados, protocolos e serviços trafegam permite ao Red Team identificar superfícies de ataque, interpretar comportamentos e explorar vulnerabilidades de forma eficaz.</p>
+  <ul>
+    <li>Modelo OSI e TCP/IP;</li>
+    <li>DNS, DHCP, HTTP/HTTPS, SMB, FTP, SQL, SSH, RDP, TELNET e etc;</li>
+    <li>Sub-redes e roteamento básico; e</li>
+    <li>Wireshark para análise de tráfego.</li>
+  </ul>
+</section>
+
+<section id="so"> 
+  <h2>Sistemas Operacionais</h2>
+  <p style="text-align: justify;">O Red Team tem como principal objetivo identificar vulnerabilidades, falhas de processo e deficiências nos mecanismos de detecção e resposta antes que essas fraquezas possam ser exploradas por um atacante real. Diferentemente de uma auditoria tradicional, que geralmente se concentra na verificação de conformidade e controles específicos, o Red Team atua como um adversário realista, simulando comportamentos e estratégias utilizadas por invasores para alcançar objetivos definidos sem ser detectado pelas equipes de defesa.</p>
+  <p style="text-align: justify;">Durante um exercício de Red Team, os profissionais podem buscar demonstrar a possibilidade de acesso a dados confidenciais, validar se seria possível obter privilégios administrativos em sistemas críticos e comprovar até onde um invasor conseguiria avançar dentro do ambiente corporativo. Além disso, o exercício permite avaliar a eficácia dos controles de segurança implementados pela organização, verificar a capacidade do SOC (Security Operations Center) de identificar atividades suspeitas e medir o desempenho da Blue Team na investigação e resposta aos incidentes simulados. Como resultado, a organização obtém uma visão realista de sua postura de segurança, compreendendo não apenas quais vulnerabilidades existem, mas também como essas vulnerabilidades poderiam ser exploradas na prática e qual seria sua capacidade de detectar, responder e conter um ataque real.</p>
+</section>
+
+<section id="responsabilidades"> 
+  <h2>Responsabilidades do Red Team - Equipe ofensiva.</h2>
+  <p style="text-align: justify;">O Red Team é a equipe ofensiva responsável por simular o comportamento de um adversário real com o objetivo de avaliar a capacidade de defesa da organização. Suas atividades são planejadas para reproduzir cenários realistas de ataque, permitindo identificar falhas que poderiam ser exploradas por agentes maliciosos em situações reais.</p>
+  <p style="text-align: justify;">Entre suas principais responsabilidades está a simulação de ataques reais, buscando reproduzir técnicas, táticas e procedimentos utilizados por cibercriminosos, grupos de ransomware, ameaças persistentes avançadas (APTs) ou outros perfis de adversários. Durante essas simulações, a equipe avalia até que ponto seria possível comprometer ativos críticos e quais mecanismos de proteção são capazes de impedir ou detectar suas ações.</p>
+  <p style="text-align: justify;">Outra responsabilidade importante consiste na identificação e exploração controlada de vulnerabilidades existentes no ambiente. O objetivo não é causar danos, mas demonstrar como falhas técnicas, erros de configuração ou deficiências de processo poderiam ser utilizadas por um invasor para obter acesso não autorizado ou atingir objetivos específicos.</p>
+  <p style="text-align: justify;">O Red Team também realiza exercícios de engenharia social para avaliar o fator humano na segurança da organização. Essas atividades podem envolver simulações de phishing, vishing, interação presencial autorizada ou outras abordagens que permitam verificar a capacidade dos colaboradores de reconhecer e responder adequadamente a tentativas de manipulação.</p>
+  <p style="text-align: justify;">Além disso, a equipe é responsável por testar controles físicos, humanos e tecnológicos de forma integrada. Isso inclui a avaliação de mecanismos de controle de acesso físico, procedimentos operacionais, políticas de segurança, sistemas de monitoramento, soluções de proteção e a atuação das equipes responsáveis pela defesa do ambiente.</p>
+  <p style="text-align: justify;">Ao final de cada exercício, o Red Team produz relatórios detalhados contendo evidências das atividades realizadas, descrição dos caminhos utilizados para atingir os objetivos definidos, análise dos controles que falharam ou tiveram sucesso e recomendações para mitigação dos riscos identificados. Esses relatórios fornecem à organização uma visão clara de sua postura de segurança e servem como base para a implementação de melhorias contínuas em pessoas, processos e tecnologias.</p>
+</section>
+
+<section id="atividades"> 
+  <h2>Tipos de Atividades de Red Team</h2>
+  <h3>1. Red Teaming Tradicional: Simulação completa de um adversário.</h3>
+  <p style="text-align: justify;">O Red Teaming Tradicional é a forma mais abrangente e madura de exercício ofensivo em segurança cibernética. Seu objetivo não é apenas encontrar vulnerabilidades, mas simular o comportamento de um atacante real durante todo o ciclo de um ataque, desde o reconhecimento inicial até o alcance de objetivos estratégicos previamente definidos.</p>
+  <h3>2. Pen Test (Teste de Intrusão): Mais focado na identificação de vulnerabilidades técnicas.</h3>
+  <p style="text-align: justify;">O Penetration Test (Pen Test), ou Teste de Intrusão, é uma avaliação de segurança que busca identificar, validar e demonstrar vulnerabilidades técnicas em sistemas, aplicações, redes ou ambientes de tecnologia.</p>
+  <p style="text-align: justify;">Diferentemente do Red Team, que simula um adversário completo e busca atingir objetivos estratégicos, o Pen Test é focado principalmente na descoberta e comprovação de vulnerabilidades técnicas.</p>
+  <p style="text-align: justify;">o Pen Test procura responder "quais vulnerabilidades existem?", enquanto o Red Team procura responder "o que um adversário real conseguiria fazer usando essas vulnerabilidades e nós conseguiríamos impedi-lo?".</p>
+  <h3>3. Phishing Simulado: Avaliação da conscientização dos usuários.</h3>
+  <p style="text-align: justify;">O Phishing Simulado é uma atividade controlada de segurança que reproduz tentativas realistas de engenharia social para avaliar como os usuários reagem a mensagens fraudulentas e para medir a eficácia dos programas de conscientização em segurança.</p>
+  <p style="text-align: justify;">Mesmo empresas com tecnologias avançadas podem ser comprometidas por meio de um único usuário enganado. Um invasor muitas vezes considera o ser humano como o elo mais fácil de explorar.</p>
+  <p style="text-align: justify;">O sucesso de um programa de phishing simulado não é medido apenas por quantas pessoas não clicaram, mas principalmente pela capacidade da organização de transformar usuários em uma camada ativa de defesa contra ataques de engenharia social.</p>
+  <h3>4. Red Team Físico: Avaliação da segurança física.</h3>
+  <p style="text-align: justify;">O Red Team Físico é uma modalidade de Red Teaming focada na avaliação dos controles de segurança física de uma organização. O objetivo é verificar se um indivíduo agindo como um adversário conseguiria acessar áreas, ativos ou informações protegidas explorando falhas em pessoas, processos e controles físicos.</p>
+  <p style="text-align: justify;">Nem sempre o problema está na tecnologia. Muitas vezes a vulnerabilidade está em um procedimento mal executado.</p>
+  <p style="text-align: justify;">Ele demonstra que a proteção de uma organização depende não apenas de firewalls, antivírus e controles de identidade, mas também de portas, pessoas, procedimentos e cultura de segurança. Em organizações maduras, a segurança física e a segurança cibernética são tratadas como partes de um único programa de proteção.</p>
+  <h3>5. Adversary Emulation: Emulação de grupos reais de ameaça.</h3>
+  <p style="text-align: justify;">A Adversary Emulation é uma abordagem avançada de segurança ofensiva na qual o Red Team simula o comportamento de um grupo de ameaça específico, utilizando técnicas observadas em ataques reais.</p>
+  <p style="text-align: justify;">Esse conceito é muito utilizado por organizações que querem avaliar sua capacidade de defesa contra ameaças específicas, como grupos de ransomware, espionagem cibernética ou crime organizado.</p>
+  <p style="text-align: justify;">No Red Team tradicional, o foco está no objetivo. Já na Adversary Emulation, o foco está no comportamento do adversário.</p>
+  <p style="text-align: justify;">A principal referência para Adversary Emulation é o framework MITRE ATT&CK. Através dele é possível entender como diferentes grupos operam e construir cenários realistas baseados em suas Táticas, Técnicas e Procedimentos (TTPs) conhecidas. Por isso, quando uma organização realiza Adversary Emulation, frequentemente o exercício é mapeado contra o ATT&CK.</p>
+  <p style="text-align: justify;">Assim, a organização deixa de realizar testes genéricos e passa a validar sua preparação contra ameaças reais e relevantes para seu setor de atuação.</p>
+  <h3>6. Exercícios de Tabletop: Simulações sem execução técnica.</h3>
+  <p style="text-align: justify;">Os Tabletop Exercises (TTX) são exercícios estruturados de simulação em que participantes discutem e respondem a um cenário de incidente hipotético, sem executar ações técnicas reais nos sistemas.</p>
+  <p style="text-align: justify;">O nome "tabletop" vem da ideia de reunir os envolvidos em torno de uma mesa (física ou virtual) para analisar como reagiriam a uma crise.</p>
+  <p style="text-align: justify;">Diferentemente do Red Team ou de um Pentest, o objetivo não é testar vulnerabilidades técnicas, mas sim avaliar processos, tomada de decisão, comunicação, coordenação e governança.</p>
+  <p style="text-align: justify;">O Tabletop Exercise é uma simulação estratégica que permite testar a prontidão organizacional para incidentes sem executar ataques reais. Seu foco está em pessoas, processos, comunicação e tomada de decisão, ajudando a organização a descobrir se realmente está preparada para gerenciar uma crise quando ela acontecer. Isso o torna uma das ferramentas mais valiosas para fortalecer a maturidade de resposta a incidentes e gestão de crises.</p>
+  
+</section>
+
+<section id="ciclo"> 
+  <h2>Ciclo de Execução de um Red Team</h2>
+  <p style="text-align: justify;">O Ciclo de Execução de um Red Team representa todas as fases de uma operação de simulação adversária, desde o planejamento inicial até a apresentação dos resultados. Diferente de um Pentest tradicional, o Red Team opera como um atacante real, seguindo uma cadeia lógica de ataque para atingir objetivos específicos.</p>
+  <h3>1. Planejamento</h3>
+  <p style="text-align: justify;">Esta é uma das fases mais importantes do exercício. Um Red Team mal planejado pode gerar riscos desnecessários para o negócio.</p>
+  <h3>2. Reconhecimento (Reconnaissance)</h3>
+  <p style="text-align: justify;">Neste momento o Red Team começa a agir como um atacante real. O objetivo é coletar o máximo de informações possível. Muitas vezes esta fase consome a maior parte do exercício.</p>
+  <p style="text-align: justify;">Reconhecimento Passivo: Coleta de informações sem interação direta com os sistemas. Essa atividade é frequentemente chamada de OSINT (Open Source Intelligence).</p>
+  <p style="text-align: justify;">Reconhecimento Ativo: Busca por informações através da interação com ativos autorizados do escopo. O objetivo é construir um mapa da superfície de ataque da organização.</p>
+  <h3>3. Desenvolvimento de Cenário</h3>
+  <p style="text-align: justify;">Criação do perfil do adversário, com base nas informações coletadas pelo Red Team. A partir disso, cria-se o plano operacional.</p>
+  <h3>4. Acesso Inicial</h3>
+  <p style="text-align: justify;">Agora começa a fase operacional. O objetivo é obter o primeiro acesso ao ambiente. Essa é uma das fases mais críticas porque representa o momento em que um invasor estabelece presença.</p>
+  <h3>5. Escalação de Privilégios</h3>
+  <p style="text-align: justify;">Após o acesso inicial, o Red Team busca expandir seu entendimento do ambiente. Nesta fase ocorre a exploração das oportunidades encontradas no caminho. O objetivo é identificar como um atacante poderia avançar.</p>
+  <p style="text-align: justify;">Um invasor normalmente não se contenta com permissões limitadas. Ele procura aumentar seu nível de acesso.</p>
+  <h3>6. Movimentação Lateral</h3>
+  <p style="text-align: justify;">Após estabelecer presença, o atacante tenta acessar outros sistemas. O Red Team busca entender o quanto o ambiente está segmentado. Com o objetivo de determinar até onde um invasor poderia chegar.</p>
+  <h3>7. Persistência</h3>
+  <p style="text-align: justify;">Um atacante sofisticado normalmente deseja permanecer no ambiente por longo período. O Red Team avalia se seria possível manter acesso ao ambiente sem que isso fosse percebido.</p>
+  <h3>8. Alcance dos Objetivos</h3>
+  <p style="text-align: justify;">A fase de Ação sobre Objetivos representa o momento em que o Red Team procura alcançar os objetivos estratégicos definidos durante o planejamento do exercício. Nessa etapa, o foco deixa de ser a obtenção de acesso ou a movimentação dentro do ambiente e passa a ser a validação do impacto que um adversário real poderia alcançar caso tivesse sucesso em sua operação.</p>
+  <p style="text-align: justify;">É importante destacar que essa fase não tem como finalidade causar qualquer tipo de dano ao ambiente. O propósito é demonstrar, de maneira controlada e autorizada, que determinados objetivos poderiam ser alcançados por um atacante real. A comprovação normalmente ocorre por meio da coleta de evidências, registros de acesso e documentação técnica que demonstram o sucesso da operação sem comprometer a integridade ou a disponibilidade dos sistemas envolvidos.</p>
+  <h3>9. Encerramento e Limpeza</h3>
+  <p style="text-align: justify;">Após a conclusão de todas as atividades planejadas, inicia-se a fase de Encerramento, também conhecida como Cleanup. O principal objetivo dessa etapa é garantir que o ambiente retorne às condições originais existentes antes do exercício.</p>
+  <p style="text-align: justify;">Durante o encerramento, a equipe remove todos os artefatos criados ao longo da operação e encerra eventuais acessos utilizados exclusivamente para o exercício. Também é realizada uma validação detalhada da integridade do ambiente para garantir que nenhum impacto residual permaneça nos sistemas. Além disso, todas as evidências coletadas durante as atividades são revisadas, organizadas e preparadas para compor a documentação final do projeto.</p>
+  <p style="text-align: justify;">Essa fase é fundamental para assegurar que o exercício tenha sido conduzido de maneira segura, controlada e em conformidade com as regras de engajamento definidas inicialmente.</p>
+  <h3>10. Relatório Final</h3>
+  <p style="text-align: justify;">A fase de Relatório Final, ou Reporting, é frequentemente considerada a etapa de maior valor para a organização, pois é nela que os resultados obtidos durante todo o exercício são consolidados e transformados em conhecimento acionável.</p>
+  <p style="text-align: justify;">Mais importante do que demonstrar que um objetivo foi alcançado, o relatório busca explicar de forma detalhada como a operação ocorreu, quais caminhos foram explorados e quais fatores contribuíram para o sucesso ou dificuldade do ataque simulado. O documento apresenta uma análise clara dos controles que falharam, dos mecanismos que funcionaram adequadamente e dos impactos potenciais que uma ameaça real poderia causar ao negócio.</p>
+  <p style="text-align: justify;">Além disso, o relatório descreve os riscos identificados e fornece recomendações para mitigação das vulnerabilidades encontradas. Dessa forma, a organização consegue compreender quais melhorias devem ser priorizadas, quais processos precisam ser revisados e quais investimentos podem aumentar sua capacidade de prevenção, detecção e resposta a incidentes.</p>
+  <p style="text-align: justify;">Em um Red Team maduro, o verdadeiro valor não está apenas na simulação do ataque, mas na capacidade do relatório final de transformar os resultados do exercício em ações concretas para fortalecer a postura de segurança da organização.</p>
+</section>
+
+
+<section id="conclusion">
+  <h2>Conclusion</h2>
+  <p style="text-align: justify;">O Red Team funciona como um "adversário ético" que simula ameaças reais para avaliar pessoas, processos e tecnologias. Seu foco não é apenas encontrar vulnerabilidades, mas verificar se a organização consegue prevenir, detectar, responder e recuperar-se de ataques de forma eficaz.</p>
+  <p> </p>
+</section>
+
+<section>
+  <h2>"Hack to learn. Research to improve. Disclose to protect."</h2>
+</section>
+
+  <p></p>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Email: thiago.smith.braz@gmail.com</p> 
+  <p>LinkedIn: <a href="https://www.linkedin.com/in/smith-braz" target="_blank">Smith Braz</a></p> 
+  <p>GitHub: <a href="https://github.com/smithbraz" target="_blank">smithbraz</a></p>
+  <p>OffSec: <a href="https://credentials.offsec.com/profile/thiagosmithrochabraz536873/wallet" target="_blank">Credentials</a></p>
+  <p>Credly: <a href="https://www.credly.com/users/smith-braz/badges" target="_blank">Badges</a></p>
+  <p>TryHackMe: <a href="https://tryhackme.com/p/5m1th" target="_blank">Profile</a></p>
+</section>
+
+<footer>
+  <p>&copy; 2027 Smith Braz || 5M1TH - Todos os direitos reservados</p>
+</footer>
+
+<script>
+let slideIndex = 1;
+let autoSlide;
+
+showSlides(slideIndex);
+startAutoSlide();
+
+function changeSlide(n) {
+  showSlides(slideIndex += n);
+}
+
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  let slides = document.getElementsByClassName("slide");
+  let dots = document.getElementsByClassName("dot");
+
+  if (n > slides.length) slideIndex = 1;
+  if (n < 1) slideIndex = slides.length;
+
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+
+  slides[slideIndex-1].style.display = "block";
+  dots[slideIndex-1].className += " active";
+}
+
+function startAutoSlide() {
+  autoSlide = setInterval(() => changeSlide(1), 4000);
+}
+
+document.getElementById("cyberSlideshow").addEventListener("mouseenter", () => clearInterval(autoSlide));
+document.getElementById("cyberSlideshow").addEventListener("mouseleave", () => startAutoSlide());
+</script>
+
+</body>
+</html>
