@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog || Smith Braz || 5M1TH</title>
+
+  <style>
+    body {
+      font-family: 'Consolas', 'Courier New', monospace;
+      margin: 0;
+      background: #0d0d0d;
+      color: #e0e0e0;
+    }
+
+    header {
+      background: linear-gradient(90deg, #0d0d0d, #1a1a1a);
+      color: #ff0000;
+      padding: 30px;
+      text-align: center;
+      border-bottom: 2px solid #ff0000;
+      text-shadow: 0 0 10px #ff0000;
+    }
+
+    nav a {
+      color: #ffff00;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff0000;
+      text-shadow: 0 0 8px #ff0000;
+    }
+
+    section {
+      padding: 40px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h2 {
+      color: #ff0000;
+      border-left: 4px solid #ff0000;
+      padding-left: 10px;
+      text-shadow: 0 0 8px #ff0000;
+    }
+
+    ul li {
+      margin-bottom: 10px;
+    }
+
+    .talks {
+      background: #1a1a1a;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 1px solid #ffff00;
+      box-shadow: 0 0 10px rgba(255,255,0,0.4);
+    }
+
+    footer {
+      background: #0d0d0d;
+      color: #666;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+      border-top: 2px solid #ff0000;
+    }
+
+    a { color: #ffff00; }
+    a:hover { color: #ff0000; }
+
+    /* FOTO PERFIL */
+    .profile-container {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .profile-img {
+      width: 400px;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #ff0000;
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+      transition: 0.3s;
+      max-widdth: 80%;
+      height: auto;
+    }
+
+    .profile-img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(255, 0, 0, 1);
+    }
+
+    /* SLIDESHOW */
+    .slideshow-container {
+      position: relative;
+      max-width: 700px;
+      margin: 40px auto;
+      border: 2px solid #ff0000;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(255,0,0,0.8);
+      background: #000;
+    }
+
+    .slide {
+      display: none;
+    }
+
+    .slide img {
+      width: 100%;
+      display: block;
+      animation: fadeEffect 1s;
+    }
+
+    @keyframes fadeEffect {
+      from { opacity: 0.4 }
+      to { opacity: 1 }
+    }
+
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      padding: 12px;
+      color: #ffff00;
+      font-weight: bold;
+      font-size: 20px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 50%;
+      transform: translateY(-50%);
+      transition: 0.3s;
+    }
+
+    .prev { left: 15px; }
+    .next { right: 15px; }
+
+    .prev:hover, .next:hover {
+      background: #ff0000;
+      color: #000;
+      box-shadow: 0 0 10px #ff0000;
+    }
+
+    .dots {
+      text-align: center;
+      padding: 10px;
+      background: #111;
+    }
+
+    .dot {
+      cursor: pointer;
+      height: 12px;
+      width: 12px;
+      margin: 0 4px;
+      background-color: #444;
+      border-radius: 50%;
+      display: inline-block;
+      transition: 0.3s;
+    }
+
+    .active, .dot:hover {
+      background-color: #ff0000;
+      box-shadow: 0 0 8px #ff0000;
+    }
+    .code-box {
+    background: #161b22;
+    border-radius: 12px;
+    padding: 25px;
+    border: 1px solid #30363d;
+    overflow-x: auto;
+    margin: 20px 0;
+    box-shadow: 0 0 15px rgba(255,0,0,0.2);
+}
+
+.code-box pre {
+    margin: 0;
+    line-height: 1.8;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 16px;
+    color: #e6edf3;
+}
+
+.variable {
+    color: #ffb454;
+    font-weight: bold;
+}
+
+.string {
+    color: #c3e88d;
+}
+
+.keyword {
+    color: #82aaff;
+}
+
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Blog || Smith Braz || 5M1TH || Red Team Sênior</h1>
+  <p>Military in the Brazilian Navy | Advancedv Cyber Warrior | CyberSecurity | Head of Red Team | Research | Exploit Developer | Threat Hunter | CTF Player | Teacher</p>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#senior">Red Team Sr</a>
+    <a href="#emulation">Adversary Emulation</a>
+    <a href="#toolsdev">Desenvolvimento de Ferramentas</a>
+    <a href="#maldev">Malware Development</a>
+    <a href="#engrev">Engenharia Reversa</a>
+    <a href="#advsec">Segurança Avançada</a>
+    <a href="#cloudred">Cloud Red Team</a>
+    <a href="#opoffsec">Operações Ofensivas</a>
+    <a href="#certs">Certificações</a>
+    <a href="#conclusion">Conclusion</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="about">
+  <h2>About me</h2>
+  <p style="text-align: justify;">Professional with more than 25 years of experience in the Brazilian Navy, working in Information Technology since 2004. Specialized in offensive security, network management, and incident response.</p>
+</section>
+
+<section>
+  <div class="profile-container">
+    <img src="../img/smith.jpg" class="profile-img">
+  </div>
+</section>
+
+<section id="senior">
+  <h2>Red Team Sênior</h2>
+  <p style="text-align: justify;">O sênior atua como líder técnico de operações ofensivas complexas, simulando ameaças avançadas (APT).</p>
+  <p style="text-align: justify;">O Red Team Sênior é um profissional que já ultrapassou a fase de aprender técnicas e até mesmo a fase de executar operações complexas. O que o diferencia não é simplesmente o quanto ele sabe invadir sistemas, mas o quanto ele entende o negócio, as ameaças reais e a forma como um adversário avançado pensa.</p>
+  <p style="text-align: justify;">Enquanto o júnior é avaliado pela execução e o pleno pela autonomia, o sênior é avaliado pelo impacto estratégico que consegue gerar para a organização.</p>
+  <p style="text-align: justify;">Em uma operação ofensiva, o sênior normalmente não começa pensando em ferramentas. Ele começa pensando em objetivos. Antes de executar qualquer teste, procura entender quais ativos são realmente críticos para a empresa, quais grupos de ameaça seriam mais relevantes para aquele setor e quais cenários de comprometimento poderiam gerar maior impacto. A partir daí, desenha uma campanha que simule um adversário plausível.</p>
+  <p style="text-align: justify;">É comum que ele seja responsável pela arquitetura completa de uma operação de Red Team. Define hipóteses de ataque, estabelece regras de engajamento, coordena recursos técnicos e toma decisões quando surgem obstáculos. Em vez de apenas explorar vulnerabilidades, ele avalia se a equipe está reproduzindo comportamentos que representem ameaças reais.</p>
+  <p style="text-align: justify;">Outro aspecto marcante é a profundidade do conhecimento técnico. O profissional sênior costuma compreender não apenas como utilizar uma ferramenta, mas por que ela funciona. Quando uma técnica conhecida deixa de funcionar por causa de um novo mecanismo defensivo, ele é capaz de analisar o problema e adaptar a abordagem. Isso acontece porque possui conhecimento sólido sobre sistemas operacionais, protocolos, mecanismos de autenticação, arquitetura de aplicações e controles de segurança.</p>
+  <p style="text-align: justify;">Por essa razão, muitas vezes o sênior também desenvolve ferramentas próprias. Não necessariamente porque deseja criar algo novo, mas porque compreende que os recursos disponíveis no mercado podem não ser suficientes para simular determinados comportamentos de um atacante avançado. É comum encontrar profissionais desse nível escrevendo código em Python, PowerShell, C#, Golang ou até linguagens de mais baixo nível quando necessário.</p>
+  <p style="text-align: justify;">A relação com as equipes defensivas também muda. O sênior não atua apenas para demonstrar falhas. Ele busca medir a capacidade de detecção, resposta e recuperação da organização. Muitas vezes seu trabalho se aproxima do Purple Team, colaborando com Blue Teams, equipes de SOC e times de resposta a incidentes para elevar a maturidade da empresa como um todo.</p>
+  <p style="text-align: justify;">Existe ainda uma forte componente de liderança técnica. Mesmo sem ser gestor formal, o sênior frequentemente é a referência quando surgem situações complexas. É a pessoa que orienta decisões, revisa estratégias, capacita profissionais mais novos e ajuda a definir padrões técnicos para a equipe. Muitas organizações esperam que ele participe de entrevistas, treinamento interno e construção de laboratórios para desenvolvimento da equipe.</p>
+  <p style="text-align: justify;">Do ponto de vista empresarial, os resultados esperados são bastante diferentes dos níveis anteriores. A empresa não quer apenas uma lista de vulnerabilidades ou um relatório detalhando a exploração de sistemas. Ela quer respostas para perguntas mais amplas: "Quão resistente estamos contra um grupo de ameaça sofisticado?", "Nossos mecanismos de detecção funcionam?", "Quanto tempo levaríamos para identificar um invasor?", "Quais processos falharam durante a simulação?".</p>
+  <p style="text-align: justify;">Por isso, o entregável de um sênior costuma ser mais estratégico do que técnico. Ele transforma descobertas técnicas em recomendações que influenciam investimentos, processos e decisões de segurança. Em muitos casos, executivos e diretores conseguem compreender o impacto do trabalho sem sequer olhar os detalhes de exploração.</p>
+  <p></p>
+</section>
+  
+<section id="ad"> 
+  <h2>Adversary Emulation</h2>
+  <p style="text-align: justify;">Condução de operações que reproduzam com fidelidade o comportamento de ameaças reais, permitindo avaliações mais estratégicas e alinhadas ao perfil de risco da organização.</p>
+  <ul>
+    <li style="text-align: justify;">Simulação de grupos APT: Permite replicar táticas, técnicas e procedimentos (TTPs) utilizados por grupos avançados, avaliando a capacidade da organização de detectar e responder a ameaças sofisticadas;</li>
+    <li style="text-align: justify;">Operações stealth: Essencial para conduzir campanhas de longa duração com baixo nível de detecção, testando a maturidade dos controles de monitoramento, defesa e resposta a incidentes; e</li>
+    <li style="text-align: justify;">Planejamento estratégico de campanhas: Capacita o Red Team Senior a projetar operações complexas com múltiplos objetivos, vetores de ataque e cenários de negócio, garantindo avaliações mais realistas e orientadas a riscos.</li>
+  </ul>
+</section>
+
+<section id="toolsdev"> 
+  <h2>Desenvolvimento de Ferramentas</h2>
+  <p style="text-align: justify;">A capacidade de desenvolver e customizar ferramentas é essencial para adaptar operações a cenários específicos, reduzir dependências de soluções públicas e aumentar a eficácia das avaliações de segurança.</p>
+  <ul>
+    <li style="text-align: justify;">C#: Fundamental para o desenvolvimento de ferramentas voltadas ao ecossistema Windows e .NET, permitindo criar soluções alinhadas aos ambientes corporativos mais comuns;</li>
+    <li style="text-align: justify;">C/C++: Importante para compreender e desenvolver componentes de baixo nível, interagir diretamente com o sistema operacional e criar ferramentas com alto desempenho e controle granular;</li>
+    <li style="text-align: justify;">Rust: Possibilita o desenvolvimento de ferramentas modernas com foco em segurança de memória, desempenho e portabilidade, tornando-se cada vez mais relevante em operações avançadas; e</li>
+    <li style="text-align: justify;">Golang: Amplamente utilizado para criar ferramentas multiplataforma, escaláveis e de fácil distribuição, sendo uma das linguagens mais adotadas no desenvolvimento de soluções de segurança ofensiva.</li>
+  </ul>
+</section>
+
+<section id="maldev"> 
+  <h2>Programação</h2>
+  <p style="text-align: justify;">Fundamental para desenvolver ferramentas, automatizar tarefas e compreender o funcionamento interno de aplicações e sistemas avaliados durante os testes.</p>
+  <ul>
+    <li style="text-align: justify;">Python intermediário/avançado: Permite criar scripts de automação, ferramentas de enumeração, exploração e processamento de grandes volumes de dados de forma rápida e eficiente;</li>
+    <li style="text-align: justify;">PowerShell avançado: Essencial para operações em ambientes Windows, automação de tarefas, enumeração do Active Directory e simulação realista de técnicas utilizadas por atacantes; e</li>
+    <li style="text-align: justify;">C# básico: Auxilia na compreensão, adaptação e desenvolvimento de ferramentas voltadas para Windows e .NET, amplamente utilizadas em operações de Red Team.</li>
+  </ul>
+</section>
+
+<section id="evasao"> 
+  <h2>Malware Development</h2>
+  <p style="text-align: justify;">Compreender técnicas avançadas de desenvolvimento de artefatos permite avaliar a eficácia dos controles de segurança, simular ameaças sofisticadas e identificar lacunas de detecção em ambientes corporativos.</p>
+  <ul>
+    <li style="text-align: justify;">Loaders: Importantes para entender como artefatos podem ser carregados e executados em diferentes contextos, permitindo avaliações mais realistas da superfície de defesa;</li>
+    <li style="text-align: justify;">Packers: Permitem analisar como a proteção e transformação de binários podem impactar mecanismos de detecção, auxiliando na validação da eficácia dos controles de segurança;</li>
+    <li style="text-align: justify;">Injeção de processos: Fundamental para compreender técnicas avançadas de execução e interação entre processos, frequentemente observadas em ameaças modernas;</li>
+    <li style="text-align: justify;">Evasão de EDR: Essencial para avaliar a capacidade das soluções de detecção e resposta em identificar comportamentos adversários mais sofisticados e menos evidentes; e</li>
+    <li style="text-align: justify;">Técnicas de execução em memória: Importantes para simular cenários em que atividades ocorrem com mínima exposição de artefatos em disco, permitindo testes mais avançados dos mecanismos de monitoramento e detecção.</li>
+  </ul>
+</section>
+
+<section id="engrev"> 
+  <h2>Engenharia Reversa</h2>
+  <p style="text-align: justify;">A capacidade de analisar binários, compreender o funcionamento interno de aplicações e investigar mecanismos de proteção é essencial para reproduzir comportamentos de ameaças avançadas e desenvolver avaliações mais sofisticadas.</p>
+  <ul>
+    <li style="text-align: justify;">IDA Pro: Ferramenta amplamente utilizada para análise estática de binários, permitindo compreender fluxos de execução, estruturas internas e funcionalidades complexas de aplicações;</li>
+    <li style="text-align: justify;">Ghidra: Plataforma de engenharia reversa que auxilia na análise e descompilação de executáveis, contribuindo para a compreensão detalhada de softwares e artefatos; </li>
+    <li style="text-align: justify;">x64dbg: Fundamental para análise dinâmica e depuração de aplicações Windows, permitindo observar comportamentos em tempo de execução e investigar mecanismos internos; e</li>
+    <li style="text-align: justify;">WinDbg: Essencial para depuração avançada de aplicações e do sistema operacional, possibilitando análises profundas de memória, processos e componentes do Windows.</li>
+  </ul>
+</section>
+
+<section id="advsec"> 
+  <h2>Segurança Avançada Windows</h2>
+  <p style="text-align: justify;">O entendimento profundo dos componentes internos do Windows é essencial para compreender mecanismos de segurança, analisar técnicas avançadas utilizadas por adversários e avaliar a eficácia dos controles defensivos do sistema operacional.</p>
+  <ul>
+    <li style="text-align: justify;">Internals do Windows: Fundamental para entender a arquitetura, os subsistemas e o funcionamento interno do sistema operacional, permitindo análises mais profundas de segurança e comportamento; </li>
+    <li style="text-align: justify;">Tokens: Essencial para compreender como o Windows gerencia identidade e permissões, possibilitando a análise de controles de acesso e contextos de execução;</li>
+    <li style="text-align: justify;">LSASS: Importante para entender os mecanismos de autenticação, gerenciamento de credenciais e proteção de identidade presentes em ambientes Windows; </li>
+    <li style="text-align: justify;">ETW (Event Tracing for Windows): Permite compreender como eventos e atividades são monitorados pelo sistema, auxiliando na avaliação de capacidades de auditoria e detecção;</li>
+    <li style="text-align: justify;">AMSI (Antimalware Scan Interface): Fundamental para analisar como soluções de segurança inspecionam conteúdos e atividades executadas no ambiente Windows; e</li>
+    <li style="text-align: justify;">Kernel básico: Proporciona conhecimento sobre o funcionamento da camada mais privilegiada do sistema operacional, permitindo análises mais avançadas de segurança, monitoramento e proteção.</li>
+  </ul>
+</section>
+
+<section id="cloudred"> 
+  <h2>Cloud Red Team</h2>
+  <p style="text-align: justify;">É essencial compreender arquiteturas, identidades e serviços em ambientes de nuvem para simular ameaças avançadas, avaliar exposições específicas desses ecossistemas e validar a eficácia dos controles de segurança cloud.</p>
+  <ul>
+    <li style="text-align: justify;">Azure Red Teaming: Permite avaliar vetores de ataque relacionados a identidades, permissões, recursos e serviços do ecossistema Microsoft, simulando cenários reais de comprometimento em nuvem;</li>
+    <li style="text-align: justify;">AWS Red Teaming: Fundamental para identificar riscos associados a configurações, serviços e relacionamentos de confiança em ambientes AWS, reproduzindo técnicas utilizadas por adversários em infraestruturas cloud;</li>
+    <li style="text-align: justify;">Kubernetes Security: Essencial para analisar a segurança de ambientes orquestrados, compreendendo riscos relacionados a workloads, controle de acesso, comunicação entre serviços e gerenciamento de clusters; e</li>
+    <li style="text-align: justify;">Containers: Importante para avaliar superfícies de ataque associadas a aplicações conteinerizadas, incluindo configurações inadequadas, isolamento de processos e segurança do ciclo de vida dos ambientes.</li>
+  </ul>
+</section>
+
+<section id="opoffsec"> 
+  <h2>Operações Ofensivas</h2>
+  <p style="text-align: justify;">Em um nível sênior, é fundamental planejar, conduzir e gerenciar operações ofensivas complexas, alinhando capacidades técnicas, inteligência de ameaças e objetivos estratégicos para reproduzir cenários realistas de adversários avançados.</p>
+  <ul>
+    <li style="text-align: justify;">C2 Infrastructure: Essencial para projetar e gerenciar infraestruturas de Command and Control robustas, suportando operações complexas e avaliações de longo prazo;</li>
+    <li style="text-align: justify;">OPSEC avançado: Fundamental para reduzir a exposição operacional, controlar indicadores de comprometimento e aumentar o realismo das simulações de ameaças sofisticadas;</li>
+    <li style="text-align: justify;">Purple Team: Permite integrar atividades ofensivas e defensivas, promovendo a validação contínua de detecções, processos de resposta e controles de segurança;</li>
+    <li style="text-align: justify;">Threat Emulation: Capacita a reprodução estruturada de comportamentos observados em ameaças reais, tornando os exercícios mais aderentes ao cenário de risco da organização; e</li>
+    <li style="text-align: justify;">Threat Intelligence aplicada: Possibilita transformar inteligência de ameaças em cenários práticos de ataque, direcionando operações com base em adversários, técnicas e campanhas relevantes ao negócio.</li>
+  </ul>
+</section>
+
+<section id="certs"> 
+  <h2>Certificações úteis</h2>
+  <p style="text-align: justify;">Certificações avançadas validam competências em operações ofensivas complexas, desenvolvimento de ferramentas, evasão de defesas, exploração avançada e emulação de adversários, demonstrando capacidade de atuar em cenários de alta maturidade técnica.</p>
+  <p style="text-align: justify;">Exemplos de Certificações:</p>
+  <p style="text-align: justify;">OSEP (Offensive Security Experienced Penetration Tester): Certifica habilidades avançadas de evasão de defesas, execução de operações pós-exploração e comprometimento de ambientes corporativos modernos.</p>
+  <p style="text-align: justify;">OSCE3 (Offensive Security Certified Expert 3): Credencial de alto nível que valida conhecimentos avançados em exploração, desenvolvimento de exploits e técnicas ofensivas complexas em múltiplos domínios.</p>
+  <p style="text-align: justify;">CRTO II (Certified Red Team Operator II): Focada em operações avançadas de Red Team, cobrindo Adversary Emulation, OPSEC, evasão de controles de segurança e cenários realistas de ataque.</p>
+  <p style="text-align: justify;">CRTL (Certified Red Team Lead): Voltada para liderança de operações ofensivas, planejamento estratégico de campanhas e coordenação de exercícios avançados de Red Team.</p>
+  <p style="text-align: justify;">OSED (Offensive Security Exploit Developer): Especializada em desenvolvimento e análise de exploits, aprofundando conhecimentos em engenharia reversa, vulnerabilidades e exploração de software.</p>
+  <p style="text-align: justify;">CARTP (Certified Azure Red Team Professional): Certificação focada em operações ofensivas avançadas no ecossistema Microsoft Azure e Microsoft Entra ID, abordando ataques, persistência e movimentação em ambientes cloud.</p>
+</section>
+  
+<section id="conclusion">
+  <h2>Conclusion</h2>
+  <p style="text-align: justify;">Se eu resumisse os três níveis em uma única comparação, diria que o júnior aprende a executar ataques, o pleno aprende a conduzir operações e o sênior aprende a reproduzir adversários reais para responder questões estratégicas de segurança. É nesse momento que o Red Team deixa de ser apenas uma atividade técnica e passa a fazer parte da gestão de risco da organização.</p>
+  <p> </p>
+</section>
+
+<section>
+  <h2>"Hack to learn. Research to improve. Disclose to protect."</h2>
+</section>
+
+  <p></p>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Email: thiago.smith.braz@gmail.com</p> 
+  <p>LinkedIn: <a href="https://www.linkedin.com/in/smith-braz" target="_blank">Smith Braz</a></p> 
+  <p>GitHub: <a href="https://github.com/smithbraz" target="_blank">smithbraz</a></p>
+  <p>OffSec: <a href="https://credentials.offsec.com/profile/thiagosmithrochabraz536873/wallet" target="_blank">Credentials</a></p>
+  <p>Credly: <a href="https://www.credly.com/users/smith-braz/badges" target="_blank">Badges</a></p>
+  <p>TryHackMe: <a href="https://tryhackme.com/p/5m1th" target="_blank">Profile</a></p>
+</section>
+
+<footer>
+  <p>&copy; 2027 Smith Braz || 5M1TH - Todos os direitos reservados</p>
+</footer>
+
+<script>
+let slideIndex = 1;
+let autoSlide;
+
+showSlides(slideIndex);
+startAutoSlide();
+
+function changeSlide(n) {
+  showSlides(slideIndex += n);
+}
+
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  let slides = document.getElementsByClassName("slide");
+  let dots = document.getElementsByClassName("dot");
+
+  if (n > slides.length) slideIndex = 1;
+  if (n < 1) slideIndex = slides.length;
+
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+
+  slides[slideIndex-1].style.display = "block";
+  dots[slideIndex-1].className += " active";
+}
+
+function startAutoSlide() {
+  autoSlide = setInterval(() => changeSlide(1), 4000);
+}
+
+document.getElementById("cyberSlideshow").addEventListener("mouseenter", () => clearInterval(autoSlide));
+document.getElementById("cyberSlideshow").addEventListener("mouseleave", () => startAutoSlide());
+</script>
+
+</body>
+</html>
