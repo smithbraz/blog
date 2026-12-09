@@ -544,67 +544,53 @@
     <span class="variable">$ </span>sudo systemctl start vsftpd</span>
   </code></pre>
   </div>
-
-
-
-  
-  <ul>
-    <li>Não expõe sistemas de terceiros;</li>
-    <li>Evita impactos em ambientes produtivos; e</li>
-    <li>Permite experimentação sem riscos legais.</li>
-  </ul>
-  <h3>Repetibilidade</h3>
-  <ul>
-    <li>Permite reconstruir cenários rapidamente;</li>
-    <li>Facilita treinamento contínuo; e</li>
-    <li>Possibilita repetir exercícios até dominar uma técnica.</li>
-  </ul>
-  <h3>Flexibilidade</h3>
-  <ul>
-    <li>Montagem de diversos cenários;</li>
-    <li>Simulação de infraestruturas corporativas; e</li>
-    <li>Integração de soluções de defesa e ataque.</li>
-  </ul>
-  <h3>Economia</h3>
-  <ul>
-    <li>Dispensa contratação de infraestrutura externa; e</li>
-    <li>Pode ser executado em notebooks ou desktops com virtualização.</li>
-  </ul>
-  <h3>Evolução Técnica</h3>
-  <ul>
-    <li>Acompanhamento da progressão do estudante; e</li>
-    <li>Construção gradual de ambientes mais complexos.</li>
-  </ul>
 </section>
 
-<section id="espectativa"> 
-  <h2>O Que Esperamos Atingir com Nosso Lab</h2>
-  <p style="text-align: justify;">Ao desenvolver e utilizar o laboratório esperamos:</p>
-  <h3>Curto Prazo</h3>
+<section id="terminal"> 
+  <h2>Configuração do Terminal</h2>
+  <p style="text-align: justify;">O terminal é a principal ferramenta do pentester.</p>
+  <h3>ZSH</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>sudo apt install zsh</span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;">Instalação do Oh My Zsh:</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"</span>
+  </code></pre>
+  </div>
+
+  <h3>Plugins Recomendados</h3>
+  <p style="text-align: justify;">Autosuggestions</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>git clone https://github.com/zsh-users/zsh-autosuggestions</span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;">Syntax Highlighting</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>git clone https://github.com/zsh-users/zsh-syntax-highlighting</span>
+  </code></pre>
+  </div>
+
+  <h3>TMUX</h3>
+  <p style="text-align: justify;">Arquivo:</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>~/.tmux.conf</span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;">Recursos úteis:</p>
   <ul>
-    <li>Familiarização com Kali Linux;</li>
-    <li>Aprendizado de redes;</li>
-    <li>Uso de ferramentas de Pentest; e</li>
-    <li>Enumeração e reconhecimento.</li>
+    <li>múltiplas sessões;</li>
+    <li>painéis divididos;</li>
+    <li>persistência de trabalho; e</li>
+    <li>automação.</li>
   </ul>  
-  <h3>Médio Prazo</h3>
-  <ul>
-    <li>Exploração de sistemas Windows e Linux;</li>
-    <li>Uso de frameworks de exploração;</li>
-    <li>Conhecimento de Active Directory;</li>
-    <li>Movimentação lateral; e</li>
-    <li>Escalação de privilégios</li>
-  </ul>
-  <h3>Longo Prazo</h3>
-  <ul>
-    <li>Simulação de operações Red Team;</li>
-    <li>Operação de servidores C2;</li>
-    <li>Estudos voltados para certificações ofensivas;</li>
-    <li>Simulação de ambientes corporativos completos; e</li>
-    <li>Desenvolvimento de técnicas avançadas de ataque e defesa.</li>
-  </ul>
 </section>
-
 
 <section id="estrutura">
   <h2>Estrutura dos Laboratórios</h2>
