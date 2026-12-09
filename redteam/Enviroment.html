@@ -257,22 +257,63 @@
 
 <section id="custom">
   <h2>Customização do ambiente de execução dos testes</h2>
-  <p style="text-align: justify;">Construindo um Laboratório Profissional para Pentest</p>
+  <h3 style="text-align: justify;">Construindo um Laboratório Profissional para Pentest</h3>
   <p style="text-align: justify;">A qualidade de um teste de segurança está diretamente relacionada ao ambiente utilizado pelo profissional. Um ambiente mal configurado pode comprometer a produtividade, dificultar a organização de evidências e até mesmo gerar riscos operacionais durante a execução dos testes.</p>
   <p style="text-align: justify;">Este artigo apresenta uma abordagem completa para a construção de uma estação de trabalho voltada para atividades de pentest, Red Team, análise de vulnerabilidades e pesquisas de segurança.</p>
 </section>
   
 <section id="choise"> 
   <h2>Escolhendo o Sistema Operacional</h2>
-  <p style="text-align: justify;">O laboratório local (Lab) tem como objetivo fornecer um ambiente controlado, seguro e isolado para o desenvolvimento de habilidades práticas relacionadas à segurança da informação, testes de invasão (Pentest), Red Team, exploração de vulnerabilidades, defesa de redes e simulações de ataques reais.</p>
-  <p style="text-align: justify;">Nesse ambiente é possível reproduzir cenários corporativos, testar ferramentas ofensivas e defensivas, validar técnicas de exploração e praticar procedimentos sem riscos para ambientes produtivos ou terceiros.</p>
+  <p style="text-align: justify;">A primeira decisão é definir qual distribuição Linux será utilizada como plataforma principal de trabalho.</p>
+  <h3>Kali Linux</h3>
+  <p style="text-align: justify;">O Kali Linux continua sendo a principal escolha para profissionais de segurança ofensiva devido à grande quantidade de ferramentas já integradas.</p>
+  <p style="text-align: justify;">Vantagens:</p>
+  <ul>
+    <li>Grande acervo de ferramentas pré-instaladas;</li>
+    <li>Atualizações frequentes;</li>
+    <li>Excelente documentação;</li>
+    <li>Suporte da comunidade;</li>
+    <li>Base Debian estável; e</li>
+    <li>Compatibilidade com a maioria dos frameworks de segurança.</li>
+  </ul>
+  <p style="text-align: justify;">Quando utilizar:</p>
+  <ul>
+    <li>Pentests internos;</li>
+    <li>Pentests externos;</li>
+    <li>Red Team;</li>
+    <li>Bug Bounty; e</li>
+    <li>Laboratórios de pesquisa.</li>
+  </ul>
+  <h3>Kali Linux</h3>
+  <p style="text-align: justify;">Uma excelente alternativa ao Kali.</p>
+  <p style="text-align: justify;">Pontos fortes:</p>
+  <ul>
+    <li>Mais leve;</li>
+    <li>Melhor consumo de memória;</li>
+    <li>Ambiente desktop mais amigável; e</li>
+    <li>Recursos adicionais de privacidade.</li>
+  </ul>
+  <h3>Ubuntu</h3>
+  <p style="text-align: justify;">Apesar de não ser uma distribuição especializada em segurança, muitos consultores experientes utilizam Ubuntu devido à estabilidade do ambiente.</p>
+  <p style="text-align: justify;">Nesse cenário, as ferramentas de segurança são instaladas manualmente.</p>
 </section>
 
-<section id="pratica"> 
-  <h2>Necessidade de Aprender na Prática</h2>
-  <p style="text-align: justify;">A área de Cybersecurity exige muito mais do que conhecimento teórico.</p>
-  <p style="text-align: justify;">Ler livros, assistir cursos e estudar metodologias são atividades importantes, porém insuficientes para desenvolver competências técnicas avançadas.</p>
-  <p style="text-align: justify;">O aprendizado prático permite:</p>
+<section id="tools"> 
+  <h2>Ferramentas Essenciais Instaladas via APT</h2>
+  <p style="text-align: justify;">Após a instalação do sistema operacional, recomenda-se preparar uma baseline contendo ferramentas fundamentais.</p>
+  <h3>Reconhecimento</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$x</span>sudo apt install -y \</span>
+    <span class="variable">$x</span>nmap \</span>
+    <span class="variable">$x</span>masscan \</span>
+    <span class="variable">$x</span>arp-scan \</span>  
+    <span class="variable">$x</span>whois \</span>
+    <span class="variable">$x</span>dnsutils \</span>
+    <span class="variable">$x</span>net-tools </span>
+  </code></pre>
+  </div>
+  
   <ul>
     <li>Compreender o comportamento real dos sistemas;</li>
     <li>Aprender a identificar vulnerabilidades;</li>
