@@ -593,410 +593,227 @@
   </ul>  
 </section>
 
-<section id="estrutura">
-  <h2>Estrutura dos Laboratórios</h2>
-  <h3>1. Lab Mínimo</h3>
-  <p style="text-align: justify;">Objetivo: Primeiro contato com ferramentas ofensivas.</p>
-  <p style="text-align: justify;">Máquinas:</p>
-  <table class="lab-table">
-    <tr>
-        <th>Host</th>
-        <th>Sistema</th>
-    </tr>
-    <tr>
-        <td>ATTACK</td>
-        <td>Kali Linux</td>
-    </tr>
-  </table>
-  <h3>Habilidades</h3>
+<section id="navegador">
+  <h2>Configuração do Navegador</h2>
+  <p style="text-align: justify;">O navegador é uma ferramenta crítica em testes web.</p>
+  <h3>Firefox</h3>
+  <p style="text-align: justify;">Configurações recomendadas:</p>
   <ul>
-    <li>Linux básico;</li>
-    <li>Redes (IPs, portas e protocolos);</li>
-    <li>Nmap;</li>
-    <li>Wireshark;</li>
-    <li>Burp Suite;</li>
-    <li>Metasploit Framework;</li>
-    <li>OpenVAS; e</li>
-    <li>Scripts Bash e Python.</li>
+    <li>Desabilitar telemetria;</li>
+    <li>Habilitar DNS over HTTPS;</li>
+    <li>Utilizar múltiplos perfis; e</li>
+    <li>Limpar cache periodicamente.</li>
   </ul>
   <p> </p>
-
-<h3>2. Lab Básico</h3>
-  <p style="text-align: justify;">Objetivo: Introdução à comunicação entre sistemas.</p>
-  <p style="text-align: justify;">Máquinas:</p>
-  <table class="lab-table">
-    <tr>
-        <th>Host</th>
-        <th>Sistema</th>
-    </tr>
-    <tr>
-        <td>ATTACK</td>
-        <td>Kali Linux</td>
-    </tr>
-    <tr>
-        <td>WIN01</td>
-        <td>Windows Server</td>
-    </tr>
-    <tr>
-        <td>LIN01</td>
-        <td>Ubuntu Linux</td>
-    </tr>
-  </table>
-  <h3>Habilidades</h3>
-  <ul>
-    <li>Enumeração;</li>
-    <li>Redes (IPs, portas e protocolos);</li>
-    <li>SMB;</li>
-    <li>SSH;</li>
-    <li>FTP;</li>
-    <li>Compartilhamentos;</li>
-    <li>xploração básica; e</li>
-    <li>Administração Windows e Linux.</li>
-  </ul>
-  <p> </p>
-
-<h3>3. Lab Starter</h3>
-  <p style="text-align: justify;">Objetivo: Primeiras atividades de Pentest.</p>
-  <p style="text-align: justify;">Máquinas:</p>
-  <table class="lab-table">
-    <tr>
-        <th>Host</th>
-        <th>Sistema</th>
-    </tr>
-    <tr>
-        <td>ATTACK</td>
-        <td>Kali Linux</td>
-    </tr>
-    <tr>
-        <td>VICTIM01</td>
-        <td>Metasploitable2 (Linux Ubuntu)</td>
-    </tr>
-    <tr>
-        <td>VICTIM02</td>
-        <td>Metasploitable3 (Windows Server 2008)</td>
-    </tr>
-    <tr>
-        <td>WIN10</td>
-        <td>Windows 10</td>
-    </tr>
-  </table>
-  <h3>Habilidades</h3>
-  <ul>
-    <li>Vulnerability Assessment;</li>
-    <li>Exploração manual;</li>
-    <li>Metasploit Framework;</li>
-    <li>Pós-exploração;</li>
-    <li>Persistence básica; e</li>
-    <li>Pivoting inicial.</li>
-  </ul>
-  <p> </p>
-
-  <h3>4. Lab com Firewall</h3>
-  <p style="text-align: justify;">Objetivo: Aprender segmentação de rede e evasão de perímetro.</p>
-  <p style="text-align: justify;">Máquinas:</p>
-  <table class="lab-table">
-    <tr>
-        <th>Host</th>
-        <th>Sistema</th>
-    </tr>
-    <tr>
-        <td>ATTACK</td>
-        <td>Kali Linux</td>
-    </tr>
-    <tr>
-        <td>FW01</td>
-        <td>IPFire</td>
-    </tr>
-    <tr>
-        <td>SRV01</td>
-        <td>Windows Server</td>
-    </tr>
-    <tr>
-        <td>DEB01</td>
-        <td>Debian</td>
-    </tr>
-  </table>
-  <h3>Habilidades</h3>
-  <ul>
-    <li>Firewalling;</li>
-    <li>NAT;</li>
-    <li>DMZ;</li>
-    <li>VPN;</li>
-    <li>Regras de tráfego;</li>
-    <li>Tunelamento; e</li>
-    <li>Pivoting através de segmentos.</li>
-  </ul>
-  <p> </p>
-
-  <h3>5. Lab Active Directory Single</h3>
-  <p style="text-align: justify;">Objetivo: Primeiro contato com Active Directory.</p>
-  <p style="text-align: justify;">Máquinas:</p>
-  <table class="lab-table">
-    <tr>
-        <th>Host</th>
-        <th>Sistema</th>
-    </tr>
-    <tr>
-        <td>ATTACK</td>
-        <td>Kali Linux</td>
-    </tr>
-    <tr>
-        <td>DC01</td>
-        <td>Windows Server (Domain Controller)</td>
-    </tr>
-  </table>
-  <h3>Habilidades</h3>
-  <ul>
-    <li>LDAP;</li>
-    <li>Kerberos;</li>
-    <li>SMB;</li>
-    <li>BloodHound;</li>
-    <li>SharpHound;</li>
-    <li>Enumeração AD; e</li>
-    <li>Cracking de senhas.</li>
-  </ul>
-  <p> </p>
-
-  <h3>6. Lab AD OSCP</h3>
-  <p style="text-align: justify;">Objetivo: Preparação para ambientes similares aos encontrados na certificação OSCP.</p>
-  <p style="text-align: justify;">Máquinas:</p>
-  <table class="lab-table">
-    <tr>
-        <th>Host</th>
-        <th>Sistema</th>
-    </tr>
-    <tr>
-        <td>ATTACK</td>
-        <td>Kali Linux</td>
-    </tr>
-    <tr>
-        <td>WKS01</td>
-        <td>Windows 10/11</td>
-    </tr>
-    <tr>
-        <td>SRV01</td>
-        <td>Windows Server 2019</td>
-    </tr>
-    <tr>
-        <td>DC01</td>
-        <td>Windows Server (Domain Controller) 2022</td>
-    </tr>
-  </table>
-  <h3>Habilidades</h3>
-  <ul>
-    <li>Ataques internos;</li>
-    <li>Password Spray;</li>
-    <li>Pass-the-Hash;</li>
-    <li>Kerberoasting;</li>
-    <li>Abuso AD DACL;</li>
-    <li>Movimentação lateral;</li>
-    <li>Privilege Escalation.</li>
-  </ul>
-  <p> </p>
-
-  <h3>7. Lab AD OSEP</h3>
-  <p style="text-align: justify;">Objetivo: Preparação para cenários avançados semelhantes aos encontrados na certificação OSEP e operações Red Team.</p>
-  <p style="text-align: justify;">Máquinas:</p>
-  <p style="text-align: justify;">Estação de Ataque:</p>
-  <table class="lab-table">
-    <tr>
-        <th>Host</th>
-        <th>Sistema</th>
-    </tr>
-    <tr>
-        <td>ATTACK</td>
-        <td>Kali Linux</td>
-    </tr>
-  </table>
-
-  <p style="text-align: justify;">Workstations:</p>
-  <table class="lab-table">
-    <tr>
-        <th>Host</th>
-        <th>Sistema</th>
-    </tr>
-    <tr>
-        <td>WKS01</td>
-        <td>Windows 11</td>
-    </tr>
-    <tr>
-        <td>WKS02</td>
-        <td>Windows 11</td>
-    </tr>
-    <tr>
-        <td>UBU01</td>
-        <td>Ubuntu</td>
-    </tr>
-    <tr>
-        <td>UBU02</td>
-        <td>Ubuntu</td>
-    </tr>
-  </table>
-
-  <p style="text-align: justify;">Servidores Windows:</p>
-  <table class="lab-table">
-    <tr>
-        <th>Host</th>
-        <th>Sistema</th>
-    </tr>
-    <tr>
-        <td>SQL01</td>
-        <td>Windows Server 2016</td>
-    </tr>
-    <tr>
-        <td>SQL02</td>
-        <td>Windows Server 2016</td>
-    </tr>
-    <tr>
-        <td>FILE01</td>
-        <td>Windows Server 2019</td>
-    </tr>
-    <tr>
-        <td>WEB01</td>
-        <td>Windows Server 2019</td>
-    </tr>
-  </table>
-
-  <p style="text-align: justify;">Controladores de Domínio:</p>
-  <table class="lab-table">
-    <tr>
-        <th>Host</th>
-        <th>Sistema</th>
-    </tr>
-    <tr>
-        <td>DC01</td>
-        <td>Windows Server 2022 (Dominío Principal)</td>
-    </tr>
-    <tr>
-        <td>DC02</td>
-        <td>Windows Server 2022 (Sub-Dominío um)</td>
-    </tr>
-    <tr>
-        <td>DC03</td>
-        <td>Windows Server 2022 (Sub-Dominío dois)</td>
-    </tr>
-  </table>
-
-  <p style="text-align: justify;">Rede Segmentada:</p>
-  <table class="lab-table">
-    <tr>
-        <th>Host</th>
-        <th>Sistema</th>
-    </tr>
-    <tr>
-        <td>DEB01</td>
-        <td>Debian</td>
-    </tr>
-  </table>
-
-
   
-  <h3>Habilidades</h3>
+  <h3>Extensões Essenciais</h3>
+  <p style="text-align: justify;">Pentest:</p>
   <ul>
-    <li>Pivoting avançado;</li>
-    <li>Kerberos avançado;</li>
-    <li>Delegações;</li>
-    <li>Pass-The-Ticket;</li>
-    <li>Trusts;</li>
-    <li>SQL Attacks;</li>
-    <li>AD Enumeration;</li>
-    <li>OPSEC;</li>
-    <li>Evasão;</li>
-    <li>Active Directory multi-servidor; e</li>
-    <li>Red Team Operations.</li>
+    <li>FoxyProxy;</li>
+    <li>Wappalyzer;</li>
+    <li>Cookie Editor;</li>
+    <li>HackTools; e</li>
+    <li>User-Agent Switcher.</li>
+  </ul>
+  <p style="text-align: justify;">Desenvolvimento:</p>
+  <ul>
+    <li>JSON Viewer;</li>
+    <li>React Developer Tools; e</li>
+    <li>Vue Devtools.</li>
   </ul>
   <p> </p>
+</section>
 
-  <h3>8. Lab C2 (Command and Control)</h3>
-  <p style="text-align: justify;">Objetivo: Estudo de frameworks C2 e simulação de operações Red Team.</p>
-  <p style="text-align: justify;">Máquinas:</p>
-  <p style="text-align: justify;">Infraestrutura C2:</p>
-  <table class="lab-table">
-    <tr>
-        <th>Host</th>
-        <th>Sistema</th>
-    </tr>
-    <tr>
-        <td>CLIENT</td>
-        <td>Kali Linux</td>
-    </tr>
-    <tr>
-        <td>SLIVER</td>
-        <td>Kali Linux</td>
-    </tr>
-    <tr>
-        <td>ADAPTIX</td>
-        <td>Kali Linux</td>
-    </tr>
-    <tr>
-        <td>HAVOC</td>
-        <td>Kali Linux</td>
-    </tr>
-    <tr>
-        <td>WEB REDIRECTOR</td>
-        <td>Ubuntu / Nginx</td>
-    </tr>
-  </table>
-
-  <p style="text-align: justify;">Alvos:</p>
-  <table class="lab-table">
-    <tr>
-        <th>Host</th>
-        <th>Sistema</th>
-    </tr>
-    <tr>
-        <td>WIN10</td>
-        <td>Windows 10</td>
-    </tr>
-    <tr>
-        <td>WIN11</td>
-        <td>Windows 11</td>
-    </tr>
-    <tr>
-        <td>SRV01</td>
-        <td>Windows Server 2022</td>
-    </tr>
-    <tr>
-        <td>UBU01</td>
-        <td>Ubuntu</td>
-    </tr>
-    <tr>
-        <td>DEB01</td>
-        <td>Debian</td>
-    </tr>
-  </table>
-
-  <h3>Habilidades</h3>
+<section id="desktop">
+  <h2>Configuração do Desktop</h2>
+  <p style="text-align: justify;">Uma área de trabalho organizada acelera significativamente a produtividade.</p>
+  <h3>Ambiente Desktop</h3>
+  <p style="text-align: justify;">Recomendados:</p>
   <ul>
-    <li>Operações C2;</li>
-    <li>Gerenciamento de agentes;</li>
-    <li>Túnel de tráfego;</li>
-    <li>Simulação de campanhas;</li>
-    <li>OPSEC;</li>
-    <li>Pivoting;</li>
-    <li>Movimentação lateral;</li>
-    <li>Persistência; e</li>
-    <li>Detecção e resposta.</li>
+    <li>XFCE</li>
+    <li>KDE Plasma</li>
   </ul>
-  <p> </p>
+  <h3>Organização de Workspaces</h3>
+  <p style="text-align: justify;">Workspace 1: Reconhecimento</p>
+  <p style="text-align: justify;">Workspace 2: Exploração</p>
+  <p style="text-align: justify;">Workspace 3: Documentação</p>
+  <p style="text-align: justify;">Workspace 4: Monitoramento</p>
+  <p style="text-align: justify;"></p>
+</section>
+
+<section id="network">
+  <h2>Configuração de Rede</h2>
+  <p style="text-align: justify;">A rede deve fornecer flexibilidade para diversos tipos de operação.</p>
+  <h3>Interfaces Importantes</h3>
+  <p style="text-align: justify;">Verificar interfaces:</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>ip -br addr</span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;">VLANs:</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>sudo ip link add link eth0 name eth0.100 type vlan id 100</span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;">Rotas:</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>sudo ip route add 10.10.10.0/24 via 192.168.1.1</span>
+  </code></pre>
+  </div>
+
+  <h3>DNS</h3>
+  <p style="text-align: justify;">Arquivo:</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>/etc/resolv.conf</span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;">Servidores úteis:</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>1.1.1.1</span>
+    <span class="variable">$ </span>8.8.8.8</span>
+    <span class="variable">$ </span>9.9.9.9</span>
+  </code></pre>
+  </div>
+
+  <h3>Uso de VPN</h3>
+  <p style="text-align: justify;">VPNs são praticamente obrigatórias em operações modernas.</p>
+  <h3>OpenVPN</h3>
+  <p style="text-align: justify;">Instalação:</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>sudo apt install openvpn</span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;">Conectar-se:</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>sudo openvpn empresa.ovpn</span>
+  </code></pre>
+  </div>
+  
+  <h3>WireGuard</h3>
+  <p style="text-align: justify;">Mais moderno e performático.</p>
+  <p style="text-align: justify;">Instalação:</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>sudo apt install wireguard</span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;">Subir túnel:</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>sudo wg-quick up vpn</span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;">Verificar:</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>sudo wg</span>
+  </code></pre>
+  </div>
+</section>
+
+<section id="docker">
+  <h2>Uso de Docker</h2>
+  <p style="text-align: justify;">O Docker permite manter ferramentas isoladas do sistema operacional principal.</p>
+  <p style="text-align: justify;">Instalação:</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>sudo apt install docker.io</span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;">Habilitar serviço:</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>sudo systemctl enable docker</span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;">Iniciar serviço:</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>sudo systemctl start docker</span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;">Adicionar usuário:</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>sudo usermod -aG docker $USER</span>
+  </code></pre>
+  </div>
+  
+  <h2>Casos de Uso</h2>
+  <p style="text-align: justify;">Banco de dados temporário</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>sudo docker run -d \</span>
+    <span class="variable"></span>--name postgres \</span>
+    <span class="variable"></span>-e POSTGRES_PASSWORD=senha \</span>
+    <span class="variable"></span>postgres</span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;">Ferramentas isoladas</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>sudo docker run -it kalilinux/kali-rolling</span>
+  </code></pre>
+  </div>
+
+  <p style="text-align: justify;">Laboratórios:</p>
+  <ul>
+    <li>Vulnerabilidades;</li>
+    <li>Metasploitable;</li>
+    <li>DVWA;</li>
+    <li>Juice Shop; e</li>
+    <li>OWASP WebGoat.</li>
+  </ul>
+</section>
+
+<section id="estrutura">
+  <h2>Estrutura de Pastas para Organização</h2>
+  <p style="text-align: justify;">Uma organização consistente reduz perdas de evidências e melhora a qualidade do relatório final.</p>
+  <p style="text-align: justify;">Modelo sugerido:</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable"></span>~/Projects</span>
+    <span class="variable"></span>│</span>
+    <span class="variable"></span>├── Cliente_A</span>
+    <span class="variable"></span>│   ├── escopo</span>
+    <span class="variable"></span>│   ├── reconhecimento</span>
+    <span class="variable"></span>│   ├── screenshots</span>
+    <span class="variable"></span>│   ├── evidencias</span>
+    <span class="variable"></span>│   ├── exploits</span>
+    <span class="variable"></span>│   ├── logs</span>
+    <span class="variable"></span>│   ├── relatorio</span>
+    <span class="variable"></span>│   └── ferramentas</span>
+    <span class="variable"></span>│</span>
+    <span class="variable"></span>├── Cliente_B</span>
+    <span class="variable"></span>│   ├── escopo</span>
+    <span class="variable"></span>│   ├── reconhecimento</span>
+    <span class="variable"></span>│   ├── screenshots</span>
+    <span class="variable"></span>│   ├── evidencias</span>
+    <span class="variable"></span>│   ├── relatorio</span>
+    <span class="variable"></span>│   └── logs</span>
+    <span class="variable"></span>│</span>
+    <span class="variable"></span>└── templates</span>
+    <span class="variable"></span>├── relatorios</span>
+    <span class="variable"></span>├── scripts</span>
+    <span class="variable"></span>└── checklists</span>
+  </code></pre>
+  </div>
+  
 </section>
 
 <section id="conclusion">
-  <h2>Trilha Recomendada de Evolução</h2>
-  <ul>
-    <li>Lab Mínimo</li>
-    <li>Lab Básico</li>
-    <li>Lab Starter</li>
-    <li>Lab Firewall</li>
-    <li>Lab AD Single</li>
-    <li>Lab AD OSCP</li>
-    <li>Lab AD OSEP</li>
-    <li>Lab C2</li>
-  </ul>
-  <p style="text-align: justify;">Essa progressão permite evoluir de conceitos fundamentais de redes e sistemas operacionais até operações avançadas de Red Team, Active Directory e ambientes corporativos complexos.</p>
-  <p> </p>
+  <h2>Conclusão</h2>
+  <p style="text-align: justify;">Um ambiente de testes de segurança bem construído vai muito além da simples instalação de ferramentas. A combinação de um sistema operacional especializado, automação via terminal, arsenal de ferramentas modernas, containers Docker, VPNs, compartilhamento de arquivos e uma estrutura organizada de projetos permite que o profissional aumente significativamente sua produtividade, mantenha a rastreabilidade das atividades e reduza erros operacionais.</p>
+  <p style="text-align: justify;">A abordagem ideal é tratar a estação de pentest como uma plataforma de trabalho padronizada, reproduzível e continuamente atualizada, permitindo iniciar novos projetos rapidamente sem perder tempo com configurações recorrentes. Dessa forma, o foco permanece no que realmente importa: a identificação de vulnerabilidades e a geração de valor para a segurança dos ambientes avaliados.</p>
 </section>
-
+  
 <section>
   <h2>"Hack to learn. Research to improve. Disclose to protect."</h2>
 </section>
