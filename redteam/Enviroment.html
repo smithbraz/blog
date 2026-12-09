@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog || Smith Braz || 5M1TH</title>
+
+  <style>
+    body {
+      font-family: 'Consolas', 'Courier New', monospace;
+      margin: 0;
+      background: #0d0d0d;
+      color: #e0e0e0;
+    }
+
+    header {
+      background: linear-gradient(90deg, #0d0d0d, #1a1a1a);
+      color: #ff0000;
+      padding: 30px;
+      text-align: center;
+      border-bottom: 2px solid #ff0000;
+      text-shadow: 0 0 10px #ff0000;
+    }
+
+    nav a {
+      color: #ffff00;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff0000;
+      text-shadow: 0 0 8px #ff0000;
+    }
+
+    section {
+      padding: 40px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h2 {
+      color: #ff0000;
+      border-left: 4px solid #ff0000;
+      padding-left: 10px;
+      text-shadow: 0 0 8px #ff0000;
+    }
+
+    ul li {
+      margin-bottom: 10px;
+    }
+
+    .talks {
+      background: #1a1a1a;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 1px solid #ffff00;
+      box-shadow: 0 0 10px rgba(255,255,0,0.4);
+    }
+
+    footer {
+      background: #0d0d0d;
+      color: #666;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+      border-top: 2px solid #ff0000;
+    }
+
+    a { color: #ffff00; }
+    a:hover { color: #ff0000; }
+
+    /* FOTO PERFIL */
+    .profile-container {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .profile-img {
+      width: 400px;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #ff0000;
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+      transition: 0.3s;
+      max-widdth: 80%;
+      height: auto;
+    }
+
+    .profile-img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(255, 0, 0, 1);
+    }
+
+    /* SLIDESHOW */
+    .slideshow-container {
+      position: relative;
+      max-width: 700px;
+      margin: 40px auto;
+      border: 2px solid #ff0000;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(255,0,0,0.8);
+      background: #000;
+    }
+
+    .slide {
+      display: none;
+    }
+
+    .slide img {
+      width: 100%;
+      display: block;
+      animation: fadeEffect 1s;
+    }
+
+    @keyframes fadeEffect {
+      from { opacity: 0.4 }
+      to { opacity: 1 }
+    }
+
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      padding: 12px;
+      color: #ffff00;
+      font-weight: bold;
+      font-size: 20px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 50%;
+      transform: translateY(-50%);
+      transition: 0.3s;
+    }
+
+    .prev { left: 15px; }
+    .next { right: 15px; }
+
+    .prev:hover, .next:hover {
+      background: #ff0000;
+      color: #000;
+      box-shadow: 0 0 10px #ff0000;
+    }
+
+    .dots {
+      text-align: center;
+      padding: 10px;
+      background: #111;
+    }
+
+    .dot {
+      cursor: pointer;
+      height: 12px;
+      width: 12px;
+      margin: 0 4px;
+      background-color: #444;
+      border-radius: 50%;
+      display: inline-block;
+      transition: 0.3s;
+    }
+
+    .active, .dot:hover {
+      background-color: #ff0000;
+      box-shadow: 0 0 8px #ff0000;
+    }
+    .code-box {
+    background: #161b22;
+    border-radius: 12px;
+    padding: 25px;
+    border: 1px solid #30363d;
+    overflow-x: auto;
+    margin: 20px 0;
+    box-shadow: 0 0 15px rgba(255,0,0,0.2);
+}
+
+.code-box pre {
+    margin: 0;
+    line-height: 1.8;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 16px;
+    color: #e6edf3;
+}
+
+.variable {
+    color: #ffb454;
+    font-weight: bold;
+}
+
+.string {
+    color: #c3e88d;
+}
+
+.keyword {
+    color: #82aaff;
+}
+.lab-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.lab-table,
+.lab-table th,
+.lab-table td {
+    border: 1px solid #FFFFFF;
+}
+
+.lab-table th,
+.lab-table td {
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.lab-table th {
+    font-weight: bold;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Blog || Smith Braz || 5M1TH || Labs Red Team</h1>
+  <p>Military in the Brazilian Navy | Advancedv Cyber Warrior | CyberSecurity | Head of Red Team | Research | Exploit Developer | Threat Hunter | CTF Player | Teacher</p>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#custom">Customização</a>
+    <a href="#choise">Escolha S.O.</a>
+    <a href="#tools">Ferramentas</a>
+    <a href="#github">GitHub</a>
+    <a href="#transfer">File Transfer</a>
+    <a href="#terminal">Terminal</a>
+    <a href="#Navegador">Navegador</a>
+    <a href="#desktop">Desktop</a>
+    <a href="#network">Rede</a>
+    <a href="#docker">Docker</a>
+    <a href="#conclusion">Conclusão</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="about">
+  <h2>About me</h2>
+  <p style="text-align: justify;">Professional with more than 25 years of experience in the Brazilian Navy, working in Information Technology since 2004. Specialized in offensive security, network management, and incident response.</p>
+</section>
+
+<section>
+  <div class="profile-container">
+    <img src="../img/smith.jpg" class="profile-img">
+  </div>
+</section>
+
+<section id="custom">
+  <h2>Customização do ambiente de execução dos testes</h2>
+  <p style="text-align: justify;">Construindo um Laboratório Profissional para Pentest</p>
+  <p style="text-align: justify;">A qualidade de um teste de segurança está diretamente relacionada ao ambiente utilizado pelo profissional. Um ambiente mal configurado pode comprometer a produtividade, dificultar a organização de evidências e até mesmo gerar riscos operacionais durante a execução dos testes.</p>
+  <p style="text-align: justify;">Este artigo apresenta uma abordagem completa para a construção de uma estação de trabalho voltada para atividades de pentest, Red Team, análise de vulnerabilidades e pesquisas de segurança.</p>
+</section>
+  
+<section id="choise"> 
+  <h2>Escolhendo o Sistema Operacional</h2>
+  <p style="text-align: justify;">O laboratório local (Lab) tem como objetivo fornecer um ambiente controlado, seguro e isolado para o desenvolvimento de habilidades práticas relacionadas à segurança da informação, testes de invasão (Pentest), Red Team, exploração de vulnerabilidades, defesa de redes e simulações de ataques reais.</p>
+  <p style="text-align: justify;">Nesse ambiente é possível reproduzir cenários corporativos, testar ferramentas ofensivas e defensivas, validar técnicas de exploração e praticar procedimentos sem riscos para ambientes produtivos ou terceiros.</p>
+</section>
+
+<section id="pratica"> 
+  <h2>Necessidade de Aprender na Prática</h2>
+  <p style="text-align: justify;">A área de Cybersecurity exige muito mais do que conhecimento teórico.</p>
+  <p style="text-align: justify;">Ler livros, assistir cursos e estudar metodologias são atividades importantes, porém insuficientes para desenvolver competências técnicas avançadas.</p>
+  <p style="text-align: justify;">O aprendizado prático permite:</p>
+  <ul>
+    <li>Compreender o comportamento real dos sistemas;</li>
+    <li>Aprender a identificar vulnerabilidades;</li>
+    <li>Realizar exploração de falhas de forma segura;</li>
+    <li>Desenvolver habilidades de pós-exploração;</li>
+    <li>Entender o funcionamento de Active Directory;</li>
+    <li>Praticar movimentação lateral;</li>
+    <li>Simular ataques modernos utilizados por adversários reais;</li>
+    <li>Aprender técnicas de Blue Team e Hardening; e</li>
+    <li>Validar regras de detecção e resposta.</li>
+  </ul>
+  <p style="text-align: justify;">A prática contínua é o que transforma conhecimento em experiência operacional!!!</p>
+</section>
+
+<section id="importancia"> 
+  <h2>Importância do Uso de um Lab Local</h2>
+  <p style="text-align: justify;">Um laboratório local oferece diversas vantagens:</p>
+  <h3>Segurança</h3>
+  <ul>
+    <li>Não expõe sistemas de terceiros;</li>
+    <li>Evita impactos em ambientes produtivos; e</li>
+    <li>Permite experimentação sem riscos legais.</li>
+  </ul>
+  <h3>Repetibilidade</h3>
+  <ul>
+    <li>Permite reconstruir cenários rapidamente;</li>
+    <li>Facilita treinamento contínuo; e</li>
+    <li>Possibilita repetir exercícios até dominar uma técnica.</li>
+  </ul>
+  <h3>Flexibilidade</h3>
+  <ul>
+    <li>Montagem de diversos cenários;</li>
+    <li>Simulação de infraestruturas corporativas; e</li>
+    <li>Integração de soluções de defesa e ataque.</li>
+  </ul>
+  <h3>Economia</h3>
+  <ul>
+    <li>Dispensa contratação de infraestrutura externa; e</li>
+    <li>Pode ser executado em notebooks ou desktops com virtualização.</li>
+  </ul>
+  <h3>Evolução Técnica</h3>
+  <ul>
+    <li>Acompanhamento da progressão do estudante; e</li>
+    <li>Construção gradual de ambientes mais complexos.</li>
+  </ul>
+</section>
+
+<section id="espectativa"> 
+  <h2>O Que Esperamos Atingir com Nosso Lab</h2>
+  <p style="text-align: justify;">Ao desenvolver e utilizar o laboratório esperamos:</p>
+  <h3>Curto Prazo</h3>
+  <ul>
+    <li>Familiarização com Kali Linux;</li>
+    <li>Aprendizado de redes;</li>
+    <li>Uso de ferramentas de Pentest; e</li>
+    <li>Enumeração e reconhecimento.</li>
+  </ul>  
+  <h3>Médio Prazo</h3>
+  <ul>
+    <li>Exploração de sistemas Windows e Linux;</li>
+    <li>Uso de frameworks de exploração;</li>
+    <li>Conhecimento de Active Directory;</li>
+    <li>Movimentação lateral; e</li>
+    <li>Escalação de privilégios</li>
+  </ul>
+  <h3>Longo Prazo</h3>
+  <ul>
+    <li>Simulação de operações Red Team;</li>
+    <li>Operação de servidores C2;</li>
+    <li>Estudos voltados para certificações ofensivas;</li>
+    <li>Simulação de ambientes corporativos completos; e</li>
+    <li>Desenvolvimento de técnicas avançadas de ataque e defesa.</li>
+  </ul>
+</section>
+
+
+<section id="estrutura">
+  <h2>Estrutura dos Laboratórios</h2>
+  <h3>1. Lab Mínimo</h3>
+  <p style="text-align: justify;">Objetivo: Primeiro contato com ferramentas ofensivas.</p>
+  <p style="text-align: justify;">Máquinas:</p>
+  <table class="lab-table">
+    <tr>
+        <th>Host</th>
+        <th>Sistema</th>
+    </tr>
+    <tr>
+        <td>ATTACK</td>
+        <td>Kali Linux</td>
+    </tr>
+  </table>
+  <h3>Habilidades</h3>
+  <ul>
+    <li>Linux básico;</li>
+    <li>Redes (IPs, portas e protocolos);</li>
+    <li>Nmap;</li>
+    <li>Wireshark;</li>
+    <li>Burp Suite;</li>
+    <li>Metasploit Framework;</li>
+    <li>OpenVAS; e</li>
+    <li>Scripts Bash e Python.</li>
+  </ul>
+  <p> </p>
+
+<h3>2. Lab Básico</h3>
+  <p style="text-align: justify;">Objetivo: Introdução à comunicação entre sistemas.</p>
+  <p style="text-align: justify;">Máquinas:</p>
+  <table class="lab-table">
+    <tr>
+        <th>Host</th>
+        <th>Sistema</th>
+    </tr>
+    <tr>
+        <td>ATTACK</td>
+        <td>Kali Linux</td>
+    </tr>
+    <tr>
+        <td>WIN01</td>
+        <td>Windows Server</td>
+    </tr>
+    <tr>
+        <td>LIN01</td>
+        <td>Ubuntu Linux</td>
+    </tr>
+  </table>
+  <h3>Habilidades</h3>
+  <ul>
+    <li>Enumeração;</li>
+    <li>Redes (IPs, portas e protocolos);</li>
+    <li>SMB;</li>
+    <li>SSH;</li>
+    <li>FTP;</li>
+    <li>Compartilhamentos;</li>
+    <li>xploração básica; e</li>
+    <li>Administração Windows e Linux.</li>
+  </ul>
+  <p> </p>
+
+<h3>3. Lab Starter</h3>
+  <p style="text-align: justify;">Objetivo: Primeiras atividades de Pentest.</p>
+  <p style="text-align: justify;">Máquinas:</p>
+  <table class="lab-table">
+    <tr>
+        <th>Host</th>
+        <th>Sistema</th>
+    </tr>
+    <tr>
+        <td>ATTACK</td>
+        <td>Kali Linux</td>
+    </tr>
+    <tr>
+        <td>VICTIM01</td>
+        <td>Metasploitable2 (Linux Ubuntu)</td>
+    </tr>
+    <tr>
+        <td>VICTIM02</td>
+        <td>Metasploitable3 (Windows Server 2008)</td>
+    </tr>
+    <tr>
+        <td>WIN10</td>
+        <td>Windows 10</td>
+    </tr>
+  </table>
+  <h3>Habilidades</h3>
+  <ul>
+    <li>Vulnerability Assessment;</li>
+    <li>Exploração manual;</li>
+    <li>Metasploit Framework;</li>
+    <li>Pós-exploração;</li>
+    <li>Persistence básica; e</li>
+    <li>Pivoting inicial.</li>
+  </ul>
+  <p> </p>
+
+  <h3>4. Lab com Firewall</h3>
+  <p style="text-align: justify;">Objetivo: Aprender segmentação de rede e evasão de perímetro.</p>
+  <p style="text-align: justify;">Máquinas:</p>
+  <table class="lab-table">
+    <tr>
+        <th>Host</th>
+        <th>Sistema</th>
+    </tr>
+    <tr>
+        <td>ATTACK</td>
+        <td>Kali Linux</td>
+    </tr>
+    <tr>
+        <td>FW01</td>
+        <td>IPFire</td>
+    </tr>
+    <tr>
+        <td>SRV01</td>
+        <td>Windows Server</td>
+    </tr>
+    <tr>
+        <td>DEB01</td>
+        <td>Debian</td>
+    </tr>
+  </table>
+  <h3>Habilidades</h3>
+  <ul>
+    <li>Firewalling;</li>
+    <li>NAT;</li>
+    <li>DMZ;</li>
+    <li>VPN;</li>
+    <li>Regras de tráfego;</li>
+    <li>Tunelamento; e</li>
+    <li>Pivoting através de segmentos.</li>
+  </ul>
+  <p> </p>
+
+  <h3>5. Lab Active Directory Single</h3>
+  <p style="text-align: justify;">Objetivo: Primeiro contato com Active Directory.</p>
+  <p style="text-align: justify;">Máquinas:</p>
+  <table class="lab-table">
+    <tr>
+        <th>Host</th>
+        <th>Sistema</th>
+    </tr>
+    <tr>
+        <td>ATTACK</td>
+        <td>Kali Linux</td>
+    </tr>
+    <tr>
+        <td>DC01</td>
+        <td>Windows Server (Domain Controller)</td>
+    </tr>
+  </table>
+  <h3>Habilidades</h3>
+  <ul>
+    <li>LDAP;</li>
+    <li>Kerberos;</li>
+    <li>SMB;</li>
+    <li>BloodHound;</li>
+    <li>SharpHound;</li>
+    <li>Enumeração AD; e</li>
+    <li>Cracking de senhas.</li>
+  </ul>
+  <p> </p>
+
+  <h3>6. Lab AD OSCP</h3>
+  <p style="text-align: justify;">Objetivo: Preparação para ambientes similares aos encontrados na certificação OSCP.</p>
+  <p style="text-align: justify;">Máquinas:</p>
+  <table class="lab-table">
+    <tr>
+        <th>Host</th>
+        <th>Sistema</th>
+    </tr>
+    <tr>
+        <td>ATTACK</td>
+        <td>Kali Linux</td>
+    </tr>
+    <tr>
+        <td>WKS01</td>
+        <td>Windows 10/11</td>
+    </tr>
+    <tr>
+        <td>SRV01</td>
+        <td>Windows Server 2019</td>
+    </tr>
+    <tr>
+        <td>DC01</td>
+        <td>Windows Server (Domain Controller) 2022</td>
+    </tr>
+  </table>
+  <h3>Habilidades</h3>
+  <ul>
+    <li>Ataques internos;</li>
+    <li>Password Spray;</li>
+    <li>Pass-the-Hash;</li>
+    <li>Kerberoasting;</li>
+    <li>Abuso AD DACL;</li>
+    <li>Movimentação lateral;</li>
+    <li>Privilege Escalation.</li>
+  </ul>
+  <p> </p>
+
+  <h3>7. Lab AD OSEP</h3>
+  <p style="text-align: justify;">Objetivo: Preparação para cenários avançados semelhantes aos encontrados na certificação OSEP e operações Red Team.</p>
+  <p style="text-align: justify;">Máquinas:</p>
+  <p style="text-align: justify;">Estação de Ataque:</p>
+  <table class="lab-table">
+    <tr>
+        <th>Host</th>
+        <th>Sistema</th>
+    </tr>
+    <tr>
+        <td>ATTACK</td>
+        <td>Kali Linux</td>
+    </tr>
+  </table>
+
+  <p style="text-align: justify;">Workstations:</p>
+  <table class="lab-table">
+    <tr>
+        <th>Host</th>
+        <th>Sistema</th>
+    </tr>
+    <tr>
+        <td>WKS01</td>
+        <td>Windows 11</td>
+    </tr>
+    <tr>
+        <td>WKS02</td>
+        <td>Windows 11</td>
+    </tr>
+    <tr>
+        <td>UBU01</td>
+        <td>Ubuntu</td>
+    </tr>
+    <tr>
+        <td>UBU02</td>
+        <td>Ubuntu</td>
+    </tr>
+  </table>
+
+  <p style="text-align: justify;">Servidores Windows:</p>
+  <table class="lab-table">
+    <tr>
+        <th>Host</th>
+        <th>Sistema</th>
+    </tr>
+    <tr>
+        <td>SQL01</td>
+        <td>Windows Server 2016</td>
+    </tr>
+    <tr>
+        <td>SQL02</td>
+        <td>Windows Server 2016</td>
+    </tr>
+    <tr>
+        <td>FILE01</td>
+        <td>Windows Server 2019</td>
+    </tr>
+    <tr>
+        <td>WEB01</td>
+        <td>Windows Server 2019</td>
+    </tr>
+  </table>
+
+  <p style="text-align: justify;">Controladores de Domínio:</p>
+  <table class="lab-table">
+    <tr>
+        <th>Host</th>
+        <th>Sistema</th>
+    </tr>
+    <tr>
+        <td>DC01</td>
+        <td>Windows Server 2022 (Dominío Principal)</td>
+    </tr>
+    <tr>
+        <td>DC02</td>
+        <td>Windows Server 2022 (Sub-Dominío um)</td>
+    </tr>
+    <tr>
+        <td>DC03</td>
+        <td>Windows Server 2022 (Sub-Dominío dois)</td>
+    </tr>
+  </table>
+
+  <p style="text-align: justify;">Rede Segmentada:</p>
+  <table class="lab-table">
+    <tr>
+        <th>Host</th>
+        <th>Sistema</th>
+    </tr>
+    <tr>
+        <td>DEB01</td>
+        <td>Debian</td>
+    </tr>
+  </table>
+
+
+  
+  <h3>Habilidades</h3>
+  <ul>
+    <li>Pivoting avançado;</li>
+    <li>Kerberos avançado;</li>
+    <li>Delegações;</li>
+    <li>Pass-The-Ticket;</li>
+    <li>Trusts;</li>
+    <li>SQL Attacks;</li>
+    <li>AD Enumeration;</li>
+    <li>OPSEC;</li>
+    <li>Evasão;</li>
+    <li>Active Directory multi-servidor; e</li>
+    <li>Red Team Operations.</li>
+  </ul>
+  <p> </p>
+
+  <h3>8. Lab C2 (Command and Control)</h3>
+  <p style="text-align: justify;">Objetivo: Estudo de frameworks C2 e simulação de operações Red Team.</p>
+  <p style="text-align: justify;">Máquinas:</p>
+  <p style="text-align: justify;">Infraestrutura C2:</p>
+  <table class="lab-table">
+    <tr>
+        <th>Host</th>
+        <th>Sistema</th>
+    </tr>
+    <tr>
+        <td>CLIENT</td>
+        <td>Kali Linux</td>
+    </tr>
+    <tr>
+        <td>SLIVER</td>
+        <td>Kali Linux</td>
+    </tr>
+    <tr>
+        <td>ADAPTIX</td>
+        <td>Kali Linux</td>
+    </tr>
+    <tr>
+        <td>HAVOC</td>
+        <td>Kali Linux</td>
+    </tr>
+    <tr>
+        <td>WEB REDIRECTOR</td>
+        <td>Ubuntu / Nginx</td>
+    </tr>
+  </table>
+
+  <p style="text-align: justify;">Alvos:</p>
+  <table class="lab-table">
+    <tr>
+        <th>Host</th>
+        <th>Sistema</th>
+    </tr>
+    <tr>
+        <td>WIN10</td>
+        <td>Windows 10</td>
+    </tr>
+    <tr>
+        <td>WIN11</td>
+        <td>Windows 11</td>
+    </tr>
+    <tr>
+        <td>SRV01</td>
+        <td>Windows Server 2022</td>
+    </tr>
+    <tr>
+        <td>UBU01</td>
+        <td>Ubuntu</td>
+    </tr>
+    <tr>
+        <td>DEB01</td>
+        <td>Debian</td>
+    </tr>
+  </table>
+
+  <h3>Habilidades</h3>
+  <ul>
+    <li>Operações C2;</li>
+    <li>Gerenciamento de agentes;</li>
+    <li>Túnel de tráfego;</li>
+    <li>Simulação de campanhas;</li>
+    <li>OPSEC;</li>
+    <li>Pivoting;</li>
+    <li>Movimentação lateral;</li>
+    <li>Persistência; e</li>
+    <li>Detecção e resposta.</li>
+  </ul>
+  <p> </p>
+</section>
+
+<section id="conclusion">
+  <h2>Trilha Recomendada de Evolução</h2>
+  <ul>
+    <li>Lab Mínimo</li>
+    <li>Lab Básico</li>
+    <li>Lab Starter</li>
+    <li>Lab Firewall</li>
+    <li>Lab AD Single</li>
+    <li>Lab AD OSCP</li>
+    <li>Lab AD OSEP</li>
+    <li>Lab C2</li>
+  </ul>
+  <p style="text-align: justify;">Essa progressão permite evoluir de conceitos fundamentais de redes e sistemas operacionais até operações avançadas de Red Team, Active Directory e ambientes corporativos complexos.</p>
+  <p> </p>
+</section>
+
+<section>
+  <h2>"Hack to learn. Research to improve. Disclose to protect."</h2>
+</section>
+
+<p></p>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Email: thiago.smith.braz@gmail.com</p> 
+  <p>LinkedIn: <a href="https://www.linkedin.com/in/smith-braz" target="_blank">Smith Braz</a></p> 
+  <p>GitHub: <a href="https://github.com/smithbraz" target="_blank">smithbraz</a></p>
+  <p>OffSec: <a href="https://credentials.offsec.com/profile/thiagosmithrochabraz536873/wallet" target="_blank">Credentials</a></p>
+  <p>Credly: <a href="https://www.credly.com/users/smith-braz/badges" target="_blank">Badges</a></p>
+  <p>TryHackMe: <a href="https://tryhackme.com/p/5m1th" target="_blank">Profile</a></p>
+</section>
+
+<footer>
+  <p>&copy; 2027 Smith Braz || 5M1TH - Todos os direitos reservados</p>
+</footer>
+
+<script>
+let slideIndex = 1;
+let autoSlide;
+
+showSlides(slideIndex);
+startAutoSlide();
+
+function changeSlide(n) {
+  showSlides(slideIndex += n);
+}
+
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  let slides = document.getElementsByClassName("slide");
+  let dots = document.getElementsByClassName("dot");
+
+  if (n > slides.length) slideIndex = 1;
+  if (n < 1) slideIndex = slides.length;
+
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+
+  slides[slideIndex-1].style.display = "block";
+  dots[slideIndex-1].className += " active";
+}
+
+function startAutoSlide() {
+  autoSlide = setInterval(() => changeSlide(1), 4000);
+}
+
+document.getElementById("cyberSlideshow").addEventListener("mouseenter", () => clearInterval(autoSlide));
+document.getElementById("cyberSlideshow").addEventListener("mouseleave", () => startAutoSlide());
+</script>
+
+</body>
+</html>
