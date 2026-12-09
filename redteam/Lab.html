@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog || Smith Braz || 5M1TH</title>
+
+  <style>
+    body {
+      font-family: 'Consolas', 'Courier New', monospace;
+      margin: 0;
+      background: #0d0d0d;
+      color: #e0e0e0;
+    }
+
+    header {
+      background: linear-gradient(90deg, #0d0d0d, #1a1a1a);
+      color: #ff0000;
+      padding: 30px;
+      text-align: center;
+      border-bottom: 2px solid #ff0000;
+      text-shadow: 0 0 10px #ff0000;
+    }
+
+    nav a {
+      color: #ffff00;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff0000;
+      text-shadow: 0 0 8px #ff0000;
+    }
+
+    section {
+      padding: 40px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h2 {
+      color: #ff0000;
+      border-left: 4px solid #ff0000;
+      padding-left: 10px;
+      text-shadow: 0 0 8px #ff0000;
+    }
+
+    ul li {
+      margin-bottom: 10px;
+    }
+
+    .talks {
+      background: #1a1a1a;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 1px solid #ffff00;
+      box-shadow: 0 0 10px rgba(255,255,0,0.4);
+    }
+
+    footer {
+      background: #0d0d0d;
+      color: #666;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+      border-top: 2px solid #ff0000;
+    }
+
+    a { color: #ffff00; }
+    a:hover { color: #ff0000; }
+
+    /* FOTO PERFIL */
+    .profile-container {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .profile-img {
+      width: 400px;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #ff0000;
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+      transition: 0.3s;
+      max-widdth: 80%;
+      height: auto;
+    }
+
+    .profile-img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(255, 0, 0, 1);
+    }
+
+    /* SLIDESHOW */
+    .slideshow-container {
+      position: relative;
+      max-width: 700px;
+      margin: 40px auto;
+      border: 2px solid #ff0000;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(255,0,0,0.8);
+      background: #000;
+    }
+
+    .slide {
+      display: none;
+    }
+
+    .slide img {
+      width: 100%;
+      display: block;
+      animation: fadeEffect 1s;
+    }
+
+    @keyframes fadeEffect {
+      from { opacity: 0.4 }
+      to { opacity: 1 }
+    }
+
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      padding: 12px;
+      color: #ffff00;
+      font-weight: bold;
+      font-size: 20px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 50%;
+      transform: translateY(-50%);
+      transition: 0.3s;
+    }
+
+    .prev { left: 15px; }
+    .next { right: 15px; }
+
+    .prev:hover, .next:hover {
+      background: #ff0000;
+      color: #000;
+      box-shadow: 0 0 10px #ff0000;
+    }
+
+    .dots {
+      text-align: center;
+      padding: 10px;
+      background: #111;
+    }
+
+    .dot {
+      cursor: pointer;
+      height: 12px;
+      width: 12px;
+      margin: 0 4px;
+      background-color: #444;
+      border-radius: 50%;
+      display: inline-block;
+      transition: 0.3s;
+    }
+
+    .active, .dot:hover {
+      background-color: #ff0000;
+      box-shadow: 0 0 8px #ff0000;
+    }
+    .code-box {
+    background: #161b22;
+    border-radius: 12px;
+    padding: 25px;
+    border: 1px solid #30363d;
+    overflow-x: auto;
+    margin: 20px 0;
+    box-shadow: 0 0 15px rgba(255,0,0,0.2);
+}
+
+.code-box pre {
+    margin: 0;
+    line-height: 1.8;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 16px;
+    color: #e6edf3;
+}
+
+.variable {
+    color: #ffb454;
+    font-weight: bold;
+}
+
+.string {
+    color: #c3e88d;
+}
+
+.keyword {
+    color: #82aaff;
+}
+.lab-table {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.lab-table th,
+.lab-table td {
+    border: 1px solid #ddd;
+    padding: 10px;
+}
+
+.lab-table th {
+    background-color: #0f172a;
+    color: white;
+    text-align: left;
+}
+
+.lab-table tr:nth-child(even) {
+    background-color: #f2f2f2;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Blog || Smith Braz || 5M1TH || Lab Red Team</h1>
+  <p>Military in the Brazilian Navy | Advancedv Cyber Warrior | CyberSecurity | Head of Red Team | Research | Exploit Developer | Threat Hunter | CTF Player | Teacher</p>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#definicao">Definição</a>
+    <a href="#objetivo">Objetivo</a>
+    <a href="#responsabilidade">Responsabilidades</a>
+    <a href="#Atividades">Atividades</a>
+    <a href="#ciclo">Ciclo de Execução</a>
+    <a href="#conclusion">Conclusion</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="about">
+  <h2>About me</h2>
+  <p style="text-align: justify;">Professional with more than 25 years of experience in the Brazilian Navy, working in Information Technology since 2004. Specialized in offensive security, network management, and incident response.</p>
+</section>
+
+<section>
+  <div class="profile-container">
+    <img src="../img/smith.jpg" class="profile-img">
+  </div>
+</section>
+
+<section id="definicao">
+  <h2>Laboratório Local para Estudos em Cybersegurança e Red Team</h2>
+  <p style="text-align: justify;">Estrutura organizada para apresentação, documentação ou guia interno sobre a criação de um laboratório local para estudos de Cybersecurity, Pentest e Red Team.</p>
+</section>
+  
+<section id="objetivos"> 
+  <h2>Objetivo do Red Team Lab</h2>
+  <p style="text-align: justify;">O laboratório local (Lab) tem como objetivo fornecer um ambiente controlado, seguro e isolado para o desenvolvimento de habilidades práticas relacionadas à segurança da informação, testes de invasão (Pentest), Red Team, exploração de vulnerabilidades, defesa de redes e simulações de ataques reais.</p>
+  <p style="text-align: justify;">Nesse ambiente é possível reproduzir cenários corporativos, testar ferramentas ofensivas e defensivas, validar técnicas de exploração e praticar procedimentos sem riscos para ambientes produtivos ou terceiros.</p>
+</section>
+
+<section id="responsabilidades"> 
+  <h2>Necessidade de Aprender na Prática</h2>
+  <p style="text-align: justify;">A área de Cybersecurity exige muito mais do que conhecimento teórico.</p>
+  <p style="text-align: justify;">Ler livros, assistir cursos e estudar metodologias são atividades importantes, porém insuficientes para desenvolver competências técnicas avançadas.</p>
+  <p style="text-align: justify;">O aprendizado prático permite:</p>
+  <ul>
+    <li>Compreender o comportamento real dos sistemas;</li>
+    <li>Aprender a identificar vulnerabilidades;</li>
+    <li>Realizar exploração de falhas de forma segura;</li>
+    <li>Desenvolver habilidades de pós-exploração;</li>
+    <li>Entender o funcionamento de Active Directory;</li>
+    <li>Praticar movimentação lateral;</li>
+    <li>Simular ataques modernos utilizados por adversários reais;</li>
+    <li>Aprender técnicas de Blue Team e Hardening; e</li>
+    <li>Validar regras de detecção e resposta.</li>
+  </ul>
+  <p style="text-align: justify;">A prática contínua é o que transforma conhecimento em experiência operacional!!!</p>
+</section>
+
+<section id="atividades"> 
+  <h2>Importância do Uso de um Lab Local</h2>
+  <p style="text-align: justify;">Um laboratório local oferece diversas vantagens:</p>
+  <h3>Segurança</h3>
+  <ul>
+    <li>Não expõe sistemas de terceiros;</li>
+    <li>Evita impactos em ambientes produtivos; e</li>
+    <li>Permite experimentação sem riscos legais.</li>
+  </ul>
+  <h3>Repetibilidade</h3>
+  <ul>
+    <li>Permite reconstruir cenários rapidamente;</li>
+    <li>Facilita treinamento contínuo; e</li>
+    <li>Possibilita repetir exercícios até dominar uma técnica.</li>
+  </ul>
+  <h3>Flexibilidade</h3>
+  <ul>
+    <li>Montagem de diversos cenários;</li>
+    <li>Simulação de infraestruturas corporativas; e</li>
+    <li>Integração de soluções de defesa e ataque.</li>
+  </ul>
+  <h3>Economia</h3>
+  <ul>
+    <li>Dispensa contratação de infraestrutura externa; e</li>
+    <li>Pode ser executado em notebooks ou desktops com virtualização.</li>
+  </ul>
+  <h3>Evolução Técnica</h3>
+  <ul>
+    <li>Acompanhamento da progressão do estudante; e</li>
+    <li>Construção gradual de ambientes mais complexos.</li>
+  </ul>
+</section>
+
+<section id="ciclo"> 
+  <h2>O Que Esperamos Atingir com Nosso Lab</h2>
+  <p style="text-align: justify;">Ao desenvolver e utilizar o laboratório esperamos:</p>
+  <h3>Curto Prazo</h3>
+  <ul>
+    <li>Familiarização com Kali Linux;</li>
+    <li>Aprendizado de redes;</li>
+    <li>Uso de ferramentas de Pentest; e</li>
+    <li>Enumeração e reconhecimento.</li>
+  </ul>  
+  <h3>Médio Prazo</h3>
+  <ul>
+    <li>Exploração de sistemas Windows e Linux;</li>
+    <li>Uso de frameworks de exploração;</li>
+    <li>Conhecimento de Active Directory;</li>
+    <li>Movimentação lateral; e</li>
+    <li>Escalação de privilégios</li>
+  </ul>
+  <h3>Longo Prazo</h3>
+  <ul>
+    <li>Simulação de operações Red Team;</li>
+    <li>Operação de servidores C2;</li>
+    <li>Estudos voltados para certificações ofensivas;</li>
+    <li>Simulação de ambientes corporativos completos; e</li>
+    <li>Desenvolvimento de técnicas avançadas de ataque e defesa.</li>
+  </ul>
+</section>
+
+
+<section id="conclusion">
+  <h2>Estrutura dos Laboratórios</h2>
+  <h3>1. Lab Mínimo</h3>
+  <p style="text-align: justify;">Objetivo: Primeiro contato com ferramentas ofensivas.</p>
+  <p style="text-align: justify;">Máquinas:</p>
+  <table>
+    <tr>
+        <th>Host</th>
+        <th>Sistema</th>
+    </tr>
+    <tr>
+        <td>ATTACK</td>
+        <td>Kali Linux</td>
+    </tr>
+</table>
+  
+  <p> </p>
+</section>
+
+<section>
+  <h2>"Hack to learn. Research to improve. Disclose to protect."</h2>
+</section>
+
+  <p></p>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Email: thiago.smith.braz@gmail.com</p> 
+  <p>LinkedIn: <a href="https://www.linkedin.com/in/smith-braz" target="_blank">Smith Braz</a></p> 
+  <p>GitHub: <a href="https://github.com/smithbraz" target="_blank">smithbraz</a></p>
+  <p>OffSec: <a href="https://credentials.offsec.com/profile/thiagosmithrochabraz536873/wallet" target="_blank">Credentials</a></p>
+  <p>Credly: <a href="https://www.credly.com/users/smith-braz/badges" target="_blank">Badges</a></p>
+  <p>TryHackMe: <a href="https://tryhackme.com/p/5m1th" target="_blank">Profile</a></p>
+</section>
+
+<footer>
+  <p>&copy; 2027 Smith Braz || 5M1TH - Todos os direitos reservados</p>
+</footer>
+
+<script>
+let slideIndex = 1;
+let autoSlide;
+
+showSlides(slideIndex);
+startAutoSlide();
+
+function changeSlide(n) {
+  showSlides(slideIndex += n);
+}
+
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  let slides = document.getElementsByClassName("slide");
+  let dots = document.getElementsByClassName("dot");
+
+  if (n > slides.length) slideIndex = 1;
+  if (n < 1) slideIndex = slides.length;
+
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+
+  slides[slideIndex-1].style.display = "block";
+  dots[slideIndex-1].className += " active";
+}
+
+function startAutoSlide() {
+  autoSlide = setInterval(() => changeSlide(1), 4000);
+}
+
+document.getElementById("cyberSlideshow").addEventListener("mouseenter", () => clearInterval(autoSlide));
+document.getElementById("cyberSlideshow").addEventListener("mouseleave", () => startAutoSlide());
+</script>
+
+</body>
+</html>
