@@ -482,10 +482,72 @@
   </code></pre>
   </div>
   
-<section id="importancia"> 
-  <h2>Importância do Uso de um Lab Local</h2>
-  <p style="text-align: justify;">Um laboratório local oferece diversas vantagens:</p>
-  <h3>Segurança</h3>
+<section id="transfer"> 
+  <h2>Serviços para Transferência de Arquivos</h2>
+  <p style="text-align: justify;">Durante um teste frequentemente é necessário transferir ferramentas e evidências.</p>
+  
+  <h3>HTTP</h3>
+  <p style="text-align: justify;">Método mais simples.</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>python3 -m http.server 8000</span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;">Acesso: http://IP:8000</p>
+  
+  <h3>SMB</h3>
+  <p style="text-align: justify;">Instalação:</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>sudo apt install samba</span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;">Configuração em:</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>/etc/samba/smb.conf</span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;">Exemplo:</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable"></span>[share]</span>
+    <span class="variable"></span>path = /srv/share</span>
+    <span class="variable"></span>browseable = yes</span>
+    <span class="variable"></span>read only = no</span>
+    <span class="variable"></span>guest ok = yes</span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;">Reiniciar serviço:</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>sudo systemctl restart smbd</span>
+  </code></pre>
+  </div>
+
+  <h3>FTP</h3>
+  <p style="text-align: justify;">Instalação:</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>sudo apt install vsftpd</span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;">Ativar:</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>sudo systemctl enable vsftpd</span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;">Iniciar:</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>sudo systemctl start vsftpd</span>
+  </code></pre>
+  </div>
+
+
+
+  
   <ul>
     <li>Não expõe sistemas de terceiros;</li>
     <li>Evita impactos em ambientes produtivos; e</li>
