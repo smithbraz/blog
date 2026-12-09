@@ -304,7 +304,7 @@
   <h3>Reconhecimento</h3>
   <div class="code-box">
   <pre><code>
-    <span class="variable">$</span>sudo apt install -y \</span>
+    <span class="variable">$ </span>sudo apt install -y \</span>
     <span class="variable"></span>nmap \</span>
     <span class="variable"></span>masscan \</span>
     <span class="variable"></span>arp-scan \</span>  
@@ -327,21 +327,161 @@
     <span class="variable"></span>git</span>
   </code></pre>
   </div>
-  
-  <ul>
-    <li>Compreender o comportamento real dos sistemas;</li>
-    <li>Aprender a identificar vulnerabilidades;</li>
-    <li>Realizar exploração de falhas de forma segura;</li>
-    <li>Desenvolver habilidades de pós-exploração;</li>
-    <li>Entender o funcionamento de Active Directory;</li>
-    <li>Praticar movimentação lateral;</li>
-    <li>Simular ataques modernos utilizados por adversários reais;</li>
-    <li>Aprender técnicas de Blue Team e Hardening; e</li>
-    <li>Validar regras de detecção e resposta.</li>
-  </ul>
-  <p style="text-align: justify;">A prática contínua é o que transforma conhecimento em experiência operacional!!!</p>
+
+  <h3>Web Application Testing</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>sudo apt install -y \</span>
+    <span class="variable"></span>curl \</span>
+    <span class="variable"></span>wget \</span>
+    <span class="variable"></span>jq \</span>  
+    <span class="variable"></span>nikto \</span>
+    <span class="variable"></span>sqlmap \</span>
+    <span class="variable"></span>dirsearch</span>
+  </code></pre>
+  </div>
+
+  <h3>Captura e Análise de Rede</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>sudo apt install -y \</span>
+    <span class="variable"></span>wireshark \</span>
+    <span class="variable"></span>tcpdump \</span>
+    <span class="variable"></span>tshark</span>
+  </code></pre>
+  </div>
+
+  <h3>Quebra de Senhas</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>sudo apt install -y \</span>
+    <span class="variable"></span>john \</span>
+    <span class="variable"></span>hashcat</span>
+  </code></pre>
+  </div>
+
+  <h3>SMB e Active Directory</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>sudo apt install -y \</span>
+    <span class="variable"></span>smbclient \</span>
+    <span class="variable"></span>ldap-utils \</span>
+    <span class="variable"></span>enum4linux-ng</span>
+  </code></pre>
+  </div>
+
+  <h3>Utilidades Gerais</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>sudo apt install -y \</span>
+    <span class="variable"></span>tmux \</span>
+    <span class="variable"></span>neovim \</span>
+    <span class="variable"></span>vim \</span>
+    <span class="variable"></span>tree \</span>
+    <span class="variable"></span>fzf \</span>
+    <span class="variable"></span>ripgrep \</span>
+    <span class="variable"></span>htop \</span>
+    <span class="variable"></span>screen \</span>
+    <span class="variable"></span>flameshot \</span>
+    <span class="variable"></span>copyq \</span>
+    <span class="variable"></span>zip \</span>
+    <span class="variable"></span>unzip \</span>
+    <span class="variable"></span>p7zip-full \</span>
+    <span class="variable"></span>ipcalc</span>
+  </code></pre>
+  </div>
 </section>
 
+<section id="github"> 
+  <h2>Montando um Arsenal com Ferramentas do GitHub</h2>
+  <p style="text-align: justify;">Nem sempre as melhores ferramentas estão disponíveis nos repositórios oficiais.</p>
+  <p style="text-align: justify;">Uma boa prática é manter um diretório específico para ferramentas externas.</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable"></span>/opt/tools</span>
+  </code></pre>
+  </div>
+
+  <h3>Reconhecimento</h3>
+  <p>Subfinder</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>go install github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest</span>
+  </code></pre>
+  </div>
+  <p>Amass</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>go install github.com/owasp-amass/amass/v4/...@master</span>
+  </code></pre>
+  </div>
+  <p>Assetfinder</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>go install github.com/tomnomnom/assetfinder@latest</span>
+  </code></pre>
+  </div>
+  <p>httpx</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>go install github.com/projectdiscovery/httpx/cmd/httpx@latest</span>
+  </code></pre>
+  </div>
+
+  <h3>Web Pentest</h3>
+  <p>Nuclei</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>go install github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest</span>
+  </code></pre>
+  </div>
+  <p>ffuf</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>go install github.com/ffuf/ffuf/v2@latest</span>
+  </code></pre>
+  </div>
+  <p>Gobuster</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>go install github.com/OJ/gobuster/v3@latest</span>
+  </code></pre>
+  </div>
+
+  <h3>Active Directory</h3>
+  <p>BloodHound</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>git clone https://github.com/SpecterOps/BloodHound.git</span>
+  </code></pre>
+  </div>
+  <p>Certipy</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>pipx install certipy-ad</span>
+  </code></pre>
+  </div>
+  <p>NetExec</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>pipx install netexec</span>
+  </code></pre>
+  </div>
+
+  <h3>Exploração - Movimentação Lateral - Pivô</h3>
+  <p>Ligolo-ng</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>git clone https://github.com/nicocha30/ligolo-ng.git</span>
+  </code></pre>
+  </div>
+  <p>Chisel</p>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>git clone https://github.com/jpillora/chisel.git</span>
+  </code></pre>
+  </div>
+  
 <section id="importancia"> 
   <h2>Importância do Uso de um Lab Local</h2>
   <p style="text-align: justify;">Um laboratório local oferece diversas vantagens:</p>
