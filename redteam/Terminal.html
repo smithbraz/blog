@@ -317,10 +317,10 @@
   <h3>cmd</h3>
   <div class="code-box">
   <pre><code>
-    <span class="variable">:: </span>:: Absoluto</span>
+    <span class="variable">:: </span>Absoluto</span>
     <span class="variable">> </span>cd C:\Windows\Temp</span>
     <span class="variable"> </span> </span>
-    <span class="variable">:: </span>:: Relativo e troca de unidade (note o /d)</span>
+    <span class="variable">:: </span>Relativo e troca de unidade (note o /d)</span>
     <span class="variable">> </span>cd /d D:\Tools</span>
     <span class="variable">> </span>pushd C:\Users\Public    &  popd   :: pilha de diretórios</span>
     <span class="variable">> </span>echo %CD%                 :: diretório atual</span>
@@ -345,458 +345,137 @@
   <h3>Bash</h3>
   <div class="code-box">
   <pre><code>
-    <span class="variable"># </span>Caminho absoluto</span>
-    <span class="variable">$ </span>cd /var/www/html</span>
-    <span class="variable"> </span> </span>
-    <span class="variable"># </span>Caminho relativo</span>  
-    <span class="variable">$ </span>cd ../../etc</span>
-    <span class="variable">$ </span>cd ~/scripts        # home do usuário</span>
-    <span class="variable">$ </span>cd -                # retorna ao diretório anterior (atalho valioso)</span>
-    <span class="variable">$ </span>pwd                 # onde estou</span>
+    <span class="variable">$ </span>cat /etc/passwd</span>
+    <span class="variable">$ </span>less /var/log/auth.log</span>
+    <span class="variable">$ </span>cp -a backup.conf /tmp/           # -a preserva atributos</span>
+    <span class="variable">$ </span>mv /tmp/backup.conf /tmp/old.conf # mover + renomear</span>  
+    <span class="variable">$ </span>rm -rf /tmp/stage/</span>
+    <span class="variable">$ </span>ls -la</span>
+    <span class="variable">$ </span>find / -name "*.conf" 2>/dev/null</span>
+    <span class="variable">$ </span>touch .hidden && chmod 600 .hidden</span>
   </code></pre>
   </div>
 
   <h3>cmd</h3>
   <div class="code-box">
   <pre><code>
-    <span class="variable">:: </span>:: Absoluto</span>
-    <span class="variable">> </span>cd C:\Windows\Temp</span>
-    <span class="variable"> </span> </span>
-    <span class="variable">:: </span>:: Relativo e troca de unidade (note o /d)</span>
-    <span class="variable">> </span>cd /d D:\Tools</span>
-    <span class="variable">> </span>pushd C:\Users\Public    &  popd   :: pilha de diretórios</span>
-    <span class="variable">> </span>echo %CD%                 :: diretório atual</span>
+    <span class="variable">> </span>type C:\Windows\win.ini</span>
+    <span class="variable">> </span>copy config.bak C:\Temp\</span>
+    <span class="variable">> </span>move old.txt new.txt</span>
+    <span class="variable">> </span>ren new.txt final.txt</span>
+    <span class="variable">> </span>del /f /q stage.zip</span>
+    <span class="variable">> </span>dir /a                     :: /a mostra ocultos e de sistema</span>
+    <span class="variable">> </span>attrib +h +s arquivo.txt   :: marca como oculto e de sistema</span>
+    <span class="variable">> </span>attrib -h -s arquivo.txt   :: remove os atributos</span>
   </code></pre>
   </div>
 
   <h3>PowerShell</h3>
   <div class="code-box">
   <pre><code>
-    <span class="variable">PS> </span>Set-Location C:\Windows\Temp</span>
-    <span class="variable">PS> </span>Set-Location ..\..</span>
-    <span class="variable">PS> </span>Set-Location -          # equivalente ao cd -</span>
-    <span class="variable">PS> </span>Get-Location            # PWD</span>
-    <span class="variable">PS> </span>Push-Location C:\Tools; Pop-Location</span>
+    <span class="variable">PS> </span>Get-Content .\config.xml</span>
+    <span class="variable">PS> </span>Copy-Item .\a.txt C:\Temp\b.txt</span>
+    <span class="variable">PS> </span>Move-Item .\a.txt .\renomeado.txt</span>
+    <span class="variable">PS> </span>Remove-Item -Recurse -Force .\stage\</span>
+    <span class="variable">PS> </span>Get-ChildItem -Force                 # inclui ocultos</span>
+    <span class="variable">PS> </span>(Get-Item .\x.txt).Attributes = 'Hidden, System'</span>
   </code></pre>
   </div>
-  <p style="text-align: justify;">Dica ofensiva: em alvos Windows, C:\Users\Public, C:\ProgramData e C:\Windows\Temp são diretórios graváveis por padrão para usuários comuns, bons pontos de staging.</p>
+  <p style="text-align: justify;">Detalhe: dir /a e Get-ChildItem -Force também exibem os arquivos "reais" que exploradores ignoram, streams alternativos de dados (Get-Item file.txt -Stream *) e pontos de reparse.</p>
 </section>
 
-<section id="github"> 
-  <h2>Montando um Arsenal com Ferramentas do GitHub</h2>
-  <p style="text-align: justify;">Nem sempre as melhores ferramentas estão disponíveis nos repositórios oficiais.</p>
-  <p style="text-align: justify;">Uma boa prática é manter um diretório específico para ferramentas externas.</p>
+<section id="quatro"> 
+  <h2>4. Filtragem de logs: Linux vs. Windows</h2>
+  <p style="text-align: justify;">Aqui a diferença de filosofia é total. No Linux, ferramentas de streaming (cut, awk, sed, sort, uniq) operam em texto puro. No Windows, Select-String e métodos de string fazem o trabalho sobre objetos/linhas.</p>
+  <h3>Linux: fluxo de extração</h3>
   <div class="code-box">
   <pre><code>
-    <span class="variable"></span>/opt/tools</span>
+    <span class="variable"># </span>Campos separados por ':' — pega usuário e shell de /etc/passwd</span>
+    <span class="variable">$ </span>cut -d: -f1,7 /etc/passwd</span>
+    <span class="variable"> </span> </span>
+    <span class="variable"># </span>awk: filtra linhas e imprime o IP de falhas de autenticação</span>
+    <span class="variable">$ </span>awk '$6=="Failed" {print $NF}' /var/log/auth.log | sort | uniq -c | sort -rn</span>
+    <span class="variable"> </span> </span>
+    <span class="variable"># </span>sed: substitui texto e filtra linhas por padrão</span>
+    <span class="variable">$ </span>sed -n '/Accepted/p' /var/log/auth.log</span>
+    <span class="variable">$ </span>sed 's/^.*sshd\[/sshd[/' auth.log</span>
+    <span class="variable"> </span> </span>
+    <span class="variable"># </span>sort + uniq: deduplica e conta ocorrências</span>
+    <span class="variable">$ </span>cut -d ' ' -f1 access.log | sort | uniq -c | sort -nr | head</span>
   </code></pre>
   </div>
 
-  <h3>Reconhecimento</h3>
-  <p>Subfinder</p>
+  <h3>Windows: Select-String, Split e replace</h3>
   <div class="code-box">
   <pre><code>
-    <span class="variable">$ </span>go install github.com/projectdiscovery/subfinder/v2/cmd/subfinder@latest</span>
+    <span class="variable"># </span>Select-String busca padrão em arquivos (equivalente ao grep)</span>
+    <span class="variable">PS> </span>Select-String -Path C:\Logs\*.log -Pattern "4625"</span>
+    <span class="variable"> </span> </span>
+    <span class="variable"># </span>split de linha por delimitador e pega campos</span>
+    <span class="variable">PS> </span>Get-Content auth.log | ForEach-Object { ($_ -split ' ')[0] }</span>
+    <span class="variable"> </span> </span>
+    <span class="variable"># </span>-replace aplica regex</span>
+    <span class="variable">PS> </span>(Get-Content .\raw.txt) -replace 'C:\\', 'D:\\'</span>
+    <span class="variable"> </span> </span>
+    <span class="variable"># </span>contagem agrupada de IPs em log de acesso</span>
+    <span class="variable">PS> </span>Get-Content access.log |</span>
+    <span class="variable">    </span>  ForEach-Object { ($_ -split ' ')[0] } |</span>
+    <span class="variable">    </span>  Group-Object | Sort-Object Count -Descending | Select Count,Name</span>
+  </code></pre>
+
+  <h3>cmd: findstr com regex simples</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">> </span>findstr /i /c:"Failed" C:\Logs\auth.log</span>
+    <span class="variable">> </span>findstr /r /c:"^4625" sec.log</span>
   </code></pre>
   </div>
-  <p>Amass</p>
+</section>
+
+<section id="cinco"> 
+  <h2>5. Usuários e grupos</h2>
+  <h3>Bash</h3>
   <div class="code-box">
   <pre><code>
-    <span class="variable">$ </span>go install github.com/owasp-amass/amass/v4/...@master</span>
-  </code></pre>
-  </div>
-  <p>Assetfinder</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>go install github.com/tomnomnom/assetfinder@latest</span>
-  </code></pre>
-  </div>
-  <p>httpx</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>go install github.com/projectdiscovery/httpx/cmd/httpx@latest</span>
+    <span class="variable">$ </span>whoami; id; groups</span>
+    <span class="variable">$ </span>cat /etc/passwd; cat /etc/group</span>
+    <span class="variable">$ </span>sudo useradd -m -s /bin/bash operador</span>
+    <span class="variable">$ </span>sudo usermod -aG sudo operador</span>  
+    <span class="variable">$ </span>sudo userdel -r operador</span>
+    <span class="variable">$ </span>etent group sudo</span>
+    <span class="variable">$ </span>last; lastlog            # sessões e logins</span>
   </code></pre>
   </div>
 
-  <h3>Web Pentest</h3>
-  <p>Nuclei</p>
+  <h3>cmd</h3>
   <div class="code-box">
   <pre><code>
-    <span class="variable">$ </span>go install github.com/projectdiscovery/nuclei/v3/cmd/nuclei@latest</span>
-  </code></pre>
-  </div>
-  <p>ffuf</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>go install github.com/ffuf/ffuf/v2@latest</span>
-  </code></pre>
-  </div>
-  <p>Gobuster</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>go install github.com/OJ/gobuster/v3@latest</span>
+    <span class="variable">> </span>whoami /all</span>
+    <span class="variable">> </span>net user</span>
+    <span class="variable">> </span>net localgroup</span>
+    <span class="variable">> </span>net user operador P@ssw0rd /add</span>
+    <span class="variable">> </span>net localgroup administrators operador /add</span>
+    <span class="variable">> </span>net user operador /delete</span>
+    <span class="variable">> </span>et group "Domain Admins" /domain</span>
+    <span class="variable">> </span>quser                     :: sessões ativas</span>
   </code></pre>
   </div>
 
-  <h3>Active Directory</h3>
-  <p>BloodHound</p>
+  <h3>PowerShell</h3>
   <div class="code-box">
   <pre><code>
-    <span class="variable">$ </span>git clone https://github.com/SpecterOps/BloodHound.git</span>
+    <span class="variable">PS> </span>whoami; whoami /priv</span>
+    <span class="variable">PS> </span>Get-LocalUser</span>
+    <span class="variable">PS> </span>Get-LocalGroup</span>
+    <span class="variable">PS> </span>New-LocalUser -Name operador -Password (ConvertTo-SecureString 'P@ss' -AsPlainText -Force)</span>
+    <span class="variable">PS> </span>Add-LocalGroupMember -Group Administrators -Member operador</span>
+    <span class="variable">PS> </span>Remove-LocalUser operador</span>
+    <span class="variable">PS> </span>Get-ADUser -Filter * -Properties * | Select Name,Enabled,LastLogonDate   # domínio</span>
   </code></pre>
   </div>
-  <p>Certipy</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>pipx install certipy-ad</span>
-  </code></pre>
-  </div>
-  <p>NetExec</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>pipx install netexec</span>
-  </code></pre>
-  </div>
-
-  <h3>Exploração - Movimentação Lateral - Pivô</h3>
-  <p>Ligolo-ng</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>git clone https://github.com/nicocha30/ligolo-ng.git</span>
-  </code></pre>
-  </div>
-  <p>Chisel</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>git clone https://github.com/jpillora/chisel.git</span>
-  </code></pre>
-  </div>
+  <p style="text-align: justify;">Objetivo real: descobrir quem tem o quê. whoami /priv, whoami /groups e net localgroup administrators revelam privilégios que guiam a escalada.</p>
 </section>
   
-<section id="transfer"> 
-  <h2>Serviços para Transferência de Arquivos</h2>
-  <p style="text-align: justify;">Durante um teste frequentemente é necessário transferir ferramentas e evidências.</p>
-  
-  <h3>HTTP</h3>
-  <p style="text-align: justify;">Método mais simples.</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>python3 -m http.server 8000</span>
-  </code></pre>
-  </div>
-  <p style="text-align: justify;">Acesso: http://IP:8000</p>
-  
-  <h3>SMB</h3>
-  <p style="text-align: justify;">Instalação:</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>sudo apt install samba</span>
-  </code></pre>
-  </div>
-  <p style="text-align: justify;">Configuração em:</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>/etc/samba/smb.conf</span>
-  </code></pre>
-  </div>
-  <p style="text-align: justify;">Exemplo:</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable"></span>[share]</span>
-    <span class="variable"></span>path = /srv/share</span>
-    <span class="variable"></span>browseable = yes</span>
-    <span class="variable"></span>read only = no</span>
-    <span class="variable"></span>guest ok = yes</span>
-  </code></pre>
-  </div>
-  <p style="text-align: justify;">Reiniciar serviço:</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>sudo systemctl restart smbd</span>
-  </code></pre>
-  </div>
-
-  <h3>FTP</h3>
-  <p style="text-align: justify;">Instalação:</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>sudo apt install vsftpd</span>
-  </code></pre>
-  </div>
-  <p style="text-align: justify;">Ativar:</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>sudo systemctl enable vsftpd</span>
-  </code></pre>
-  </div>
-  <p style="text-align: justify;">Iniciar:</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>sudo systemctl start vsftpd</span>
-  </code></pre>
-  </div>
-</section>
-
-<section id="terminal"> 
-  <h2>Configuração do Terminal</h2>
-  <p style="text-align: justify;">O terminal é a principal ferramenta do pentester.</p>
-  <h3>ZSH</h3>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>sudo apt install zsh</span>
-  </code></pre>
-  </div>
-  <p style="text-align: justify;">Instalação do Oh My Zsh:</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)"</span>
-  </code></pre>
-  </div>
-
-  <h3>Plugins Recomendados</h3>
-  <p style="text-align: justify;">Autosuggestions</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>git clone https://github.com/zsh-users/zsh-autosuggestions</span>
-  </code></pre>
-  </div>
-  <p style="text-align: justify;">Syntax Highlighting</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>git clone https://github.com/zsh-users/zsh-syntax-highlighting</span>
-  </code></pre>
-  </div>
-
-  <h3>TMUX</h3>
-  <p style="text-align: justify;">Arquivo:</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>~/.tmux.conf</span>
-  </code></pre>
-  </div>
-  <p style="text-align: justify;">Recursos úteis:</p>
-  <ul>
-    <li>múltiplas sessões;</li>
-    <li>painéis divididos;</li>
-    <li>persistência de trabalho; e</li>
-    <li>automação.</li>
-  </ul>  
-</section>
-
-<section id="navegador">
-  <h2>Configuração do Navegador</h2>
-  <p style="text-align: justify;">O navegador é uma ferramenta crítica em testes web.</p>
-  <h3>Firefox</h3>
-  <p style="text-align: justify;">Configurações recomendadas:</p>
-  <ul>
-    <li>Desabilitar telemetria;</li>
-    <li>Habilitar DNS over HTTPS;</li>
-    <li>Utilizar múltiplos perfis; e</li>
-    <li>Limpar cache periodicamente.</li>
-  </ul>
-  <p> </p>
-  
-  <h3>Extensões Essenciais</h3>
-  <p style="text-align: justify;">Pentest:</p>
-  <ul>
-    <li>FoxyProxy;</li>
-    <li>Wappalyzer;</li>
-    <li>Cookie Editor;</li>
-    <li>HackTools; e</li>
-    <li>User-Agent Switcher.</li>
-  </ul>
-  <p style="text-align: justify;">Desenvolvimento:</p>
-  <ul>
-    <li>JSON Viewer;</li>
-    <li>React Developer Tools; e</li>
-    <li>Vue Devtools.</li>
-  </ul>
-  <p> </p>
-</section>
-
-<section id="desktop">
-  <h2>Configuração do Desktop</h2>
-  <p style="text-align: justify;">Uma área de trabalho organizada acelera significativamente a produtividade.</p>
-  <h3>Ambiente Desktop</h3>
-  <p style="text-align: justify;">Recomendados:</p>
-  <ul>
-    <li>XFCE</li>
-    <li>KDE Plasma</li>
-  </ul>
-  <h3>Organização de Workspaces</h3>
-  <p style="text-align: justify;">Workspace 1: Reconhecimento</p>
-  <p style="text-align: justify;">Workspace 2: Exploração</p>
-  <p style="text-align: justify;">Workspace 3: Documentação</p>
-  <p style="text-align: justify;">Workspace 4: Monitoramento</p>
-  <p style="text-align: justify;"></p>
-</section>
-
-<section id="network">
-  <h2>Configuração de Rede</h2>
-  <p style="text-align: justify;">A rede deve fornecer flexibilidade para diversos tipos de operação.</p>
-  <h3>Interfaces Importantes</h3>
-  <p style="text-align: justify;">Verificar interfaces:</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>ip -br addr</span>
-  </code></pre>
-  </div>
-  <p style="text-align: justify;">VLANs:</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>sudo ip link add link eth0 name eth0.100 type vlan id 100</span>
-  </code></pre>
-  </div>
-  <p style="text-align: justify;">Rotas:</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>sudo ip route add 10.10.10.0/24 via 192.168.1.1</span>
-  </code></pre>
-  </div>
-
-  <h3>DNS</h3>
-  <p style="text-align: justify;">Arquivo:</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>/etc/resolv.conf</span>
-  </code></pre>
-  </div>
-  <p style="text-align: justify;">Servidores úteis:</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>1.1.1.1</span>
-    <span class="variable">$ </span>8.8.8.8</span>
-    <span class="variable">$ </span>9.9.9.9</span>
-  </code></pre>
-  </div>
-
-  <h3>Uso de VPN</h3>
-  <p style="text-align: justify;">VPNs são praticamente obrigatórias em operações modernas.</p>
-  <h3>OpenVPN</h3>
-  <p style="text-align: justify;">Instalação:</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>sudo apt install openvpn</span>
-  </code></pre>
-  </div>
-  <p style="text-align: justify;">Conectar-se:</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>sudo openvpn empresa.ovpn</span>
-  </code></pre>
-  </div>
-  
-  <h3>WireGuard</h3>
-  <p style="text-align: justify;">Mais moderno e performático.</p>
-  <p style="text-align: justify;">Instalação:</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>sudo apt install wireguard</span>
-  </code></pre>
-  </div>
-  <p style="text-align: justify;">Subir túnel:</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>sudo wg-quick up vpn</span>
-  </code></pre>
-  </div>
-  <p style="text-align: justify;">Verificar:</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>sudo wg</span>
-  </code></pre>
-  </div>
-</section>
-
-<section id="docker">
-  <h2>Uso de Docker</h2>
-  <p style="text-align: justify;">O Docker permite manter ferramentas isoladas do sistema operacional principal.</p>
-  <p style="text-align: justify;">Instalação:</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>sudo apt install docker.io</span>
-  </code></pre>
-  </div>
-  <p style="text-align: justify;">Habilitar serviço:</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>sudo systemctl enable docker</span>
-  </code></pre>
-  </div>
-  <p style="text-align: justify;">Iniciar serviço:</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>sudo systemctl start docker</span>
-  </code></pre>
-  </div>
-  <p style="text-align: justify;">Adicionar usuário:</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>sudo usermod -aG docker $USER</span>
-  </code></pre>
-  </div>
-  
-  <h3>Casos de Uso</h3>
-  <p style="text-align: justify;">Banco de dados temporário</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>sudo docker run -d \</span>
-    <span class="variable"></span>--name postgres \</span>
-    <span class="variable"></span>-e POSTGRES_PASSWORD=senha \</span>
-    <span class="variable"></span>postgres</span>
-  </code></pre>
-  </div>
-  <p style="text-align: justify;">Ferramentas isoladas</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>sudo docker run -it kalilinux/kali-rolling</span>
-  </code></pre>
-  </div>
-
-  <p style="text-align: justify;">Laboratórios:</p>
-  <ul>
-    <li>Vulnerabilidades;</li>
-    <li>Metasploitable;</li>
-    <li>DVWA;</li>
-    <li>Juice Shop; e</li>
-    <li>OWASP WebGoat.</li>
-  </ul>
-</section>
-
-<section id="estrutura">
-  <h2>Estrutura de Pastas para Organização</h2>
-  <p style="text-align: justify;">Uma organização consistente reduz perdas de evidências e melhora a qualidade do relatório final.</p>
-  <p style="text-align: justify;">Modelo sugerido:</p>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable"></span>~/Projects</span>
-    <span class="variable"></span>│</span>
-    <span class="variable"></span>├── Cliente_A</span>
-    <span class="variable"></span>│   ├── escopo</span>
-    <span class="variable"></span>│   ├── reconhecimento</span>
-    <span class="variable"></span>│   ├── screenshots</span>
-    <span class="variable"></span>│   ├── evidencias</span>
-    <span class="variable"></span>│   ├── exploits</span>
-    <span class="variable"></span>│   ├── logs</span>
-    <span class="variable"></span>│   ├── relatorio</span>
-    <span class="variable"></span>│   └── ferramentas</span>
-    <span class="variable"></span>│</span>
-    <span class="variable"></span>├── Cliente_B</span>
-    <span class="variable"></span>│   ├── escopo</span>
-    <span class="variable"></span>│   ├── reconhecimento</span>
-    <span class="variable"></span>│   ├── screenshots</span>
-    <span class="variable"></span>│   ├── evidencias</span>
-    <span class="variable"></span>│   ├── relatorio</span>
-    <span class="variable"></span>│   └── logs</span>
-    <span class="variable"></span>│</span>
-    <span class="variable"></span>└── templates</span>
-    <span class="variable"></span>├── relatorios</span>
-    <span class="variable"></span>├── scripts</span>
-    <span class="variable"></span>└── checklists</span>
-  </code></pre>
-  </div>
-</section>
-
 <section id="conclusion">
   <h2>Conclusão</h2>
   <p style="text-align: justify;">Um ambiente de testes de segurança bem construído vai muito além da simples instalação de ferramentas. A combinação de um sistema operacional especializado, automação via terminal, arsenal de ferramentas modernas, containers Docker, VPNs, compartilhamento de arquivos e uma estrutura organizada de projetos permite que o profissional aumente significativamente sua produtividade, mantenha a rastreabilidade das atividades e reduza erros operacionais.</p>
