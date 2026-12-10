@@ -442,7 +442,7 @@
     <span class="variable">$ </span>sudo useradd -m -s /bin/bash operador</span>
     <span class="variable">$ </span>sudo usermod -aG sudo operador</span>  
     <span class="variable">$ </span>sudo userdel -r operador</span>
-    <span class="variable">$ </span>etent group sudo</span>
+    <span class="variable">$ </span>getent group sudo</span>
     <span class="variable">$ </span>last; lastlog            # sessões e logins</span>
   </code></pre>
   </div>
@@ -474,6 +474,82 @@
   </code></pre>
   </div>
   <p style="text-align: justify;">Objetivo real: descobrir quem tem o quê. whoami /priv, whoami /groups e net localgroup administrators revelam privilégios que guiam a escalada.</p>
+</section>
+
+<section id="seis"> 
+  <h2>6. Processos: listar e encerrar</h2>
+  <h3>Bash</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>ps aux --sort=-%mem | head</span>
+    <span class="variable">$ </span>ps -ef | grep sshd</span>
+    <span class="variable">$ </span>top -b -n1</span>
+    <span class="variable">$ </span>pgrep -a nginx</span>  
+    <span class="variable">$ </span>kill 1337              # SIGTERM</span>
+    <span class="variable">$ </span>kill -9 1337           # SIGKILL</span>
+    <span class="variable">$ </span>pkill -f "python3 serve"</span>
+  </code></pre>
+  </div>
+
+  <h3>cmd</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">> </span>tasklist</span>
+    <span class="variable">> </span>tasklist /svc /fi "imagename eq svchost.exe"</span>
+    <span class="variable">> </span>wmic process get name,processid,commandline</span>
+    <span class="variable">> </span>taskkill /PID 1337 /F</span>
+    <span class="variable">> </span>taskkill /IM notepad.exe /F</span>
+  </code></pre>
+  </div>
+
+  <h3>PowerShell</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">PS> </span>Get-Process | Sort-Object CPU -Descending | Select -First 10</span>
+    <span class="variable">PS> </span>Get-CimInstance Win32_Process | Select Name,ProcessId,CommandLine</span>
+    <span class="variable">PS> </span>Stop-Process -Id 1337 -Force</span>
+    <span class="variable">PS> </span>Stop-Process -Name notepad</span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;">Detalhe crítico: Get-CimInstance Win32_Process e wmic process revelam a linha de comando completa, ótimo para identificar AV, EDR, agentes de backup e serviços internos.</p>
+</section>
+
+<section id="sete"> 
+  <h2>7. Rede: interfaces, IPs, portas e serviços</h2>
+  <h3>Bash</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>ps aux --sort=-%mem | head</span>
+    <span class="variable">$ </span>ps -ef | grep sshd</span>
+    <span class="variable">$ </span>top -b -n1</span>
+    <span class="variable">$ </span>pgrep -a nginx</span>  
+    <span class="variable">$ </span>kill 1337              # SIGTERM</span>
+    <span class="variable">$ </span>kill -9 1337           # SIGKILL</span>
+    <span class="variable">$ </span>pkill -f "python3 serve"</span>
+  </code></pre>
+  </div>
+
+  <h3>cmd</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">> </span>tasklist</span>
+    <span class="variable">> </span>tasklist /svc /fi "imagename eq svchost.exe"</span>
+    <span class="variable">> </span>wmic process get name,processid,commandline</span>
+    <span class="variable">> </span>taskkill /PID 1337 /F</span>
+    <span class="variable">> </span>taskkill /IM notepad.exe /F</span>
+  </code></pre>
+  </div>
+
+  <h3>PowerShell</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">PS> </span>Get-Process | Sort-Object CPU -Descending | Select -First 10</span>
+    <span class="variable">PS> </span>Get-CimInstance Win32_Process | Select Name,ProcessId,CommandLine</span>
+    <span class="variable">PS> </span>Stop-Process -Id 1337 -Force</span>
+    <span class="variable">PS> </span>Stop-Process -Name notepad</span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;">Detalhe crítico: Get-CimInstance Win32_Process e wmic process revelam a linha de comando completa, ótimo para identificar AV, EDR, agentes de backup e serviços internos.</p>
 </section>
   
 <section id="conclusion">
