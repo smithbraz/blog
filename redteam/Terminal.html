@@ -294,18 +294,18 @@
 </section>
 
 <section id="tools"> 
-  <h2>Ferramentas Essenciais Instaladas via APT</h2>
-  <p style="text-align: justify;">Após a instalação do sistema operacional, recomenda-se preparar uma baseline contendo ferramentas fundamentais.</p>
-  <h3>Reconhecimento</h3>
+  <h2>2. Movimentação no sistema de arquivos</h2>
+  <h3>Bash</h3>
   <div class="code-box">
   <pre><code>
-    <span class="variable">$ </span>sudo apt install -y \</span>
-    <span class="variable"></span>nmap \</span>
-    <span class="variable"></span>masscan \</span>
-    <span class="variable"></span>arp-scan \</span>  
-    <span class="variable"></span>whois \</span>
-    <span class="variable"></span>dnsutils \</span>
-    <span class="variable"></span>net-tools </span>
+    <span class="variable"># </span>Caminho absoluto</span>
+    <span class="variable">$ </span>cd /var/www/html</span>
+    <span class="variable"> </span> </span>
+    <span class="variable"># </span>Caminho relativo</span>  
+    <span class="variable">$ </span>cd ../../etc</span>
+    <span class="variable">$ </span>cd ~/scripts        # home do usuário</span>
+    <span class="variable">$ </span>cd -                # retorna ao diretório anterior (atalho valioso)</span>
+    <span class="variable">$ </span>pwd                 # onde estou</span>
   </code></pre>
   </div>
 
