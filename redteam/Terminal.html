@@ -229,16 +229,21 @@
   <p>Military in the Brazilian Navy | Advancedv Cyber Warrior | CyberSecurity | Head of Red Team | Research | Exploit Developer | Threat Hunter | CTF Player | Teacher</p>
   <nav>
     <a href="#about">About</a>
-    <a href="#custom">Customização</a>
-    <a href="#choise">Escolha S.O.</a>
-    <a href="#tools">Ferramentas</a>
-    <a href="#github">GitHub</a>
-    <a href="#transfer">File Transfer</a>
-    <a href="#terminal">Terminal</a>
-    <a href="#Navegador">Navegador</a>
-    <a href="#desktop">Desktop</a>
-    <a href="#network">Rede</a>
-    <a href="#docker">Docker</a>
+    <a href="#intro">Intro</a>
+    <a href="#um">Ambientes</a>
+    <a href="#dois">Mov</a>
+    <a href="#tres">Man</a>
+    <a href="#quatro">Filtros</a>
+    <a href="#cinco">User</a>
+    <a href="#seis">Process</a>
+    <a href="#sete">Rede</a>
+    <a href="#oito">Tasks</a>
+    <a href="#nove">Enum</a>
+    <a href="#dez">NetEnum</a>
+    <a href="#onze">HostEnum</a>
+    <a href="#doze">Down</a>
+    <a href="#treze">Scripts</a>
+    <a href="#quatorze">Notas</a>
     <a href="#conclusion">Conclusão</a>
     <a href="#contact">Contact</a>
   </nav>
@@ -255,13 +260,13 @@
   </div>
 </section>
 
-<section id="custom">
+<section id="intro">
   <h2>Dominando o Terminal e Scripting para Red Team</h2>
   <p style="text-align: justify;">A linha de comando é a arma mais antiga e mais confiável do operador ofensivo. Enquanto GUIs exigem clique, foco e memória visual, o terminal permite velocidade, automação, repetibilidade e, o mais importante em um engajamento, discrição e baixo ruído. Quem domina shell não "usa ferramentas"; constrói as suas.</p>
   <p style="text-align: justify;">Este artigo é um guia prático e direto de shellcraft ofensivo nos três ambientes que importam: Bash (Linux/Unix), Prompt de Comando (cmd.exe) e PowerShell (Windows). A premissa é simples: você precisa saber exatamente o que cada ambiente faz, como se mover, como enumerar e como automatizar, antes de pensar em qualquer exploit.</p>
 </section>
   
-<section id="choise"> 
+<section id="um"> 
   <h2>1. Os três ambientes e o que você precisa entender antes de digitar</h2>
   <h3>Bash</h3>
   <p style="text-align: justify;">O Bash é o shell padrão de praticamente toda distribuição Linux e a base de quase toda cadeia de ferramentas ofensivas (nmap, ffuf, ghidra, impacket via scripts, etc.). Ele é um interpretador de linguagem de programação: variáveis, arrays, funções, condicionais, pipes, redirecionamento e expansão. Isso significa que qualquer coisa que você faça à mão pode virar script.</p>
@@ -293,7 +298,7 @@
   <p style="text-align: justify;">Regra prática: cmd para velocidade e nativos; PowerShell para automação e profundidade; Bash para o resto e para o C2. Nenhum dos três é opcional.</p>
 </section>
 
-<section id="tools"> 
+<section id="dois"> 
   <h2>2. Movimentação no sistema de arquivos</h2>
   <h3>Bash</h3>
   <div class="code-box">
@@ -314,77 +319,67 @@
   <pre><code>
     <span class="variable">:: </span>:: Absoluto</span>
     <span class="variable">> </span>cd C:\Windows\Temp</span>
-    <span class="variable"></span>python3-pip \</span>
-    <span class="variable"></span>golang \</span>  
-    <span class="variable"></span>gcc \</span>
-    <span class="variable"></span>g++ \</span>
-    <span class="variable"></span>make \</span>
-    <span class="variable"></span>git</span>
+    <span class="variable"> </span> </span>
+    <span class="variable">:: </span>:: Relativo e troca de unidade (note o /d)</span>
+    <span class="variable">> </span>cd /d D:\Tools</span>
+    <span class="variable">> </span>pushd C:\Users\Public    &  popd   :: pilha de diretórios</span>
+    <span class="variable">> </span>echo %CD%                 :: diretório atual</span>
   </code></pre>
   </div>
 
-  <h3>Web Application Testing</h3>
+  <h3>PowerShell</h3>
   <div class="code-box">
   <pre><code>
-    <span class="variable">$ </span>sudo apt install -y \</span>
-    <span class="variable"></span>curl \</span>
-    <span class="variable"></span>wget \</span>
-    <span class="variable"></span>jq \</span>  
-    <span class="variable"></span>nikto \</span>
-    <span class="variable"></span>sqlmap \</span>
-    <span class="variable"></span>dirsearch</span>
+    <span class="variable">PS> </span>Set-Location C:\Windows\Temp</span>
+    <span class="variable">PS> </span>Set-Location ..\..</span>
+    <span class="variable">PS> </span>Set-Location -          # equivalente ao cd -</span>
+    <span class="variable">PS> </span>Get-Location            # PWD</span>
+    <span class="variable">PS> </span>Push-Location C:\Tools; Pop-Location</span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;">Dica ofensiva: em alvos Windows, C:\Users\Public, C:\ProgramData e C:\Windows\Temp são diretórios graváveis por padrão para usuários comuns, bons pontos de staging.</p>
+</section>
+
+<section id="tres"> 
+  <h2>3. Manipulação de arquivos (inclusive ocultos)</h2>
+  <h3>Bash</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable"># </span>Caminho absoluto</span>
+    <span class="variable">$ </span>cd /var/www/html</span>
+    <span class="variable"> </span> </span>
+    <span class="variable"># </span>Caminho relativo</span>  
+    <span class="variable">$ </span>cd ../../etc</span>
+    <span class="variable">$ </span>cd ~/scripts        # home do usuário</span>
+    <span class="variable">$ </span>cd -                # retorna ao diretório anterior (atalho valioso)</span>
+    <span class="variable">$ </span>pwd                 # onde estou</span>
   </code></pre>
   </div>
 
-  <h3>Captura e Análise de Rede</h3>
+  <h3>cmd</h3>
   <div class="code-box">
   <pre><code>
-    <span class="variable">$ </span>sudo apt install -y \</span>
-    <span class="variable"></span>wireshark \</span>
-    <span class="variable"></span>tcpdump \</span>
-    <span class="variable"></span>tshark</span>
+    <span class="variable">:: </span>:: Absoluto</span>
+    <span class="variable">> </span>cd C:\Windows\Temp</span>
+    <span class="variable"> </span> </span>
+    <span class="variable">:: </span>:: Relativo e troca de unidade (note o /d)</span>
+    <span class="variable">> </span>cd /d D:\Tools</span>
+    <span class="variable">> </span>pushd C:\Users\Public    &  popd   :: pilha de diretórios</span>
+    <span class="variable">> </span>echo %CD%                 :: diretório atual</span>
   </code></pre>
   </div>
 
-  <h3>Quebra de Senhas</h3>
+  <h3>PowerShell</h3>
   <div class="code-box">
   <pre><code>
-    <span class="variable">$ </span>sudo apt install -y \</span>
-    <span class="variable"></span>john \</span>
-    <span class="variable"></span>hashcat</span>
+    <span class="variable">PS> </span>Set-Location C:\Windows\Temp</span>
+    <span class="variable">PS> </span>Set-Location ..\..</span>
+    <span class="variable">PS> </span>Set-Location -          # equivalente ao cd -</span>
+    <span class="variable">PS> </span>Get-Location            # PWD</span>
+    <span class="variable">PS> </span>Push-Location C:\Tools; Pop-Location</span>
   </code></pre>
   </div>
-
-  <h3>SMB e Active Directory</h3>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>sudo apt install -y \</span>
-    <span class="variable"></span>smbclient \</span>
-    <span class="variable"></span>ldap-utils \</span>
-    <span class="variable"></span>enum4linux-ng</span>
-  </code></pre>
-  </div>
-
-  <h3>Utilidades Gerais</h3>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">$ </span>sudo apt install -y \</span>
-    <span class="variable"></span>tmux \</span>
-    <span class="variable"></span>neovim \</span>
-    <span class="variable"></span>vim \</span>
-    <span class="variable"></span>tree \</span>
-    <span class="variable"></span>fzf \</span>
-    <span class="variable"></span>ripgrep \</span>
-    <span class="variable"></span>htop \</span>
-    <span class="variable"></span>screen \</span>
-    <span class="variable"></span>flameshot \</span>
-    <span class="variable"></span>copyq \</span>
-    <span class="variable"></span>zip \</span>
-    <span class="variable"></span>unzip \</span>
-    <span class="variable"></span>p7zip-full \</span>
-    <span class="variable"></span>ipcalc</span>
-  </code></pre>
-  </div>
+  <p style="text-align: justify;">Dica ofensiva: em alvos Windows, C:\Users\Public, C:\ProgramData e C:\Windows\Temp são diretórios graváveis por padrão para usuários comuns, bons pontos de staging.</p>
 </section>
 
 <section id="github"> 
