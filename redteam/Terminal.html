@@ -520,37 +520,128 @@
   <h3>Bash</h3>
   <div class="code-box">
   <pre><code>
-    <span class="variable">$ </span>ps aux --sort=-%mem | head</span>
-    <span class="variable">$ </span>ps -ef | grep sshd</span>
-    <span class="variable">$ </span>top -b -n1</span>
-    <span class="variable">$ </span>pgrep -a nginx</span>  
-    <span class="variable">$ </span>kill 1337              # SIGTERM</span>
-    <span class="variable">$ </span>kill -9 1337           # SIGKILL</span>
-    <span class="variable">$ </span>pkill -f "python3 serve"</span>
+    <span class="variable">$ </span>ip -br a</span>
+    <span class="variable">$ </span>ip route; ip neigh</span>
+    <span class="variable">$ </span>ss -tulpn                    # portas em escuta (moderno)</span>
+    <span class="variable">$ </span>netstat -tulpn               # legado</span>
+    <span class="variable">$ </span>ss -tanp | grep ESTAB</span>
+    <span class="variable">$ </span>arp -a</span>
+    <span class="variable">$ </span>cat /etc/resolv.conf</span>
+    <span class="variable">$ </span>iptables -L -n -v            # regras de firewall</span>
   </code></pre>
   </div>
 
   <h3>cmd</h3>
   <div class="code-box">
   <pre><code>
-    <span class="variable">> </span>tasklist</span>
-    <span class="variable">> </span>tasklist /svc /fi "imagename eq svchost.exe"</span>
-    <span class="variable">> </span>wmic process get name,processid,commandline</span>
-    <span class="variable">> </span>taskkill /PID 1337 /F</span>
-    <span class="variable">> </span>taskkill /IM notepad.exe /F</span>
+    <span class="variable">> </span>ipconfig /all</span>
+    <span class="variable">> </span>ipconfig /displaydns</span>
+    <span class="variable">> </span>route print</span>
+    <span class="variable">> </span>arp -a</span>
+    <span class="variable">> </span>netstat -ano</span>
+    <span class="variable">> </span>netstat -ano | findstr LISTENING</span>
+    <span class="variable">> </span>netsh advfirewall show allprofiles</span>
   </code></pre>
   </div>
 
   <h3>PowerShell</h3>
   <div class="code-box">
   <pre><code>
-    <span class="variable">PS> </span>Get-Process | Sort-Object CPU -Descending | Select -First 10</span>
-    <span class="variable">PS> </span>Get-CimInstance Win32_Process | Select Name,ProcessId,CommandLine</span>
-    <span class="variable">PS> </span>Stop-Process -Id 1337 -Force</span>
-    <span class="variable">PS> </span>Stop-Process -Name notepad</span>
+    <span class="variable">PS> </span>Get-NetIPConfiguration</span>
+    <span class="variable">PS> </span>Get-NetIPAddress -AddressFamily IPv4</span>
+    <span class="variable">PS> </span>Get-NetTCPConnection -State Listen | Select LocalAddress,LocalPort,OwningProcess</span>
+    <span class="variable">PS> </span>Get-NetRoute</span>
+    <span class="variable">PS> </span>Get-NetFirewallProfile</span>
+    <span class="variable">PS> </span>Resolve-DnsName host.interno</span>
   </code></pre>
   </div>
-  <p style="text-align: justify;">Detalhe crítico: Get-CimInstance Win32_Process e wmic process revelam a linha de comando completa, ótimo para identificar AV, EDR, agentes de backup e serviços internos.</p>
+  <p style="text-align: justify;">Correlação: LocalPort + OwningProcess + Get-Process identifica qual serviço está exposto. Em alvos com EDR, o listener pode ser o próprio sensor, vale mapear antes de atacar.</p>
+</section>
+
+<section id="oito"> 
+  <h2>8. Tarefas agendadas (persistência)</h2>
+  <h3>Bash (cron e systemd)</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span>crontab -l</span>
+    <span class="variable">$ </span>echo '*/5 * * * * /tmp/beacon.sh' | crontab -</span>
+    <span class="variable">$ </span>ls -la /etc/cron.* /var/spool/cron/crontabs</span>
+    <span class="variable">$ </span>systemctl list-timers --all</span>
+    <span class="variable">$ </span>cat /etc/systemd/system/backup.timer</span>
+  </code></pre>
+  </div>
+
+  <h3>cmd (schtasks)</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">> </span>schtasks /query /fo LIST /v</span>
+    <span class="variable">> </span>schtasks /create /tn "Updater" /tr "C:\Temp\b.exe" /sc minute /mo 5 /ru SYSTEM</span>
+    <span class="variable">> </span>schtasks /delete /tn "Updater" /f</span>
+    <span class="variable">> </span>at 23:00 /every:M,T,W,Th,F "C:\Temp\b.exe"   :: legado</span>
+  </code></pre>
+  </div>
+
+  <h3>PowerShell</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">PS> </span>Get-ScheduledTask | Select TaskName,State</span>
+    <span class="variable">PS> </span>$a = New-ScheduledTaskAction -Execute 'C:\Temp\b.exe'</span>
+    <span class="variable">PS> </span>$t = New-ScheduledTaskTrigger -Once -At (Get-Date).AddMinutes(5) -RepetitionInterval (New-TimeSpan -Minutes 5)</span>
+    <span class="variable">PS> </span>Register-ScheduledTask -TaskName 'Updater' -Action $a -Trigger $t -User SYSTEM</span>
+    <span class="variable">PS> </span>Unregister-ScheduledTask -TaskName 'Updater' -Confirm:$false</span>
+  </code></pre>
+  </div>
+</section>
+
+<section id="nove"> 
+  <h2>9. Enumeração interna do sistema</h2>
+  <p style="text-align: justify;">Objetivo: mapear SO, patch level, AV, software e arquivos sensíveis antes de agir.</p>
+  <h3>Bash</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span></span>
+  </code></pre>
+  </div>
+
+  <h3>cmd</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">> </span></span>
+  </code></pre>
+  </div>
+
+  <h3>PowerShell</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">PS> </span></span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;"></p>
+</section>
+
+<section id="sete"> 
+  <h2>7. Rede: interfaces, IPs, portas e serviços</h2>
+  <h3>Bash</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span></span>
+  </code></pre>
+  </div>
+
+  <h3>cmd</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">> </span></span>
+  </code></pre>
+  </div>
+
+  <h3>PowerShell</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">PS> </span></span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;"></p>
 </section>
   
 <section id="conclusion">
