@@ -739,21 +739,34 @@
   </ul>
 </section>
 
-<section id="sete"> 
-  <h2>7. Rede: interfaces, IPs, portas e serviços</h2>
-  <h3>Bash</h3>
+<section id="treze"> 
+  <h2>13. Scripts completos</h2>
+  <h3>13.1 Bash: Enumeração local</h3>
   <div class="code-box">
   <pre><code>
-    <span class="variable">$ </span></span>
+    <span class="variable"></span>#!/usr/bin/env bash</span>
+    <span class="variable"></span># enum_local.sh — enumeração rápida de host Linux</span>
+    <span class="variable"></span>set -u</span>
+    <span class="variable"> </span> </span>
+    <span class="variable"></span>"echo === HOSTNAME ==="; hostname; cat /etc/hostname 2>/dev/null</span>
+    <span class="variable"></span>echo "=== SO / KERNEL ==="; uname -a; cat /etc/os-release 2>/dev/null; cat /proc/version</span>
+    <span class="variable"></span>echo "=== ARQUITETURA / CPU ==="; uname -m; lscpu 2>/dev/null | grep -E 'Architecture|Model name|^CPU\(s\)'</span>
+    <span class="variable"></span>echo "=== USUARIO ATUAL ==="; whoami; id; groups</span>
+    <span class="variable"></span>echo "=== USUARIOS LOCAIS ==="; cut -d: -f1,3,7 /etc/passwd</span>
+    <span class="variable"></span>echo "=== GRUPOS ==="; cat /etc/group</span>
+    <span class="variable"></span>echo "=== SUDO ==="; sudo -n -l 2>/dev/null || echo "(sem sudo)"</span>
+    <span class="variable"></span>echo "=== INTERFACES ==="; ip -br a 2>/dev/null || ifconfig -a</span>
+    <span class="variable"></span>echo "=== IPs ==="; ip -4 -o addr 2>/dev/null | awk '{print $2, $4}'</span>
+    <span class="variable"></span>echo "=== ROTAS ==="; ip route 2>/dev/null</span>
+    <span class="variable"></span>echo "=== PORTAS EM ESCUTA ==="</span>
+    <span class="variable"></span>(ss -tulpn 2>/dev/null || netstat -tulpn 2>/dev/null) | grep -E 'LISTEN|UNCONN'</span>
+    <span class="variable"></span>echo "=== SUID ==="; find / -perm -4000 -type f 2>/dev/null | head -50</span>
+    <span class="variable"></span>echo "=== CRON ==="; crontab -l 2>/dev/null; ls -la /etc/cron.* 2>/dev/null</span>
+    <span class="variable"></span>echo "=== HISTORICO ==="; tail -n 30 ~/.bash_history 2>/dev/null</span>
+    <span class="variable"></span>echo "=== FIM ==="</span>
   </code></pre>
   </div>
-
-  <h3>cmd</h3>
-  <div class="code-box">
-  <pre><code>
-    <span class="variable">> </span></span>
-  </code></pre>
-  </div>
+  <p style="text-align: justify;"></p>
 
   <h3>PowerShell</h3>
   <div class="code-box">
@@ -762,6 +775,56 @@
   </code></pre>
   </div>
   <p style="text-align: justify;"></p>
+
+  <h3>Bash</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span></span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;"></p>
+
+  <h3>PowerShell</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">PS> </span></span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;"></p>
+
+  <h3>Bash</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span></span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;"></p>
+
+  <h3>PowerShell</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">PS> </span></span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;"></p>
+
+  <h3>Bash</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">$ </span></span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;"></p>
+
+  <h3>PowerShell</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">PS> </span></span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;"></p>
+
+  
 </section>
   
 <section id="conclusion">
