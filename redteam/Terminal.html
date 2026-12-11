@@ -881,7 +881,7 @@
   <div class="code-box">
   <pre><code>
     <span class="variable"></span>#!/usr/bin/env bash</span>
-    <span class="variable"></span># port_scan.sh 192.168.2.1 [porta|inicio-fim]</span>
+    <span class="variable"></span># port_scan.sh 192.168.0.1 [porta|inicio-fim]</span>
     <span class="variable"></span>set -u</span>
     <span class="variable"></span>TARGET="${1:?uso: $0 <ip> [porta|inicio-fim]}"</span>
     <span class="variable"></span>PORTS="${2:-1-65535}"</span>
@@ -916,7 +916,10 @@
     <span class="variable"></span>echo "Abertas: $(wc -l < "$OUT")"</span>
   </code></pre>
   </div>
+  <p style="text-align: justify;">Download: https://raw.githubusercontent.com/smithbraz/scripts/refs/heads/main/bash/port_scan.sh</p>
+  <p style="text-align: justify;">Exemplo de Uso: ./port_scan.sh 192.168.0.1</p>
   <p style="text-align: justify;">Você pode ajustar o paralelismo e o timeout de acordo com a sua intenção de ser mais furtivo ou ser mais rápido.</p>
+      
 
   <h3>13.6 PowerShell: Port scanner (65535)</h3>
   <div class="code-box">
