@@ -766,6 +766,7 @@
     <span class="variable"></span>echo "=== FIM ==="</span>
   </code></pre>
   </div>
+  <p style="text-align: justify;">Download: https://raw.githubusercontent.com/smithbraz/scripts/refs/heads/main/bash/enum_local.sh</p>
   <p style="text-align: justify;">Uso: chmod +x enum_local.sh && ./enum_local.sh | tee /tmp/enum.txt</p>
 
   <h3>13.2 PowerShell: Enumeração local</h3>
@@ -793,6 +794,7 @@
     <span class="variable"></span>Write-Section "FIM"</span>
   </code></pre>
   </div>
+  <p style="text-align: justify;">Download: https://raw.githubusercontent.com/smithbraz/scripts/refs/heads/main/powershell/enum_local.ps1</p>
   <p style="text-align: justify;">Uso: powershell -ep bypass -File .\enum_local.ps1</p>
 
   <h3>13.3 Bash: Ping sweep com CIDR</h3>
@@ -833,12 +835,14 @@
     <span class="variable"></span>echo "Hosts ativos: $(wc -l < sweep.txt)"</span>
   </code></pre>
   </div>
-  <p style="text-align: justify;">Para faixas /16 grandes o loop é longo — o nmap -sn continua sendo a opção profissional.</p>
+  <p style="text-align: justify;">Download: https://raw.githubusercontent.com/smithbraz/scripts/refs/heads/main/bash/ping_sweep.sh</p>
+  <p style="text-align: justify;">Exemplo de Uso: ./ping_sweep.sh 192.168.0.1/24.</p>
+  <p style="text-align: justify;">Para faixas /16 grandes o loop é longo, o nmap -sn continua sendo a opção profissional.</p>
 
   <h3>13.4 PowerShell — Ping sweep com CIDR</h3>
   <div class="code-box">
   <pre><code>
-    <span class="variable"></span># ping_sweep.ps1 192.168.2.0/24</span>
+    <span class="variable"></span># ping_sweep.ps1 192.168.1.0/24</span>
     <span class="variable"></span>param([Parameter(Mandatory)][string]$Cidr,[int]$Batch=200,[int]$Timeout=1000)</span>
     <span class="variable"></span>$ip,$bits = $Cidr -split '/'; $bits = [int]$bits</span>
     <span class="variable"></span>if ($bits -lt 16 -or $bits -gt 30) { throw 'use prefixo /16 a /30' }</span>
@@ -869,6 +873,8 @@
     <span class="variable"></span>}</span>
   </code></pre>
   </div>
+  <p style="text-align: justify;">Download: https://raw.githubusercontent.com/smithbraz/scripts/refs/heads/main/powershell/ping_sweep.ps1</p>
+  <p style="text-align: justify;">Exemplo de Uso: powershell -ep bypass -File .\ping_sweep.ps1 192.168.1.0/24</p>
   <p style="text-align: justify;">ForEach-Object -Parallel exige PS 7. No PS 5.1, use Start-Job ou um loop simples com Test-Connection.</p>
 
   <h3>13.5 Bash: Port scanner (65535)</h3>
