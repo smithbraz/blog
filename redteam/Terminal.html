@@ -599,6 +599,52 @@
   <h3>Bash</h3>
   <div class="code-box">
   <pre><code>
+    <span class="variable">$ </span>uname -a; cat /etc/os-release; hostnamectl</span>
+    <span class="variable">$ </span>cat /proc/version; lscpu; free -h; df -h</span>
+    <span class="variable">$ </span>lsb_release -a</span>
+    <span class="variable">$ </span>dpkg -l | grep -iE 'av|defender|clamav'     # AV/software</span>
+    <span class="variable">$ </span>find / -perm -4000 -type f 2>/dev/null      # SUID (escalada)</span>
+    <span class="variable">$ </span>cat ~/.bash_history; cat /etc/hosts</span>
+    <span class="variable">$ </span>env; sudo -l</span>
+    <span class="variable">$ </span>ls -la /etc/ssh; cat /etc/sudoers.d/*</span>
+  </code></pre>
+  </div>
+
+  <h3>cmd</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">> </span>systeminfo</span>
+    <span class="variable">> </span>hostname; ver; wmic os get caption,version,buildnumber</span>
+    <span class="variable">> </span>wmic product get name,version</span>
+    <span class="variable">> </span>wmic qfe list brief</span>
+    <span class="variable">> </span>wmic /namespace:\\root\securitycenter2 path antivirusproduct get displayname</span>
+    <span class="variable">> </span>dir /a /s C:\Users\Public 2>nul</span>
+    <span class="variable">> </span>reg query "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall" /s</span>
+    <span class="variable">> </span>set</span>
+  </code></pre>
+  </div>
+
+  <h3>PowerShell</h3>
+  <div class="code-box">
+  <pre><code>
+    <span class="variable">PS> </span>Get-ComputerInfo</span>
+    <span class="variable">PS> </span>Get-CimInstance Win32_OperatingSystem | Select Caption,Version,BuildNumber</span>
+    <span class="variable">PS> </span>Get-CimInstance Win32_QuickFixEngineering</span>
+    <span class="variable">PS> </span>Get-CimInstance -Namespace root/SecurityCenter2 -ClassName AntivirusProduct</span>
+    <span class="variable">PS> </span>Get-MpComputerStatus          # status do Defender</span>
+    <span class="variable">PS> </span>Get-ChildItem $env:APPDATA, $env:USERPROFILE -Force -Recurse -ErrorAction SilentlyContinue</span>
+    <span class="variable">PS> </span>Get-ChildItem Env:</span>
+    <span class="variable">PS> </span>Test-Path C:\Windows\System32\wbem\WMIC.exe   # ferramentas disponíveis</span>
+  </code></pre>
+  </div>
+  <p style="text-align: justify;">Enumeração é leitura, não ataque. Quanto mais você conhece o terreno, menos ruído precisa gerar depois.</p>
+</section>
+
+<section id="dez"> 
+  <h2>10. Enumeração de rede (ping sweep)</h2>
+  <h3>Bash</h3>
+  <div class="code-box">
+  <pre><code>
     <span class="variable">$ </span></span>
   </code></pre>
   </div>
