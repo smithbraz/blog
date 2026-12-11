@@ -219,6 +219,16 @@
     font-weight: bold;
 }
 
+.linha {
+  width: 120px;
+  height: 1px;
+  background-color: white;
+  margin: 20px auto;
+}
+body {
+  background: #222;
+}
+
 </style>
 </head>
 
@@ -768,7 +778,7 @@
   </div>
   <p style="text-align: justify;">Download: https://raw.githubusercontent.com/smithbraz/scripts/refs/heads/main/bash/enum_local.sh</p>
   <p style="text-align: justify;">Uso: chmod +x enum_local.sh && ./enum_local.sh | tee /tmp/enum.txt</p>
-  <p style="text-align: justify;"> </p>
+  <div class="linha"></div>
 
   <h3>13.2 PowerShell: Enumeração local</h3>
   <div class="code-box">
@@ -797,6 +807,7 @@
   </div>
   <p style="text-align: justify;">Download: https://raw.githubusercontent.com/smithbraz/scripts/refs/heads/main/powershell/enum_local.ps1</p>
   <p style="text-align: justify;">Uso: powershell -ep bypass -File .\enum_local.ps1</p>
+  <div class="linha"></div>
 
   <h3>13.3 Bash: Ping sweep com CIDR</h3>
   <div class="code-box">
@@ -839,6 +850,7 @@
   <p style="text-align: justify;">Download: https://raw.githubusercontent.com/smithbraz/scripts/refs/heads/main/bash/ping_sweep.sh</p>
   <p style="text-align: justify;">Exemplo de Uso: ./ping_sweep.sh 192.168.0.1/24.</p>
   <p style="text-align: justify;">Para faixas /16 grandes o loop é longo, o nmap -sn continua sendo a opção profissional.</p>
+  <div class="linha"></div>
 
   <h3>13.4 PowerShell — Ping sweep com CIDR</h3>
   <div class="code-box">
@@ -877,6 +889,7 @@
   <p style="text-align: justify;">Download: https://raw.githubusercontent.com/smithbraz/scripts/refs/heads/main/powershell/ping_sweep.ps1</p>
   <p style="text-align: justify;">Exemplo de Uso: powershell -ep bypass -File .\ping_sweep.ps1 192.168.1.0/24</p>
   <p style="text-align: justify;">ForEach-Object -Parallel exige PS 7. No PS 5.1, use Start-Job ou um loop simples com Test-Connection.</p>
+  <div class="linha"></div>
 
   <h3>13.5 Bash: Port scanner (65535)</h3>
   <div class="code-box">
@@ -920,6 +933,7 @@
   <p style="text-align: justify;">Download: https://raw.githubusercontent.com/smithbraz/scripts/refs/heads/main/bash/port_scan.sh</p>
   <p style="text-align: justify;">Exemplo de Uso: ./port_scan.sh 192.168.0.1</p>
   <p style="text-align: justify;">Você pode ajustar o paralelismo e o timeout de acordo com a sua intenção de ser mais furtivo ou ser mais rápido.</p>
+  <div class="linha"></div>
       
 
   <h3>13.6 PowerShell: Port scanner (65535)</h3>
@@ -978,6 +992,7 @@
   </div>
   <p style="text-align: justify;">Download: https://raw.githubusercontent.com/smithbraz/scripts/refs/heads/main/powershell/port_scan.ps1</p>
   <p style="text-align: justify;">Exemplo de Uso: powershell -ep bypass -File .\port_scan.ps1 192.168.0.1</p>
+  <div class="linha"></div>
 
   <h3>13.7 Bash: Downloader</h3>
   <div class="code-box">
@@ -1000,6 +1015,7 @@
   </div>
   <p style="text-align: justify;">Download: https://raw.githubusercontent.com/smithbraz/scripts/refs/heads/main/bash/downloader.sh</p>
   <p style="text-align: justify;">Exemplo de Uso: ./downloader.sh https://www.google.com/robots.txt /tmp/robots.txt</p>
+  <div class="linha"></div>
 
   <h3>PowerShell</h3>
   <div class="code-box">
