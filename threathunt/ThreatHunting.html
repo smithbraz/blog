@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blog || Smith Braz || 5M1TH</title>
+
+  <style>
+    body {
+      font-family: 'Consolas', 'Courier New', monospace;
+      margin: 0;
+      background: #0d0d0d;
+      color: #e0e0e0;
+    }
+
+    header {
+      background: linear-gradient(90deg, #0d0d0d, #1a1a1a);
+      color: #ff0000;
+      padding: 30px;
+      text-align: center;
+      border-bottom: 2px solid #ff0000;
+      text-shadow: 0 0 10px #ff0000;
+    }
+
+    nav a {
+      color: #ffff00;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #ff0000;
+      text-shadow: 0 0 8px #ff0000;
+    }
+
+    section {
+      padding: 40px;
+      max-width: 900px;
+      margin: auto;
+    }
+
+    h2 {
+      color: #ff0000;
+      border-left: 4px solid #ff0000;
+      padding-left: 10px;
+      text-shadow: 0 0 8px #ff0000;
+    }
+
+    ul li {
+      margin-bottom: 10px;
+    }
+
+    .talks {
+      background: #1a1a1a;
+      padding: 20px;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      border: 1px solid #ffff00;
+      box-shadow: 0 0 10px rgba(255,255,0,0.4);
+    }
+
+    footer {
+      background: #0d0d0d;
+      color: #666;
+      text-align: center;
+      padding: 15px;
+      margin-top: 30px;
+      border-top: 2px solid #ff0000;
+    }
+
+    a { color: #ffff00; }
+    a:hover { color: #ff0000; }
+
+    /* FOTO PERFIL */
+    .profile-container {
+      text-align: center;
+      margin: 20px 0;
+    }
+
+    .profile-img {
+      width: 400px;
+      height: 400px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #ff0000;
+      box-shadow: 0 0 15px rgba(255, 0, 0, 0.7);
+      transition: 0.3s;
+      max-widdth: 80%;
+      height: auto;
+    }
+
+    .profile-img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 25px rgba(255, 0, 0, 1);
+    }
+
+    /* SLIDESHOW */
+    .slideshow-container {
+      position: relative;
+      max-width: 700px;
+      margin: 40px auto;
+      border: 2px solid #ff0000;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 0 25px rgba(255,0,0,0.8);
+      background: #000;
+    }
+
+    .slide {
+      display: none;
+    }
+
+    .slide img {
+      width: 100%;
+      display: block;
+      animation: fadeEffect 1s;
+    }
+
+    @keyframes fadeEffect {
+      from { opacity: 0.4 }
+      to { opacity: 1 }
+    }
+
+    .prev, .next {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      padding: 12px;
+      color: #ffff00;
+      font-weight: bold;
+      font-size: 20px;
+      background: rgba(0,0,0,0.6);
+      border-radius: 50%;
+      transform: translateY(-50%);
+      transition: 0.3s;
+    }
+
+    .prev { left: 15px; }
+    .next { right: 15px; }
+
+    .prev:hover, .next:hover {
+      background: #ff0000;
+      color: #000;
+      box-shadow: 0 0 10px #ff0000;
+    }
+
+    .dots {
+      text-align: center;
+      padding: 10px;
+      background: #111;
+    }
+
+    .dot {
+      cursor: pointer;
+      height: 12px;
+      width: 12px;
+      margin: 0 4px;
+      background-color: #444;
+      border-radius: 50%;
+      display: inline-block;
+      transition: 0.3s;
+    }
+
+    .active, .dot:hover {
+      background-color: #ff0000;
+      box-shadow: 0 0 8px #ff0000;
+    }
+    .code-box {
+    background: #161b22;
+    border-radius: 12px;
+    padding: 25px;
+    border: 1px solid #30363d;
+    overflow-x: auto;
+    margin: 20px 0;
+    box-shadow: 0 0 15px rgba(255,0,0,0.2);
+}
+
+.code-box pre {
+    margin: 0;
+    line-height: 1.8;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 16px;
+    color: #e6edf3;
+}
+
+.variable {
+    color: #ffb454;
+    font-weight: bold;
+}
+
+.string {
+    color: #c3e88d;
+}
+
+.keyword {
+    color: #82aaff;
+}
+.lab-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.lab-table,
+.lab-table th,
+.lab-table td {
+    border: 1px solid #FFFFFF;
+}
+
+.lab-table th,
+.lab-table td {
+    padding: 8px 12px;
+    text-align: left;
+    vertical-align: middle;
+}
+
+.lab-table th {
+    font-weight: bold;
+}
+
+.linha {
+  width: 100%;
+  height: 1px;
+  background-color: white;
+  margin: 20px auto;
+}
+body {
+  background: #222;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Blog || Smith Braz || 5M1TH || Threat Hunting</h1>
+  <p>Military in the Brazilian Navy | Advancedv Cyber Warrior | CyberSecurity | Head of Red Team | Research | Exploit Developer | Threat Hunter | CTF Player | Teacher</p>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#intro">Intro</a>
+    <a href="#um">Amb</a>
+    <a href="#dois">Mov</a>
+    <a href="#tres">Man</a>
+    <a href="#quatro">Filt</a>
+    <a href="#cinco">User</a>
+    <a href="#seis">Proc</a>
+    <a href="#sete">Net</a>
+    <a href="#oito">Tasks</a>
+    <a href="#nove">Enum</a>
+    <a href="#dez">NetEnum</a>
+    <a href="#onze">HostEnum</a>
+    <a href="#doze">Down</a>
+    <a href="#treze">Scripts</a>
+    <a href="#quatorze">Notas</a>
+    <a href="#conclusion">Conclusão</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<section id="about">
+  <h2>About me</h2>
+  <p style="text-align: justify;">Professional with more than 25 years of experience in the Brazilian Navy, working in Information Technology since 2004. Specialized in offensive security, network management, and incident response.</p>
+</section>
+
+<section>
+  <div class="profile-container">
+    <img src="../img/smith.jpg" class="profile-img">
+  </div>
+</section>
+
+<section id="intro">
+  <h2>Introdução ao Threat Hunting</h2>
+  <p style="text-align: justify;">Threat Hunting (Caça a Ameaças) é uma atividade proativa de cibersegurança que consiste em procurar sinais de comprometimento, atividades maliciosas ou comportamentos suspeitos dentro de um ambiente antes que eles sejam detectados automaticamente pelas ferramentas de segurança ou gerem alertas.</p>
+</section>
+  
+<section id="um"> 
+  <h2>Contextualização</h2>
+  <p style="text-align: justify;"><i>“quaisquer que sejam os passos, quaisquer objetos tocados por ele, o que quer que seja que ele deixe, mesmo que inconscientemente, servirá como uma testemunha silenciosa contra ele. Não apenas as suas pegadas ou toques, mas o seu cabelo, as fibras das suas calças, os vidros que ele porventura quebre, a marca da ferramenta que ele deixe, a tinta que ele arranhe, o sangue ou o sémem que deixe. Tudo isto, e muito mais, carrega um testemunho contra ele. Esta prova não se esquece. É distinta da excitação do momento. Não é ausente como as testemunhas humanas são. Constituem, por si só, numa evidência factual.</i></p>
+  <p style="text-align: justify;"><i>A evidência física não pode estar errada, não pode cometer perjúrio por si própria, não se pode tornar ausente. Cabe aos humanos, procurá-la, estudá-la e compreendê-la, apenas os humanos podem diminuir o seu valor." — Paul Kirk, Crime Investigation: Physical Evidence and the Police Laboratory (1953)</i></p>
+  <p style="text-align: justify;">O cenário atual de ameaças cibernéticas é complexo, evolutivo e diverso.</p>
+  <p style="text-align: justify;">Agentes de ameaças, desde cibercriminosos organizados até grupos patrocinados por governos, aprimoram ativamente suas técnicas e ferramentas de ataque existentes e criam novas para avançar na Cadeia de Ataque Cibernético.</p>
+  <p style="text-align: justify;"><i>"Existem apenas dois tipos de empresas: aquelas que sabem que foram comprometidas e aquelas que não sabem". (Dmitri Alperovitch)</i></p>
+  
+</section>
+
+<section id="dois"> 
+  <h2>Definição</h2>
+  <p style="text-align: justify;">Threat Hunting é uma abordagem proativa de segurança cibernética que consiste em buscar ativamente sinais de comprometimento, comportamentos suspeitos ou atividades maliciosas dentro de um ambiente digital, mesmo quando não há alertas ou evidências explícitas.</p>
+  <p style="text-align: justify;">Ao contrário das soluções tradicionais de segurança, que dependem de regras pré-definidas, assinaturas ou detecções automatizadas, o Threat Hunting parte da hipótese de que o ambiente já pode estar comprometido, e que as ameaças mais sofisticadas conseguem evadir os controles convencionais como antivírus, firewalls, SIEMs e até mesmo soluções EDR/XDR.</p>
+  <p style="text-align: justify;">A caça a ameaças adota uma abordagem de investigação baseada em hipóteses, que é uma proposição consistente com dados conhecidos, mas que não foi verificada nem demonstrada como tal.</p>
+</section>
+
+<section id="tres"> 
+  <h2>Fatores que influenciam no Hunting</h2>
+  <p style="text-align: justify;"><i>“Executar uma busca por ameaças pode levar desde uma hora até uma semana, dependendo de diversos fatores que influenciam diretamente o tempo e a complexidade da investigação.”</i>i></p>
+  <p style="text-align: justify;">Um dos principais fatores é o volume de atividades suspeitas iniciais. Quanto maior o número de casos de uso a serem executados na busca pelo primeiro conjunto de pistas, mais extensa será a análise.</p>
+  <p style="text-align: justify;">Outro fator determinante é a quantidade e o tipo de dados disponíveis. A complexidade da pesquisa e o desempenho das ferramentas utilizadas também impactam diretamente o tempo necessário. Por exemplo, realizar uma busca em 1 TB de dados armazenados em discos de alto desempenho (com elevado número de operações de entrada/saída por segundo) será significativamente mais rápido do que executar a mesma pesquisa em dados armazenados em discos de baixa performance, como os de armazenamento frio.</p>
+  <p style="text-align: justify;">A complexidade da ameaça também é um elemento crítico. Ataques sofisticados, especialmente aqueles associados a ameaças persistentes avançadas (APTs), podem exigir semanas ou até meses de investigação minuciosa. Isso não significa que toda busca levará esse tempo, mas sim que investigações desse tipo tendem a ser mais demoradas do que a média.</p>
+  <p style="text-align: justify;">Por fim, o acesso a dados e sistemas é essencial. A falta de acesso oportuno a informações ou infraestruturas durante a caçada pode atrasar significativamente o processo. Por exemplo, se o hunter não tiver acesso imediato aos fluxos de rede mantidos por outra equipe, isso pode resultar em perda de tempo, obrigando-o a buscar alternativas mais caras, menos confiáveis ou até mesmo encerrar a investigação com um resultado inconclusivo.</p>
+</section>
+
+<section id="quatro"> 
+  <h2>Benefícios do Threat Hunting</h2>
+  <p style="text-align: justify;">O Threat Hunting permite que a organização descubra ameaças avançadas que passariam despercebidas pelos controles tradicionais. Além disso, melhora a capacidade de detecção do SOC, reduz o tempo de permanência dos invasores no ambiente, aumenta a eficácia dos controles de segurança e gera conhecimento valioso sobre o comportamento dos atacantes.</p>
+  <p style="text-align: justify;">Outra vantagem importante é que os resultados dos hunts frequentemente levam à criação de novas regras de detecção, novos playbooks de resposta e melhorias nas configurações das ferramentas de monitoramento.</p>
+</section>
+
+<section id="cinco"> 
+  <h2>Threat Hunting x Red Team</h2>
+  <p style="text-align: justify;">Embora ambos estejam relacionados à segurança ofensiva e defensiva, possuem objetivos diferentes.</p>
+  <p style="text-align: justify;">O Red Team tenta agir como um adversário para testar a organização e identificar falhas em controles, processos e pessoas.</p>
+  <p style="text-align: justify;">O Threat Hunting atua do lado defensivo, buscando identificar invasores reais ou simulados que possam estar operando dentro do ambiente.</p>
+  <p style="text-align: justify;">Uma forma simples de visualizar é:</p>
+  <ul>
+    <li style="text-align: justify;">Red Team: "Se eu fosse um atacante, conseguiria entrar e atingir meu objetivo?"</li>
+    <li style="text-align: justify;">Threat Hunter: "Se um atacante já estivesse aqui, eu conseguiria encontrá-lo?"</li>
+  </ul>
+  <p style="text-align: justify;">Um profissional com experiência em atividades ofensivas possui uma vantagem natural durante uma caça a ameaças, já que consegue raciocinar sob a perspectiva do atacante. Ao entender como ele próprio ocultaria sua presença no ambiente, torna-se mais capaz de identificar indícios de comprometimento que poderiam passar despercebidos em uma análise tradicional.</p>
+</section>
+  
+<section id="conclusion">
+  <h2>Conclusão</h2>
+  <p style="text-align: justify;">O Threat Hunting é uma disciplina avançada de segurança focada na busca proativa por ameaças ocultas. Em vez de depender apenas de alertas automáticos, os analistas investigam hipóteses, analisam grandes volumes de dados e procuram comportamentos que indiquem comprometimento. Seu principal objetivo é identificar ameaças de forma antecipada, reduzir o tempo de permanência dos invasores e fortalecer continuamente a capacidade de detecção e resposta da organização.</p>
+</section>
+  
+<section>
+  <h2>"Hack to learn. Research to improve. Disclose to protect."</h2>
+</section>
+
+<section id="contact">
+  <h2>Contact</h2>
+  <p>Email: thiago.smith.braz@gmail.com</p> 
+  <p>LinkedIn: <a href="https://www.linkedin.com/in/smith-braz" target="_blank">Smith Braz</a></p> 
+  <p>GitHub: <a href="https://github.com/smithbraz" target="_blank">smithbraz</a></p>
+  <p>OffSec: <a href="https://credentials.offsec.com/profile/thiagosmithrochabraz536873/wallet" target="_blank">Credentials</a></p>
+  <p>Credly: <a href="https://www.credly.com/users/smith-braz/badges" target="_blank">Badges</a></p>
+  <p>TryHackMe: <a href="https://tryhackme.com/p/5m1th" target="_blank">Profile</a></p>
+</section>
+
+<footer>
+  <p>&copy; 2027 Smith Braz || 5M1TH - Todos os direitos reservados</p>
+</footer>
+
+<script>
+let slideIndex = 1;
+let autoSlide;
+
+showSlides(slideIndex);
+startAutoSlide();
+
+function changeSlide(n) {
+  showSlides(slideIndex += n);
+}
+
+function currentSlide(n) {
+  showSlides(slideIndex = n);
+}
+
+function showSlides(n) {
+  let slides = document.getElementsByClassName("slide");
+  let dots = document.getElementsByClassName("dot");
+
+  if (n > slides.length) slideIndex = 1;
+  if (n < 1) slideIndex = slides.length;
+
+  for (let i = 0; i < slides.length; i++) {
+    slides[i].style.display = "none";
+  }
+
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].className = dots[i].className.replace(" active", "");
+  }
+
+  slides[slideIndex-1].style.display = "block";
+  dots[slideIndex-1].className += " active";
+}
+
+function startAutoSlide() {
+  autoSlide = setInterval(() => changeSlide(1), 4000);
+}
+
+document.getElementById("cyberSlideshow").addEventListener("mouseenter", () => clearInterval(autoSlide));
+document.getElementById("cyberSlideshow").addEventListener("mouseleave", () => startAutoSlide());
+</script>
+
+</body>
+</html>
